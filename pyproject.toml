@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+report = ["reportlab>=4,<5"]
 
 [project.scripts]
 nuclei-study = "nuclei.cli:main"

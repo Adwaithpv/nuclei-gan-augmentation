@@ -1,0 +1,19 @@
+{
+  "fields": {
+    "BBBC039": 200,
+    "Kromp": 79
+  },
+  "compared_pairs": {
+    "cross_dataset": 15800,
+    "kromp_same_split": 1527,
+    "kromp_cross_split": 1554
+  },
+  "threshold": 0.98,
+  "flagged_pairs": 0,
+  "max_thumbnail_correlations": {
+    "cross_dataset": 0.5069258857104779,
+    "kromp_same_split": 0.379899676701045,
+    "kromp_cross_split": 0.37461218030636034
+  },
+  "method": "Hash full image shape and float32 pixel values; screen normalized 32 by 32 area thumbnails under eight rotations/reflections. Cropped subfields and unknown biological identities can escape this whole-field check."
+}

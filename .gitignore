@@ -10,7 +10,10 @@ dist/
 *.pt
 !results/bbbc039/main/*/*/*/segmenter.pt
 !results/bbbc039/main/*/*/*/renderer.pt
+!results/contrast_study/n10/*/*/*.pt
+!results/contrast_study_long/n10/*/*/*.pt
 *.npz
 !results/bbbc039/main/n10/r1/C/examples/*/*.npz
 .study.lock
+.training.lock
 *.tmp

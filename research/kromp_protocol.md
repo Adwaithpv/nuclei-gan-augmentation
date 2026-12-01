@@ -24,3 +24,11 @@ In M, contrast is the difference between mean intensity 3–6 pixels inside the 
 **Secondary endpoints and controls.** Report both members matched to distinct predictions at inclusive IoU 0.50, false splits among fully visible isolated nuclei, count MAE and instance F1. A lower merge rate can be obtained by missing nuclei or fragmenting them; interpret these outcomes together. Supply annotation-derived foreground and boundary maps to the fixed watershed as a positive control. For a mechanistic check, score intact generated-versus-real contrast on a deterministic subset of eligible contacts, keeping support and fields identical across renderers. A fidelity improvement alone supports a claim about rendering. A claim about counting or instance separation requires evidence from the real-image endpoints.
 
 The Kromp results will be reported once under this design. A later method developed in response to these results would require a fresh confirmation cohort.
+
+### Supplementary diagnostics specified while training
+
+The primary plan above is preserved in commit `fa9c99a`. Before either schedule was scored on Kromp, we specified two supplementary analyses to help interpret its results.
+
+For the rendering check, select one eligible pair per field using the earlier mask-only hash rule. Report equal-field marginal summaries and the paired difference in absolute gap error between M and each comparator. For these exploratory paired intervals, resample BBBC039 validation fields or the Kromp specimen/diagnosis-preparation groups, keeping methods and fitted seeds aligned. Use 10,000 draws, seed 2713 and nominal 95% intervals. The primary familywise intervals continue to refer to the three downstream merge comparisons.
+
+For long-schedule M and C, count how often the two models disagree about a merge and how many reference nuclei in each such pair have a distinct one-to-one match. Pool these observations descriptively and identify the three appearances of a reference pair as repeated fits. Illustrate the first discordant pair in each direction for repeat 1, ordered by field and reference ID. The example-selection rule and the unchanged primary metrics allow readers to distinguish fewer recorded merges from recovery of both nuclei.

@@ -1,0 +1,4 @@
+comparison,dataset_1,field_1,split_1,dataset_2,field_2,split_2,pixel_hash_equal,max_thumbnail_correlation
+cross_dataset,BBBC039,IXMtest_F13_s7_w13C1B1D8C-293E-454F-B0FD-6C2C3F9F5173,train,Kromp,normal_3,train,False,0.5069258857104779
+kromp_same_split,Kromp,normal_19,train,Kromp,normal_9,train,False,0.379899676701045
+kromp_cross_split,Kromp,normal_13,train,Kromp,normal_28,test,False,0.37461218030636034
