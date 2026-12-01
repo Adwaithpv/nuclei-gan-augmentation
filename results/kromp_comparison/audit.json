@@ -1,0 +1,145 @@
+{
+  "cohort_fields": 79,
+  "test_fields": 37,
+  "schedules": {
+    "long": {
+      "table_rows_checked": 35,
+      "merge_rate": {
+        "B": {
+          "group_weighted": 0.7954009540014896,
+          "pair_pooled": 0.8352461106860495,
+          "direction": null
+        },
+        "C": {
+          "group_weighted": 0.8001692752868115,
+          "pair_pooled": 0.8298903340984443,
+          "direction": null
+        },
+        "S": {
+          "group_weighted": 0.8065730127575906,
+          "pair_pooled": 0.8487630706452435,
+          "direction": null
+        },
+        "M": {
+          "group_weighted": 0.7772899271559259,
+          "pair_pooled": 0.7913797500637593,
+          "direction": null
+        },
+        "M-C": {
+          "group_weighted": -0.02287934813088552,
+          "pair_pooled": -0.03851058403468499,
+          "direction": "fewer merges for M"
+        },
+        "M-B": {
+          "group_weighted": -0.018111026845563635,
+          "pair_pooled": -0.04386636062229021,
+          "direction": "fewer merges for M"
+        },
+        "M-S": {
+          "group_weighted": -0.029283085601664677,
+          "pair_pooled": -0.05738332058148421,
+          "direction": "fewer merges for M"
+        }
+      },
+      "fits": 12,
+      "field_fit_rows": 444,
+      "fields_csv_sha256": "0d896976234e0095a0a02ceb43f7c455ce1ad025383f4877706428ee1a711db8",
+      "verified_segmenter_sha256": {
+        "n10/r1/B/segmenter.pt": "99ac93329458026dcf45c1e8e48b010de4aaf8ef72fd6c5f9c4834a34bfbfd12",
+        "n10/r1/C/segmenter.pt": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
+        "n10/r1/S/segmenter.pt": "59fd07848b5d80e7ec7f6cc63e1889b81023d045caceec434bd8e5b4c736fb5e",
+        "n10/r1/M/segmenter.pt": "a15f47731644aa99f482edc9a73cc0888113d5f552e28cd01db9e2b49c9eb4fe",
+        "n10/r2/B/segmenter.pt": "d0304e7b73a86d13c7df6589c1d76511ab2c14d05f18592360a2d766b87b7553",
+        "n10/r2/C/segmenter.pt": "546773ed397e8cda8b6ab43d6c9f4dfd687d3ccfe0f4c770f04029890164e54e",
+        "n10/r2/S/segmenter.pt": "a47bd44ca11e4c308618cc687ea662424eb14559b118145f069ba861c566ad8a",
+        "n10/r2/M/segmenter.pt": "66190664f7d034c8246240a6882ddb24752d61df92a48e517357a96f486758fe",
+        "n10/r3/B/segmenter.pt": "b6158c9dda35ef778ded062f3d6e6aa8a53561e71daa59b685da3302ad8daa8d",
+        "n10/r3/C/segmenter.pt": "86736c103b5f022abc941f2d4ac7fbd8e8f313bb940cde63fd5d09a9c7e7cd54",
+        "n10/r3/S/segmenter.pt": "5f56266d3a2544187cb326a4db283bf0e263f6800b0af608e2274840d7710218",
+        "n10/r3/M/segmenter.pt": "199b8bc1af5b998b7b0ad49bc4082c788e06ceed8ebfbf8bb2297824cf4f3e2b"
+      }
+    },
+    "compact": {
+      "table_rows_checked": 35,
+      "merge_rate": {
+        "B": {
+          "group_weighted": 0.8234766520322033,
+          "pair_pooled": 0.8648304004080591,
+          "direction": null
+        },
+        "C": {
+          "group_weighted": 0.8122268527960474,
+          "pair_pooled": 0.8737566947207345,
+          "direction": null
+        },
+        "S": {
+          "group_weighted": 0.8185809898188553,
+          "pair_pooled": 0.8666156592705944,
+          "direction": null
+        },
+        "M": {
+          "group_weighted": 0.8113721061474489,
+          "pair_pooled": 0.8559041060953838,
+          "direction": null
+        },
+        "M-C": {
+          "group_weighted": -0.00085474664859847,
+          "pair_pooled": -0.017852588625350663,
+          "direction": "fewer merges for M"
+        },
+        "M-B": {
+          "group_weighted": -0.012104545884754417,
+          "pair_pooled": -0.008926294312675331,
+          "direction": "fewer merges for M"
+        },
+        "M-S": {
+          "group_weighted": -0.007208883671406319,
+          "pair_pooled": -0.010711553175210553,
+          "direction": "fewer merges for M"
+        }
+      },
+      "fits": 12,
+      "field_fit_rows": 444,
+      "fields_csv_sha256": "b62c1d499609d9b7b8c730f682b1fcbc757dc76c4a962ed4cc084595ba84a3c2",
+      "verified_segmenter_sha256": {
+        "n10/r1/B/segmenter.pt": "fafc41f31701bc0e9cff0683a7c13956872edc093f8ecee42512384b6f9353d5",
+        "n10/r1/C/segmenter.pt": "79fd0d6b469a4ba36190792a08c53562a09843cd38639a662d4be507ae75cea9",
+        "n10/r1/S/segmenter.pt": "0a13d15615c6edc417d897c7ff400da4d7ff963fe51ec3961c0a72f772f496f5",
+        "n10/r1/M/segmenter.pt": "210acd5c3c2c42c63bb5b31f769506824f0bc4275be676e0c0f59512ebf3fd82",
+        "n10/r2/B/segmenter.pt": "5d1d6c7bd060409ca8ee633857f40b3222605b69a57df59682f0a8ba467398e7",
+        "n10/r2/C/segmenter.pt": "aabcfe03ec17d50fc0bb96ad06504d252a774999277dd29866ad73a1649742d5",
+        "n10/r2/S/segmenter.pt": "114a5edfe32989738fae1638e81b9eac788eef518cf3e089551ab47e3e3950a7",
+        "n10/r2/M/segmenter.pt": "ec382e95ebb6f09e9ca3588df6f0cfc4cc48664547b5ff3d44b46c6c74680676",
+        "n10/r3/B/segmenter.pt": "fba8360140e9f4f906067a9c3a8d33c3b3932a88525cb885dc4adaac86656865",
+        "n10/r3/C/segmenter.pt": "8030c62b4e3c956479ec282d7a3d51f63008033268b4e570a37ca025c6504ad9",
+        "n10/r3/S/segmenter.pt": "efae5f29cc7a069054c6da2376e583dd0f43bf6e453d17af4cbc55faf4e05f5f",
+        "n10/r3/M/segmenter.pt": "e374db42e3dba2bb26f46a38e421158df898b52b20e72ba4e73eafd98cb23572"
+      }
+    }
+  },
+  "pixel_replay": {
+    "field_id": "Ganglioneuroblastoma_9",
+    "repeat": 1,
+    "device": "cuda",
+    "counts": {
+      "B": {
+        "eligible": 18,
+        "merged": 18
+      },
+      "C": {
+        "eligible": 18,
+        "merged": 18
+      },
+      "S": {
+        "eligible": 18,
+        "merged": 18
+      },
+      "M": {
+        "eligible": 18,
+        "merged": 18
+      }
+    },
+    "selection": "Smallest image area with an eligible complete pair; resolve ties by field ID."
+  },
+  "source_sha256": "68e9cb7bc4dc793c6f324d56d6f0332bfa74e28cd83740108143b03cbd8b3163"
+}

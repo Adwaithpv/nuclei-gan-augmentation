@@ -1,0 +1,8 @@
+{
+  "sampling": "One mask-only seeded eligible pair per field; native square crop up to 256 pixels. Choose the first eligible field by ID for each illustration and long-schedule repeat 1.",
+  "weighting": "Marginal summaries weight fields and fitted repeats equally. Exploratory paired errors weight fields equally within the Kromp specimen/proxy groups and give groups equal weight. Each BBBC039 field is its own unit. Paired percentile intervals use 10000 resamples of these units, seed 2713, conditional on three fitted repeats, without multiplicity adjustment.",
+  "schedule_locks": [
+    "b3962dc9d511a4e4beda9bc8135969b5265ddc4ea265a60ec2d50985ecb624b8",
+    "8b640a388413d5d895311af00e97825cea598f34f070528af0cc8d7417ac38c2"
+  ]
+}

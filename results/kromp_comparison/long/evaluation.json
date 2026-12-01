@@ -1,0 +1,47 @@
+{
+  "split": "test",
+  "scale": "native pixels",
+  "fields": 37,
+  "checkpoints": 12,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 2713,
+  "source_frozen_sha256": "8b640a388413d5d895311af00e97825cea598f34f070528af0cc8d7417ac38c2",
+  "schedule": "long",
+  "analysis_source_sha256": "e9389acb1d530316b099291d844e03c29d4f4a469f631e48f16c43cb360fab9d",
+  "data_loader_sha256": "db179cae95c8efe57889c8fa48d84ca41dd6825aa503668b2715b47e2844aa3c",
+  "data_manifest_sha256": "11256233accb9a5ffea54a86ee3dd29e36ecc0ecc9b9aa92bbdf2cd5d54c0c3b",
+  "data_provenance_sha256": "72b713abb4f21bb9be1c5662c90cefe70d85e962fbb7ca53b7aca1be20ac9e75",
+  "segmenter_sha256": {
+    "n10/r1/B/segmenter.pt": "99ac93329458026dcf45c1e8e48b010de4aaf8ef72fd6c5f9c4834a34bfbfd12",
+    "n10/r1/C/segmenter.pt": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
+    "n10/r1/S/segmenter.pt": "59fd07848b5d80e7ec7f6cc63e1889b81023d045caceec434bd8e5b4c736fb5e",
+    "n10/r1/M/segmenter.pt": "a15f47731644aa99f482edc9a73cc0888113d5f552e28cd01db9e2b49c9eb4fe",
+    "n10/r2/B/segmenter.pt": "d0304e7b73a86d13c7df6589c1d76511ab2c14d05f18592360a2d766b87b7553",
+    "n10/r2/C/segmenter.pt": "546773ed397e8cda8b6ab43d6c9f4dfd687d3ccfe0f4c770f04029890164e54e",
+    "n10/r2/S/segmenter.pt": "a47bd44ca11e4c308618cc687ea662424eb14559b118145f069ba861c566ad8a",
+    "n10/r2/M/segmenter.pt": "66190664f7d034c8246240a6882ddb24752d61df92a48e517357a96f486758fe",
+    "n10/r3/B/segmenter.pt": "b6158c9dda35ef778ded062f3d6e6aa8a53561e71daa59b685da3302ad8daa8d",
+    "n10/r3/C/segmenter.pt": "86736c103b5f022abc941f2d4ac7fbd8e8f313bb940cde63fd5d09a9c7e7cd54",
+    "n10/r3/S/segmenter.pt": "5f56266d3a2544187cb326a4db283bf0e263f6800b0af608e2274840d7710218",
+    "n10/r3/M/segmenter.pt": "199b8bc1af5b998b7b0ad49bc4082c788e06ceed8ebfbf8bb2297824cf4f3e2b"
+  },
+  "runtime": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "numpy": "2.2.6",
+      "scipy": "1.18.0",
+      "scikit-image": "0.25.2",
+      "pillow": "11.3.0",
+      "matplotlib": "3.10.6",
+      "tifffile": "2025.6.11"
+    }
+  },
+  "elapsed_seconds": 205.69797290000133,
+  "primary": "Merged touching pairs divided by all eligible fully visible touching reference pairs per field.",
+  "group_assignment": "Single-specimen provenance where available, otherwise diagnosis and preparation pooled across modalities as a conservative source proxy. Unverified biological independence.",
+  "aggregation": "Equal fields within source groups, equal eligible groups, equal frozen repeats. Group bootstrap intervals conditional on these fits. Blank entries indicate undefined denominators or intervals.",
+  "contrasts": "M minus comparator. Lower merge, isolated split and count error favor M. Familywise 98.333% marginal intervals adjust the three primary-endpoint comparisons."
+}

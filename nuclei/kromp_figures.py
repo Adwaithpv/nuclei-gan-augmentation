@@ -66,7 +66,7 @@ def _merge_effects(root, output):
         for i, arm in enumerate(conditions):
             _point(rates, results[arm], i + displacement, color, compact, False)
         for i, arm in enumerate(controls):
-            _point(effects, contrasts[arm], i + displacement, color, compact, True)
+            _point(effects, contrasts[arm], i + displacement, color, compact, adjusted=not compact)
     rates.set_title("Touching pairs merged", color=INK)
     rates.set_yticks(range(4), [ARM[k] for k in conditions])
     rates.set_ylim(3.56, -0.56)
@@ -82,7 +82,7 @@ def _merge_effects(root, output):
               Line2D([], [], marker="D", color=SECONDARY, markerfacecolor="white", lw=0,
                      label="Compact schedule (secondary)"),
               Line2D([], [], color=INK, lw=3, label="95% group interval"),
-              Line2D([], [], color=INK, lw=0.9, marker="|", label="98.33% contrast interval")]
+              Line2D([], [], color=INK, lw=0.9, marker="|", label="98.33% primary contrast interval")]
     fig.legend(handles=legend, loc="lower center", frameon=False, ncol=4, fontsize=9,
                bbox_to_anchor=(0.51, 0.01), handlelength=1.3, columnspacing=1.7)
     fig.suptitle("Nucleus merges on the published Kromp test fields", y=0.965, fontsize=15,
@@ -95,9 +95,11 @@ def _group_label(name, eligible, total):
     kind, _, label = name.partition(" / ")
     if not label:
         label = kind
-    label = label.replace("_", " ")
+    if kind == "specimen":
+        label = label.removesuffix(" (single source patient in publication)")
+    label = label.replace("_", " ").replace("cellline", "cell line")
     wrapped = textwrap.fill(label, width=42, break_long_words=False)
-    qualifier = "specimen" if kind == "specimen" else "source proxy"
+    qualifier = "single specimen" if kind == "specimen" else "source proxy"
     return f"{wrapped}\n{qualifier} · {eligible}/{total} fields eligible"
 
 

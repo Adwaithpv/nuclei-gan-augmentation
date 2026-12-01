@@ -95,6 +95,8 @@ def check_training(study, schedule, bbbc, base):
     require(sha(study / "protocol.json") == lock["protocol_sha256"] and protocol["schedule"] == schedule,
             "Training protocol hash or schedule mismatch")
     require(sha(base / "study.json") == protocol["base_study"], "Original BBBC039 study differs")
+    for name, checksum in protocol["source_sha256"].items():
+        require(sha(Path(__file__).with_name(name)) == checksum, f"Training code differs at {name}")
     config = protocol["config"]
     n_render, n_segment = (800, 1000) if schedule == "long" else (160, 200)
     require((protocol["budget"], protocol["arms"], protocol["repeats"], protocol["device"],
@@ -282,6 +284,34 @@ def check_directions(dest, panel):
             require(row["direction"] == direction, f"Direction disagreement at {table}, {row}")
 
 
+def check_coverage_and_oracle(dest, panel, fields):
+    baseline = {f: panel["B", 1, f] for f in fields}
+    group_rows = rows(dest / "group_sizes.csv")
+    groups = {row["group"] for row in baseline.values()}
+    require(len(group_rows) == len(groups) and {r["group"] for r in group_rows} == groups, "Source-group coverage")
+    for r in group_rows:
+        members = [v for v in baseline.values() if v["group"] == r["group"]]
+        totals = {k: sum(v[k] for v in members) for k in ("pairs", "visible", "isolated", "n_true")}
+        totals.update(fields=len(members), fields_with_pairs=sum(v["pairs"] > 0 for v in members),
+                      fields_with_isolated=sum(v["isolated"] > 0 for v in members))
+        for key, value in totals.items():
+            check_number(r[key], value, f"group_sizes/{r['group']}/{key}")
+    oracle = rows(dest / "oracle_fields.csv")
+    require(len(oracle) == len(fields) and {v["field_id"] for v in oracle} == fields.keys(), "Oracle coverage")
+    clean = {}
+    for row in oracle:
+        field = row["field_id"]
+        for key in ("group", "pairs", "visible", "isolated", "n_true"):
+            require(str(baseline[field][key]) == row[key], f"Oracle baseline mismatch for {field}")
+        clean["oracle", 1, field] = {**{k: int(row[k]) for pair in ENDPOINTS.values() for k in pair},
+                                      "group": row["group"]}
+    for row in rows(dest / "oracle_summary.csv"):
+        groups, field_est, pooled = recompute(clean, row["metric"], "oracle", repeats=[1])
+        for key, estimate in (("estimate", fmean(groups.values()) if groups else None), ("equal_field", field_est),
+                              ("pooled", pooled), ("eligible_groups", len(groups))):
+            check_number(row[key], estimate, f"oracle_summary/{row['metric']}/{key}")
+
+
 def pixel_replay(study, fields, obs, device):
     import torch
     from .training import TrainConfig, load_segmenter, predict_instances
@@ -327,6 +357,9 @@ def run(data, bbbc, base, compact, long, output):
         require(metadata["segmenter_sha256"] == hashes and metadata["source_frozen_sha256"] == sha(study / "frozen.json")
                 and metadata["data_manifest_sha256"] == sha(data / "manifest.csv")
                 and metadata["data_provenance_sha256"] == sha(data / "provenance.json"), "Evaluation provenance mismatch")
+        require(metadata["analysis_source_sha256"] == sha(Path(__file__).with_name("kromp_eval.py"))
+                and metadata["data_loader_sha256"] == sha(Path(__file__).with_name("kromp_data.py")),
+                "External evaluation code differs from the version recorded at scoring")
         require((metadata["bootstrap_seed"], metadata["bootstrap_draws"], metadata["fields"], metadata["checkpoints"]) ==
                 (2713, 10000, len(fields), len(hashes)), "External evaluation matrix or bootstrap settings differ")
         panel = raw_panel(dest / "fields.csv", fields)
@@ -336,6 +369,7 @@ def run(data, bbbc, base, compact, long, output):
         previous_ref = ref
         results = verify_tables(dest, panel)
         check_directions(dest, panel)
+        check_coverage_and_oracle(dest, panel, fields)
         results.update(fits=len(hashes), field_fit_rows=len(panel), fields_csv_sha256=sha(dest / "fields.csv"))
         results["verified_segmenter_sha256"] = hashes
         report["schedules"][schedule] = results

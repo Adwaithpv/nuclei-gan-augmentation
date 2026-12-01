@@ -6,6 +6,35 @@ This repository tests whether rendering extra fluorescence images from known nuc
 
 The [contact experiment](research/contact_study.md) tests what the renderers learned about two touching nuclei. It measures how removing one labelled interface changes fluorescence while keeping the foreground and all other instance identities fixed. The report includes paired results, comparisons with real fluorescence, and a proposed independent confirmation study.
 
+## External test of contrast matching on Kromp
+
+The [external-validation manuscript](research/kromp_manuscript.pdf) tests whether matching the observed signed fluorescence contrast at a touching pair reduces merges on independent images. Four matched synthetic-augmentation arms were trained entirely on BBBC039. Each schedule has three ten-field repeats per arm. The primary schedule uses 800 generator updates and 1,000 segmenter updates. The compact sensitivity run uses 160 and 200 updates. The [versioned analysis plan](research/kromp_protocol.md) defines the endpoints, weighting and comparisons. The [primary paired results](results/kromp_comparison/long/paired.csv) and [field-level counts](results/kromp_comparison/long/fields.csv) expose the denominators and uncertainty.
+
+On Kromp, contrast matching merged 77.73% of touching pairs versus 80.02% for the boundary GAN. The −2.29 percentage-point difference had a nominal 95% interval of −4.69 to +0.16. Matching showed fewer merges than the binary GAN and sharpening control in the adjusted primary-schedule comparisons. Correct separation rose to 2.00% from 1.20% for the boundary GAN, while isolated-nucleus splitting rose to 20.45% from 14.73%. These are group-weighted rates from 1,307 eligible reference pairs and 2,780 isolated nuclei. Under the compact schedule the matching–boundary merge difference was −0.09 points, and the direction of the count-error difference reversed.
+
+To reproduce the external scores from the checked-in weights, activate the environment described below and run these commands from the repository root. The reference evaluation used CUDA and preserves native field resolution. The `--offline` flag on either preparation command uses previously downloaded archives.
+
+```powershell
+python -m nuclei prepare
+python -m nuclei.kromp_data
+python -m nuclei.cohort_overlap
+python -m nuclei.kromp_eval --study results/contrast_study_long --out results/kromp_comparison/long --device cuda
+python -m nuclei.kromp_eval --study results/contrast_study --out results/kromp_comparison/compact --device cuda
+python -m nuclei.contrast_fidelity
+python -m nuclei.kromp_transitions
+python -m nuclei.kromp_figures
+python -m nuclei.check_kromp_results
+```
+
+To repeat training from scratch on CUDA, use fresh output directories. Each command fits four generators and four segmenters on each of three matched subsets. For new evaluations, pass those directories as `--study` and write the results under a new `--out` path. The release includes [compact](results/contrast_study/frozen.json) and [long](results/contrast_study_long/frozen.json) SHA-256 manifests. Supplementary scripts list input and output options with `--help`.
+
+```powershell
+python -m nuclei.contrast_training --schedule long --out runs/kromp_reproduction/long
+python -m nuclei.contrast_training --schedule compact --out runs/kromp_reproduction/compact
+```
+
+The [manuscript source](research/kromp_manuscript.md) includes all figure links. To rebuild the PDF, install the optional report dependencies with `python -m pip install -e ".[report]"` and run `python research/build_kromp_pdf.py`. The [cohort manifest](results/kromp_comparison/cohort/manifest.csv) records the official splits, preparation metadata, relative source paths and per-TIFF hashes. The [verification report](results/kromp_comparison/audit.json) covers both score tables, frozen fits, source-file checks and a separate pixel-level merge count.
+
 ## Run the study
 
 From the repository root in PowerShell, create an environment using Python 3.12. The recorded experiment used Python 3.12.10.
