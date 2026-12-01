@@ -8,10 +8,8 @@ dist/
 /data/
 /runs/
 *.pt
-!results/bbbc039/main/n10/r1/A/segmenter.pt
-!results/bbbc039/main/n10/r1/C/segmenter.pt
-!results/bbbc039/main/n10/r1/C/renderer.pt
-!results/bbbc039/main/n25/r1/B/segmenter.pt
+!results/bbbc039/main/*/*/*/segmenter.pt
+!results/bbbc039/main/*/*/*/renderer.pt
 *.npz
 !results/bbbc039/main/n10/r1/C/examples/*/*.npz
 .study.lock

@@ -1,0 +1,208 @@
+{
+  "arm": "C",
+  "budget": 10,
+  "split": "validation",
+  "fields": 48,
+  "settings": {
+    "crop_size": 256,
+    "batch_size": 2,
+    "width": 8,
+    "renderer_steps": 160,
+    "segmenter_steps": 200,
+    "validate_every": 100,
+    "learning_rate": 0.001,
+    "renderer_learning_rate": 0.0006,
+    "reconstruction_weight": 100.0,
+    "synthetic_fraction": 0.5,
+    "foreground_threshold": 0.5,
+    "boundary_threshold": 0.5,
+    "min_area": 12
+  },
+  "training_sources_sha256": {
+    "data.py": "b80155f4c6d112bcdbe18ac6241fb15b12907146680ebe3132bda51a25229272",
+    "models.py": "cee710526f226eea4160a9bc6fdf780cb91d6b76f619b94c6f0444768f8920f9",
+    "transforms.py": "2d3ef01679b8ff8ae4ca66e3c0898e40d4ab6ecb21b103796d51577cd1ed5b39",
+    "training.py": "90f32ed74c15d8418c9d044b04b3c8d20ee6ab0a3d786ef4871416334e828a36",
+    "metrics.py": "983129fc5c0f6efd165f97ef6414396622fbf9be1c675501588bcd6c3d99203f"
+  },
+  "source_study_sha256": "08274a8ba76e9ad3f69b518e09d5a1b2d36f95fff567a19872e72b3c17dc7e78",
+  "audit_sha256": "f418248283a604ef475e187b29c0eb7651044700fa5c2fb29dae45c69a4a341d",
+  "audit_contacts_sha256": "e872de22c5670d6b6d4df289ec0ec7bba6e40e0fbecb9a95c1f2cc6b88f28dee",
+  "audit_fields_sha256": "55e73719fa43fc8906afa8a706efc4feae3fd02905339ef483dd5447f17239c3",
+  "inference_hardware": {
+    "device": "cpu",
+    "gpu": null,
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "numpy": "2.2.6",
+      "scipy": "1.18.0",
+      "scikit-image": "0.25.2",
+      "pillow": "11.3.0",
+      "matplotlib": "3.10.6",
+      "tifffile": "2025.6.11"
+    }
+  },
+  "field_bootstrap_draws": 5000,
+  "field_bootstrap_seed": 713,
+  "inference_threads": 4,
+  "total_elapsed_seconds": 85.41304520000267,
+  "fits": [
+    {
+      "repeat": 1,
+      "seed": 3971,
+      "train_ids": [
+        "IXMtest_C05_s7_w1F71963FB-8F29-41CB-A5F5-07CB9584BBC5",
+        "IXMtest_K02_s3_w1FE99F6CA-8D35-4496-8F52-DBE55EFAB7E6",
+        "IXMtest_K11_s4_w139A2D71E-EC27-49CC-BDA0-1118747BDC76",
+        "IXMtest_M15_s8_w113217199-6161-475C-A786-265D0444C84B",
+        "IXMtest_K05_s7_w1816D5E2A-B9D8-48DA-9FE6-CBC35FE38C8D",
+        "IXMtest_G05_s6_w1AA0013DE-ED7A-428E-A17A-09959E7DC1A2",
+        "IXMtest_G16_s6_w1C3F175E2-0AF5-401C-AC5C-8E128A237B22",
+        "IXMtest_E19_s2_w1752F162C-2C91-4A67-BF4F-D073C3D88291",
+        "IXMtest_N23_s2_w16380EDDA-E5B8-4168-8BE7-F83AD9810680",
+        "IXMtest_N18_s5_w1A2FA7E05-3145-461D-9111-FAB41A7F6D6F"
+      ],
+      "selection_sha256": "3d074c608b78b7c13402119b9548607e3fb88dd34949380d5378dec796809912",
+      "source_model_sha256": "d5cf109994783bc16eaa72e7017e0d8e80eea23165554fdcd3ad1d396875c00b",
+      "source_backend": "cpu",
+      "source_gpu": null,
+      "source_packages": {
+        "torch": "2.8.0+cpu",
+        "numpy": "2.2.6",
+        "scipy": "1.18.0",
+        "scikit-image": "0.25.2",
+        "pillow": "11.3.0",
+        "matplotlib": "3.10.6",
+        "tifffile": "2025.6.11"
+      },
+      "source_python": "3.12.10",
+      "source_renderer_seconds": 20.678115599999728,
+      "refit_model_sha256": "9a1ec321933b60f93d098298171a4b038da35daa13ae11b9233f858946ab8c79",
+      "refit_renderer_seconds": 8.208644700003788,
+      "refit_hardware": {
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "python": "3.12.10",
+        "packages": {
+          "torch": "2.8.0+cu126",
+          "numpy": "2.2.6",
+          "scipy": "1.18.0",
+          "scikit-image": "0.25.2",
+          "pillow": "11.3.0",
+          "matplotlib": "3.10.6",
+          "tifffile": "2025.6.11"
+        }
+      },
+      "threads": 4,
+      "cuda_runtime": "12.6",
+      "cudnn": 91002,
+      "tf32_convolution": true,
+      "tf32_matmul": false
+    },
+    {
+      "repeat": 2,
+      "seed": 3972,
+      "train_ids": [
+        "IXMtest_H08_s8_w1418B93F8-515E-49A7-A9AE-CAF7A1589A38",
+        "IXMtest_K05_s7_w1816D5E2A-B9D8-48DA-9FE6-CBC35FE38C8D",
+        "IXMtest_G06_s3_w19ABE30DE-4BFC-4CD5-AD16-6C8BD6E69F9D",
+        "IXMtest_B12_s9_w1ABE4C6B8-6110-4D7D-B782-94C43FDC2E1F",
+        "IXMtest_P24_s9_w13AC6C03C-E8D7-4A23-B649-514BB4052F52",
+        "IXMtest_L21_s5_w122478CD2-80DC-4B4E-9BC8-A6F6239F4103",
+        "IXMtest_O24_s5_w175443699-7C4C-4E5F-9C5F-57A342CC87DE",
+        "IXMtest_A24_s9_w152CD6793-DA45-4975-869A-CBD49D645E37",
+        "IXMtest_E08_s2_w1588EDEBA-1BBA-4E49-810F-2EF2064C8846",
+        "IXMtest_L17_s1_w1DDC627E5-ADF1-441C-A437-D1D91CC0D498"
+      ],
+      "selection_sha256": "f7c9c37b523304878536ace185143db0fbcc714cd40e0db8bb5ec1a0d1d4feac",
+      "source_model_sha256": "310e5de228be5e3db734e8e00c1a41ed3ebd4662fcea4099ad527c726583d575",
+      "source_backend": "cuda",
+      "source_gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "source_packages": {
+        "torch": "2.8.0+cu126",
+        "numpy": "2.2.6",
+        "scipy": "1.18.0",
+        "scikit-image": "0.25.2",
+        "pillow": "11.3.0",
+        "matplotlib": "3.10.6",
+        "tifffile": "2025.6.11"
+      },
+      "source_python": "3.12.10",
+      "source_renderer_seconds": 5.324688299995614,
+      "refit_model_sha256": "ae9092c4ca9aa78af4cb37609c8d542661e5dca8678502592650342bf7d82657",
+      "refit_renderer_seconds": 25.106308300004457,
+      "refit_hardware": {
+        "device": "cpu",
+        "gpu": null,
+        "python": "3.12.10",
+        "packages": {
+          "torch": "2.8.0+cpu",
+          "numpy": "2.2.6",
+          "scipy": "1.18.0",
+          "scikit-image": "0.25.2",
+          "pillow": "11.3.0",
+          "matplotlib": "3.10.6",
+          "tifffile": "2025.6.11"
+        }
+      },
+      "threads": 4,
+      "cuda_runtime": null,
+      "cudnn": null,
+      "tf32_convolution": true,
+      "tf32_matmul": false
+    },
+    {
+      "repeat": 3,
+      "seed": 3973,
+      "train_ids": [
+        "IXMtest_P13_s6_w1270AEE06-D31F-421C-8147-13644F4C5B94",
+        "IXMtest_H18_s7_w1D78A9181-AF11-4219-9C1E-2DB2684E948E",
+        "IXMtest_K11_s4_w139A2D71E-EC27-49CC-BDA0-1118747BDC76",
+        "IXMtest_G16_s3_w1B4690283-D75E-4DFB-92B0-29419E8292C6",
+        "IXMtest_B12_s9_w1ABE4C6B8-6110-4D7D-B782-94C43FDC2E1F",
+        "IXMtest_O07_s6_w17884A281-85EA-4DD8-9D5A-42427988AE36",
+        "IXMtest_L03_s6_w1BE79472D-5E2C-422F-A16E-7AC0691C0FD8",
+        "IXMtest_D20_s9_w1588B4C42-5A0D-4B93-9A80-A6527CC1C411",
+        "IXMtest_H06_s4_w16261E805-AF5F-4785-BB65-C77B61FF39F7",
+        "IXMtest_M04_s3_w1A599DF67-1E7F-4A09-84FD-0080767A735C"
+      ],
+      "selection_sha256": "7d8cf19ef8a4a0887982c1cdd52897b94695d88da134248bbbdcdb75908012a9",
+      "source_model_sha256": "dffdd2882e2a02e9873d5f28c691f713c81c73a43b9de7406bdb89148d3f0c9b",
+      "source_backend": "cuda",
+      "source_gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "source_packages": {
+        "torch": "2.8.0+cu126",
+        "numpy": "2.2.6",
+        "scipy": "1.18.0",
+        "scikit-image": "0.25.2",
+        "pillow": "11.3.0",
+        "matplotlib": "3.10.6",
+        "tifffile": "2025.6.11"
+      },
+      "source_python": "3.12.10",
+      "source_renderer_seconds": 5.3870252999986405,
+      "refit_model_sha256": "a0adb836fb625988d2b5793c4d53d80a173df56959c47a0921db1f54bb48f2df",
+      "refit_renderer_seconds": 26.48589240000001,
+      "refit_hardware": {
+        "device": "cpu",
+        "gpu": null,
+        "python": "3.12.10",
+        "packages": {
+          "torch": "2.8.0+cpu",
+          "numpy": "2.2.6",
+          "scipy": "1.18.0",
+          "scikit-image": "0.25.2",
+          "pillow": "11.3.0",
+          "matplotlib": "3.10.6",
+          "tifffile": "2025.6.11"
+        }
+      },
+      "threads": 4,
+      "cuda_runtime": null,
+      "cudnn": null,
+      "tf32_convolution": true,
+      "tf32_matmul": false
+    }
+  ]
+}

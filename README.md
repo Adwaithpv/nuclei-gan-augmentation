@@ -4,6 +4,8 @@ This repository tests whether rendering extra fluorescence images from known nuc
 
 **The binary-mask GAN achieved the highest mean instance F1 at both budgets.** With 25 training fields it reached 0.834 F1 and a count error of 16.81 nuclei per test field. Conventional augmentation reached 0.820 and 18.77, and the boundary-conditioned GAN reached 0.821 and 17.51. With 10 training fields, the reconstruction-only renderer produced the lowest mean count error (17.33). These results average three repeats under the compact training schedule below. [Full report and figures](results/bbbc039/report/report.md)
 
+The [contact experiment](research/contact_study.md) tests what the renderers learned about two touching nuclei. It measures how removing one labelled interface changes fluorescence while keeping the foreground and all other instance identities fixed. The report includes paired results, comparisons with real fluorescence, and a proposed independent confirmation study.
+
 ## Run the study
 
 From the repository root in PowerShell, create an environment using Python 3.12. The recorded experiment used Python 3.12.10.
@@ -52,7 +54,7 @@ To match the reference hardware allocation, execute `pilot --device cpu`, then `
 
 ## Outputs
 
-The reference experiment directory is `results/bbbc039`. It contains the locked configuration, selected field IDs, seeds, environment and training history, weights, evaluation records and freeze manifest. The saved figure examples accompany the results so the report can be rebuilt from the repository. The first repeat supplies reference checkpoints for the 10-field conventional segmenter, boundary-GAN segmenter and boundary renderer, and the 25-field binary-GAN segmenter. Other checkpoints, additional examples and the downloaded dataset are local generated files excluded from Git. The reproduction command above creates a new set of weights.
+The reference experiment directory is `results/bbbc039`. It contains the locked configuration, selected field IDs, seeds, environment and training history, weights, evaluation records and freeze manifest. All 21 main segmenters and 15 main renderers accompany the contact experiment. The saved figure examples allow the original study report to be rebuilt. Pilot weights, additional examples and the downloaded dataset are local generated files excluded from Git. The reproduction command above creates a new set of weights.
 
 The [study report](results/bbbc039/report/report.md) includes the held-out results, paired uncertainty estimates and three figures. The [summary table](results/bbbc039/report/results.csv) gives estimates by arm and budget. The [paired table](results/bbbc039/report/paired.csv) gives the change between methods. The report also links results for individual fields, repeats and density groups.
 

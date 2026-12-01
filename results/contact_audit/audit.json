@@ -1,0 +1,32 @@
+{
+  "dataset": "BBBC039v1",
+  "split": "validation",
+  "fields_considered": 50,
+  "fields_scored": 48,
+  "eligible_pairs": 557,
+  "measurements": 720,
+  "selection_seed": 2026,
+  "bootstrap_seed": 713,
+  "draws": 5000,
+  "example_field": "IXMtest_A02_s1_w1051DAA7C-7042-435F-99F0-1E847D9B42CB",
+  "example_selection": "first eligible field by ID",
+  "torch": "2.8.0+cu126",
+  "inference_device": "cpu",
+  "renderer_sha256": {
+    "main/n10/r1/B/renderer.pt": "495c4eb594dc40f9d069489aba8be585bc68818e9a04f1295774c2a44f56f69e",
+    "main/n10/r1/C/renderer.pt": "d5cf109994783bc16eaa72e7017e0d8e80eea23165554fdcd3ad1d396875c00b",
+    "main/n10/r1/D/renderer.pt": "7871d7886f07bbd9ef36c0b777242534838703d2ef5e1dc098819d815dc1182a",
+    "main/n10/r2/B/renderer.pt": "66529d139211cc2fdccc62b59d2138113b93bfc7885b79a53d35e4e5152222c9",
+    "main/n10/r2/C/renderer.pt": "310e5de228be5e3db734e8e00c1a41ed3ebd4662fcea4099ad527c726583d575",
+    "main/n10/r2/D/renderer.pt": "8abfbfaed10247429c7e3f75eefad97d90ec71265d16e6db1d07bbd3f5741c3f",
+    "main/n10/r3/B/renderer.pt": "4041858c941cf9dfa22e46d1db20e9fdaba97baaffe717be1f1d61863c102a4e",
+    "main/n10/r3/C/renderer.pt": "dffdd2882e2a02e9873d5f28c691f713c81c73a43b9de7406bdb89148d3f0c9b",
+    "main/n10/r3/D/renderer.pt": "2b11ce1585e03c12edc3ff7b42fbcedcd82ca0d27d08e0079d432873a0fb97df",
+    "main/n25/r1/B/renderer.pt": "5a1dba6dc8321fefc9c66295b99cdbc42f8e3a292cac1de2dee40ba7052b185a",
+    "main/n25/r1/C/renderer.pt": "ba2b5efc23a48f636c0cc3ca07f02bc4c621948974a3cb75a648b9bec244335a",
+    "main/n25/r2/B/renderer.pt": "f2cc2015dee6168600e97d6a75c2c681b54e771c1fca25273838583bef6983c2",
+    "main/n25/r2/C/renderer.pt": "b15d394f53e300df550653b3f8176bd0d6a1e7ba9a6013d58119a7b85b137f52",
+    "main/n25/r3/B/renderer.pt": "c3d0c06f51706f8fcfab1f8863d5376f04a656ad09f6452cabbfb2ac0dd55898",
+    "main/n25/r3/C/renderer.pt": "9e2abbb9f9596183f6d5d79fd3ef9cfa36c0123e87e3c6836a00cd07547edee4"
+  }
+}
