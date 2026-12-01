@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "config": {
+    "name": "BBBC039 limited-label study",
+    "note": "Compute-limited experiment using a compact U-Net and a fixed training schedule. Interpret differences within this schedule.",
+    "base_seed": 3971,
+    "pilot_budgets": [
+      5,
+      10,
+      25,
+      50
+    ],
+    "main_budgets": [
+      10,
+      25
+    ],
+    "repeats": 3,
+    "reconstruction_budgets": [
+      10
+    ],
+    "training": {
+      "crop_size": 256,
+      "batch_size": 2,
+      "width": 8,
+      "renderer_steps": 160,
+      "segmenter_steps": 200,
+      "validate_every": 100,
+      "learning_rate": 0.001,
+      "renderer_learning_rate": 0.0006,
+      "reconstruction_weight": 100.0,
+      "synthetic_fraction": 0.5,
+      "foreground_threshold": 0.5,
+      "boundary_threshold": 0.5,
+      "min_area": 12
+    }
+  },
+  "split_digest": "75ee916e67bdbb74c2da3878397e37237166ed80a98ee06d1b8c9bde2094f8fd",
+  "training_sources_sha256": {
+    "data.py": "b80155f4c6d112bcdbe18ac6241fb15b12907146680ebe3132bda51a25229272",
+    "models.py": "cee710526f226eea4160a9bc6fdf780cb91d6b76f619b94c6f0444768f8920f9",
+    "transforms.py": "2d3ef01679b8ff8ae4ca66e3c0898e40d4ab6ecb21b103796d51577cd1ed5b39",
+    "training.py": "90f32ed74c15d8418c9d044b04b3c8d20ee6ab0a3d786ef4871416334e828a36",
+    "metrics.py": "983129fc5c0f6efd165f97ef6414396622fbf9be1c675501588bcd6c3d99203f"
+  }
+}

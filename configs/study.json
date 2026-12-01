@@ -1,0 +1,24 @@
+{
+  "name": "BBBC039 limited-label study",
+  "note": "Compute-limited experiment using a compact U-Net and a fixed training schedule. Interpret differences within this schedule.",
+  "base_seed": 3971,
+  "pilot_budgets": [5, 10, 25, 50],
+  "main_budgets": [10, 25],
+  "repeats": 3,
+  "reconstruction_budgets": [10],
+  "training": {
+    "crop_size": 256,
+    "width": 8,
+    "batch_size": 2,
+    "renderer_steps": 160,
+    "segmenter_steps": 200,
+    "validate_every": 100,
+    "learning_rate": 0.001,
+    "renderer_learning_rate": 0.0006,
+    "reconstruction_weight": 100.0,
+    "synthetic_fraction": 0.5,
+    "foreground_threshold": 0.5,
+    "boundary_threshold": 0.5,
+    "min_area": 12
+  }
+}

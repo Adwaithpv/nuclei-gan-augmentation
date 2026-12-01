@@ -1,0 +1,9 @@
+figure,panel,field_id,phase,split,arm,budget,repeat,object_id,y_start,y_stop,x_start,x_stop
+generation_quality.png,crop 1,IXMtest_K02_s3_w1FE99F6CA-8D35-4496-8F52-DBE55EFAB7E6,main,train,C,10,1,,,,,
+generation_quality.png,crop 2,IXMtest_N18_s5_w1A2FA7E05-3145-461D-9111-FAB41A7F6D6F,main,train,C,10,1,,,,,
+generation_quality.png,crop 3,IXMtest_G05_s6_w1AA0013DE-ED7A-428E-A17A-09959E7DC1A2,main,train,C,10,1,,,,,
+generation_quality.png,crop 4,IXMtest_E19_s2_w1752F162C-2C91-4A67-BF4F-D073C3D88291,main,train,C,10,1,,,,,
+segmentation_failures.png,Missed,IXMtest_I12_s1_w18A06F07F-CD8F-4056-B041-3967BE48AD78,main,test,C,10,1,81,149,253,230,334
+segmentation_failures.png,Merge,IXMtest_C23_s2_w10533E965-3DC3-4556-9C26-EA8DD4F8DE61,main,test,C,10,1,11,0,104,10,114
+segmentation_failures.png,Split,IXMtest_F12_s8_w1DBD80811-5297-4415-ACD1-EC9286BE76A4,main,test,C,10,1,4,132,188,335,391
+segmentation_failures.png,Crowded,IXMtest_I12_s1_w18A06F07F-CD8F-4056-B041-3967BE48AD78,main,test,C,10,1,,69,173,273,377

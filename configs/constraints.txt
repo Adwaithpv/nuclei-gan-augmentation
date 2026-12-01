@@ -1,0 +1,10 @@
+# Direct runtime dependencies used for the reference study (Python 3.12.10).
+# Install the desired PyTorch build for your hardware before the editable install.
+torch==2.8.0
+numpy==2.2.6
+scipy==1.18.0
+scikit-image==0.25.2
+pillow==11.3.0
+matplotlib==3.10.6
+tifffile==2025.6.11
+filelock==4.0.7

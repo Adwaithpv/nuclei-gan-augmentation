@@ -1,0 +1,34 @@
+{
+  "renderer_seconds": 0.0,
+  "segmenter_seconds": 11.182447899998806,
+  "renderer_steps": 0,
+  "segmenter_steps": 200,
+  "real_presentations": 400,
+  "synthetic_presentations": 0,
+  "best_step": 200,
+  "best_validation_f1": 0.7888971407352395,
+  "validation_history": [
+    {
+      "step": 100,
+      "instance_f1": 0.7717873666320461,
+      "count_mae": 29.26
+    },
+    {
+      "step": 200,
+      "instance_f1": 0.7888971407352395,
+      "count_mae": 27.48
+    }
+  ],
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "python": "3.12.10",
+  "packages": {
+    "torch": "2.8.0+cu126",
+    "numpy": "2.2.6",
+    "scipy": "1.18.0",
+    "scikit-image": "0.25.2",
+    "pillow": "11.3.0",
+    "matplotlib": "3.10.6",
+    "tifffile": "2025.6.11"
+  }
+}
