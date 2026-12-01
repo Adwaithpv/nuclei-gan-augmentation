@@ -1,0 +1,47 @@
+{
+  "best_step": 200,
+  "best_validation_f1": 0.7946274616571377,
+  "validation_history": [
+    {
+      "step": 100,
+      "instance_f1": 0.7537517053206003,
+      "count_mae": 20.84
+    },
+    {
+      "step": 200,
+      "instance_f1": 0.7946274616571377,
+      "count_mae": 29.3
+    }
+  ],
+  "synthetic_presentations": 200,
+  "real_presentations": 200,
+  "renderer_seconds": 4.789157100000011,
+  "segmenter_seconds": 13.080298100001528,
+  "renderer_steps": 160,
+  "segmenter_steps": 200,
+  "renderer_diagnostics": {
+    "mean_discriminator": 0.0584061570596532,
+    "mean_l1": 0.2073692237958312,
+    "mean_adversarial": 4.566455547511578,
+    "mean_auxiliary": 0.0,
+    "eligible_units": 0,
+    "eligible_crops": 0,
+    "positive_auxiliary_steps": 0
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "python": "3.12.10",
+  "packages": {
+    "torch": "2.8.0+cu126",
+    "numpy": "2.2.6",
+    "scipy": "1.18.0",
+    "scikit-image": "0.25.2",
+    "pillow": "11.3.0",
+    "matplotlib": "3.10.6",
+    "tifffile": "2025.6.11"
+  },
+  "checkpoint_sha256": {
+    "renderer.pt": "4fa6ee13e16fe90fa9b45833d28f8637f3d6f820018dd44e6a378258ce3ff766",
+    "segmenter.pt": "5d1d6c7bd060409ca8ee633857f40b3222605b69a57df59682f0a8ba467398e7"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schedule": "compact",
+  "base_study": "08274a8ba76e9ad3f69b518e09d5a1b2d36f95fff567a19872e72b3c17dc7e78",
+  "arms": [
+    "B",
+    "C",
+    "S",
+    "M"
+  ],
+  "budget": 10,
+  "repeats": [
+    1,
+    2,
+    3
+  ],
+  "device": "cuda",
+  "config": {
+    "crop_size": 256,
+    "batch_size": 2,
+    "width": 8,
+    "renderer_steps": 160,
+    "segmenter_steps": 200,
+    "validate_every": 100,
+    "learning_rate": 0.001,
+    "renderer_learning_rate": 0.0006,
+    "reconstruction_weight": 100.0,
+    "synthetic_fraction": 0.5,
+    "foreground_threshold": 0.5,
+    "boundary_threshold": 0.5,
+    "min_area": 12
+  },
+  "smooth_l1_beta": 0.05,
+  "auxiliary_weight": 25.0,
+  "sharpening_target": 0.1,
+  "M": "Mean per eligible contact smooth-L1 of signed generated minus observed bilateral flank-seam gap",
+  "S": "Mean per complete nucleus smooth-L1 of positive deficit below fixed interior-minus-contour gap",
+  "source_sha256": {
+    "contrast_training.py": "0d89a76f87db4d529a9027c0e108ee00ef5cef4ae03668c35b67a9f06f2e8aee",
+    "contacts.py": "7396c57987ccefa05c42055fa827fde6d243be2714635e169f6e166195a549fb",
+    "training.py": "90f32ed74c15d8418c9d044b04b3c8d20ee6ab0a3d786ef4871416334e828a36",
+    "models.py": "cee710526f226eea4160a9bc6fdf780cb91d6b76f619b94c6f0444768f8920f9",
+    "transforms.py": "2d3ef01679b8ff8ae4ca66e3c0898e40d4ab6ecb21b103796d51577cd1ed5b39",
+    "data.py": "b80155f4c6d112bcdbe18ac6241fb15b12907146680ebe3132bda51a25229272",
+    "metrics.py": "983129fc5c0f6efd165f97ef6414396622fbf9be1c675501588bcd6c3d99203f"
+  }
+}
