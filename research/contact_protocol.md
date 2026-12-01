@@ -1,0 +1,15 @@
+# Does the renderer use the boundary between two touching nuclei?
+
+## Development experiment
+
+This is a follow-up prompted by the completed BBBC039 comparison and inspection of four training crops. The following choices were recorded before scoring the new contact experiment. The original study and its test results informed the question. The original validation fields serve as a development cohort.
+
+- Evaluate the 15 frozen renderers from the original matrix. The primary model is the boundary-conditioned GAN trained with 10 fields. Controls are the matched binary GAN and the rich-input reconstruction-only renderer. The 25-field GANs provide a secondary budget comparison.
+- Consider all 50 published validation fields. Choose one eligible touching pair per field by a deterministic, mask-only rule. Keep the pair and crop identical across all models and repeats. Record each field's eligibility, chosen IDs and crop coordinates. Every eligible field contributes the same weight.
+- Use a 256 × 256 crop around a pair of complete nuclei with at least eight shared four-neighbour edges. Keep the annotation as supplied for the first input. In a copy, change the second nucleus's ID to the first nucleus's ID. Recompute the existing conditioning channels for each layout. Verify that the foreground is identical and that a global renaming of IDs leaves the rich conditioning maps identical.
+- Measure the mean intensity along the original contact and on strips inside each nucleus, 3–6 pixels from it. Give each nucleus half the weight. Use identical pixels in the real image and both renderings. Preserve the original per-field fluorescence normalization and the generator's output scale.
+- Define the **contact contrast** as flank intensity minus contact intensity. The primary endpoint is the intact rendering's contrast minus the merged rendering's contrast. Positive values indicate that retaining the two identities deepens the rendered intensity valley. Measure intact-versus-real absolute contrast error separately. The microscope records only the intact scene.
+- The binary generator receives identical tensors for the two inputs and should return exactly identical images. Record this control across the whole image, the separate seam and flank changes, and the absolute intensity change in remote foreground at least 20 pixels from the target pair. Both the boundary and per-instance distance channels can change under the merge.
+- Average over the three matched runs for each field. Use 5,000 paired field bootstrap draws (seed 713) for intervals conditional on these fitted models. Show separate repeat estimates. Treat comparisons between arms and budgets as descriptive. No threshold, geometry or model will be chosen using the original test images.
+
+The experiment tests a response of the rendering software to changing its input. A corresponding biological fusion event is unobserved. Distinguishing poor response from an underlying weak real-image contact requires measuring the real contact on exactly the same pixels.
