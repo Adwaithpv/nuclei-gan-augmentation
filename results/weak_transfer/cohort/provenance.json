@@ -1,0 +1,16 @@
+{
+  "collection": "Bilkent NucleusSegData extended edition",
+  "source": "https://www.cs.bilkent.edu.tr/~gunduz/downloads/NucleusSegData/",
+  "archive_url": "https://www.cs.bilkent.edu.tr/~gunduz/downloads/NucleusSegData/NucleusSegDataExtended.zip",
+  "archive_sha256": "31c382666dd8b6d4f5989c468998e932bb38bd5288d8ae37317baa94fbdff111",
+  "manifest_sha256": "a16f2333d3758c073daf88ad619e0b4b75c4cd40a1460be7b7e5ddae7c0d7897",
+  "license_and_access": "Publicly downloadable for research purposes only. Authors request citation. Original archive is not redistributed by this project.",
+  "publications": [
+    "https://doi.org/10.1002/cyto.a.23594",
+    "https://pubmed.ncbi.nlm.nih.gov/23549886/"
+  ],
+  "imaging": "Hoechst 33258 nuclear fluorescence, 20x objective, RGB JPEG release. Extract the native blue channel identically for every field; apply the original BBBC039 per-field normalization. No test-dependent channel selection.",
+  "labels": "The .gold file is a full H W integer label matrix. Preserve positive IDs and zero background without dilation, interpolation, gap closing or relabeling. Dimensions are native pixels.",
+  "splits": "Exactly one extended release. The two official test folders identify Huh7 and HepG2. The training folder does not identify per-field cell line. No acquisition batch or donor IDs.",
+  "known_limitations": "Two cell lines and unknown replicate structure limit independent inference. No physical pixel calibration supplied. HepG2 cultures can grow in overlapping layers."
+}

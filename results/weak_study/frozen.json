@@ -1,0 +1,35 @@
+{
+  "protocol_sha256": "00cecf772cf81e1d573a3f51d89fb9e5a3482aa1b3f1e122f9b1ad139e148433",
+  "sha256": {
+    "n10/r1/W/renderer.pt": "4016ff74af25f456f49228bb2118f9ef52bb3b08b2afb55f92ba88c3c4985c2d",
+    "n10/r1/W/segmenter.pt": "bbfb0568d36914321d8f26814f01ea7ac09d0ec31c89ed253efd79e8d765b666",
+    "n10/r1/W/selection.json": "00a63045abc6cba86280279caf5090a6ac22daecf8938bdbfc0b707003ffc154",
+    "n10/r1/W/training.json": "702d1fde0d8243aa831476269cfd2918d3c8f272c471a62edd85c7c36281bf62",
+    "n10/r2/W/renderer.pt": "0a3186c0c059f5916b715a0cd219ab2664fbda60f514b624a46aab1b7c8d3b33",
+    "n10/r2/W/segmenter.pt": "957f235bd8affde89923262858c3b280c6a17960b80ec52bf3e38472ff6b9838",
+    "n10/r2/W/selection.json": "c694d066a0efbdf0ec5ebc5b08bb3691190e6b8a775515a0851be26e6e6a7a67",
+    "n10/r2/W/training.json": "84cf2a83832831df60c09404669a871b436a39a6cb30c1918bff138999608d23",
+    "n10/r3/W/renderer.pt": "f94cc458edb21a55f0a247858811aab57d0eb958d5bf98b7c6b13f79c3a080fb",
+    "n10/r3/W/segmenter.pt": "5938d51db47d0454886336741dd14f78a7453bef66a462639649c352cc9a3b35",
+    "n10/r3/W/selection.json": "316a8245bd76dcb2c000c648ce57081929e9eba2afb37f3426f7660605a1e14b",
+    "n10/r3/W/training.json": "6185051d0e19455a8dad07d025d6015a34644071d771de64e733ab6a23bda8c8"
+  },
+  "comparator": {
+    "root": "../contrast_study_long",
+    "frozen_sha256": "8b640a388413d5d895311af00e97825cea598f34f070528af0cc8d7417ac38c2",
+    "sha256": {
+      "n10/r1/C/renderer.pt": "0b6ae1f82f92473922001881c96d682e00503249d77299f4c50c3b2e31164a9a",
+      "n10/r1/C/segmenter.pt": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
+      "n10/r1/C/selection.json": "cd236ccf11294cc5dd9a81e26188bbcc45e6436fc05d74f65b76f8d1a9bd7b78",
+      "n10/r1/C/training.json": "756069653247030c2d10558611bb288304d3495fd1bc22e84c93262515659926",
+      "n10/r2/C/renderer.pt": "70d978f85a753d04a92af1de8c86c2db832902bde790c3f7b9f7fd49d47bcac4",
+      "n10/r2/C/segmenter.pt": "546773ed397e8cda8b6ab43d6c9f4dfd687d3ccfe0f4c770f04029890164e54e",
+      "n10/r2/C/selection.json": "7d4dec74d1d3f8ca0396426dc8c085071357dcc4239d08fdbdfe44f1b645e3e4",
+      "n10/r2/C/training.json": "ee55780b19fe219fd939ff9be6012eb522c9bcd797f142265e1c97bdd9491101",
+      "n10/r3/C/renderer.pt": "e492241e5143b07e355fb171f2c0b09a781695ac73adea2c2871236aae1cd5e0",
+      "n10/r3/C/segmenter.pt": "86736c103b5f022abc941f2d4ac7fbd8e8f313bb940cde63fd5d09a9c7e7cd54",
+      "n10/r3/C/selection.json": "9154335e4aa1842e28947d85a33b4ffd4dcaf3863a273e288361be3b4d460109",
+      "n10/r3/C/training.json": "f91942280447a2616d13626f97d3b83295457d62c5359aeea2b2e70aa03e16de"
+    }
+  }
+}

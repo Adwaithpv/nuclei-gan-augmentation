@@ -1,0 +1,5 @@
+comparison,dataset_1,field_1,split_1,dataset_2,field_2,split_2,pixel_hash_equal,max_thumbnail_correlation
+bilkent_same_split,Bilkent,hepg2_ts7,test,Bilkent,hepg2_ts9,test,False,0.3888009279652325
+bilkent_cross_split,Bilkent,hepg2_ts17,test,Bilkent,tr12,train,False,0.43176758016650635
+bilkent_vs_bbbc039,Bilkent,tr2,train,BBBC039,IXMtest_L10_s6_w12D12D64C-2639-4CA8-9BB4-99F92C9B7068,validation,False,0.4099139476253488
+bilkent_vs_kromp,Bilkent,huh7_ts1,test,Kromp,normal_4,train,False,0.4373633662147779

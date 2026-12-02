@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Bilkent": 61,
+    "BBBC039": 200,
+    "Kromp": 79
+  },
+  "compared_pairs": {
+    "bilkent_same_split": 930,
+    "bilkent_cross_split": 900,
+    "bilkent_vs_bbbc039": 12200,
+    "bilkent_vs_kromp": 4819
+  },
+  "threshold": 0.98,
+  "flagged_pairs": 0,
+  "max_thumbnail_correlations": {
+    "bilkent_same_split": 0.3888009279652325,
+    "bilkent_cross_split": 0.43176758016650635,
+    "bilkent_vs_bbbc039": 0.4099139476253488,
+    "bilkent_vs_kromp": 0.4373633662147779
+  },
+  "algorithm": "Raw decoded channel and dimensions SHA-256 plus maximum normalized 32x32 thumbnail correlation across eight orientations. Screened each Bilkent pair and every Bilkent field versus all 200 BBBC039 and 79 Kromp fields. Cropped duplicates and unknown biological identities can escape a whole-field pixel audit."
+}

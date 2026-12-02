@@ -1,0 +1,52 @@
+{
+  "arms": [
+    "W",
+    "C"
+  ],
+  "budget": 10,
+  "seeds": [
+    3971,
+    3972,
+    3973
+  ],
+  "device": "cuda",
+  "config": {
+    "crop_size": 256,
+    "batch_size": 2,
+    "width": 8,
+    "renderer_steps": 800,
+    "segmenter_steps": 1000,
+    "validate_every": 500,
+    "learning_rate": 0.001,
+    "renderer_learning_rate": 0.0006,
+    "reconstruction_weight": 100.0,
+    "synthetic_fraction": 0.5,
+    "foreground_threshold": 0.5,
+    "boundary_threshold": 0.5,
+    "min_area": 12
+  },
+  "target_gap_scale": 0.28,
+  "smooth_l1_beta": 0.05,
+  "auxiliary_weight": 25.0,
+  "target": "Signed observed U2OS contact contrast multiplied by 0.28, chosen from 0.037/0.133 rounded using previous Kromp and BBBC039 observations.",
+  "objective": "Paired reconstruction and adversarial terms use the full original image. Only the target of the contact term is attenuated.",
+  "comparator": {
+    "root": "../contrast_study_long",
+    "frozen_sha256": "8b640a388413d5d895311af00e97825cea598f34f070528af0cc8d7417ac38c2",
+    "sha256": {
+      "n10/r1/C/renderer.pt": "0b6ae1f82f92473922001881c96d682e00503249d77299f4c50c3b2e31164a9a",
+      "n10/r1/C/segmenter.pt": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
+      "n10/r1/C/selection.json": "cd236ccf11294cc5dd9a81e26188bbcc45e6436fc05d74f65b76f8d1a9bd7b78",
+      "n10/r1/C/training.json": "756069653247030c2d10558611bb288304d3495fd1bc22e84c93262515659926",
+      "n10/r2/C/renderer.pt": "70d978f85a753d04a92af1de8c86c2db832902bde790c3f7b9f7fd49d47bcac4",
+      "n10/r2/C/segmenter.pt": "546773ed397e8cda8b6ab43d6c9f4dfd687d3ccfe0f4c770f04029890164e54e",
+      "n10/r2/C/selection.json": "7d4dec74d1d3f8ca0396426dc8c085071357dcc4239d08fdbdfe44f1b645e3e4",
+      "n10/r2/C/training.json": "ee55780b19fe219fd939ff9be6012eb522c9bcd797f142265e1c97bdd9491101",
+      "n10/r3/C/renderer.pt": "e492241e5143b07e355fb171f2c0b09a781695ac73adea2c2871236aae1cd5e0",
+      "n10/r3/C/segmenter.pt": "86736c103b5f022abc941f2d4ac7fbd8e8f313bb940cde63fd5d09a9c7e7cd54",
+      "n10/r3/C/selection.json": "9154335e4aa1842e28947d85a33b4ffd4dcaf3863a273e288361be3b4d460109",
+      "n10/r3/C/training.json": "f91942280447a2616d13626f97d3b83295457d62c5359aeea2b2e70aa03e16de"
+    }
+  },
+  "weak_training_sha256": "5483fbbd7940d7aa5ef764d2f2fe0e5912baa85df5816111e242b2d46d6b6905"
+}

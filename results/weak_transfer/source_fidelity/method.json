@@ -1,0 +1,22 @@
+{
+  "split": "BBBC039 validation",
+  "fields_considered": 50,
+  "fields_scored": 48,
+  "target_scale": 0.28,
+  "row_count": 432,
+  "selection_seed": 2026,
+  "device": "cpu",
+  "renderer_sha256": {
+    "n10/r1/W/renderer.pt": "4016ff74af25f456f49228bb2118f9ef52bb3b08b2afb55f92ba88c3c4985c2d",
+    "n10/r2/W/renderer.pt": "0a3186c0c059f5916b715a0cd219ab2664fbda60f514b624a46aab1b7c8d3b33",
+    "n10/r3/W/renderer.pt": "f94cc458edb21a55f0a247858811aab57d0eb958d5bf98b7c6b13f79c3a080fb",
+    "n10/r1/C/renderer.pt": "0b6ae1f82f92473922001881c96d682e00503249d77299f4c50c3b2e31164a9a",
+    "n10/r2/C/renderer.pt": "70d978f85a753d04a92af1de8c86c2db832902bde790c3f7b9f7fd49d47bcac4",
+    "n10/r3/C/renderer.pt": "e492241e5143b07e355fb171f2c0b09a781695ac73adea2c2871236aae1cd5e0",
+    "n10/r1/M/renderer.pt": "6349a569dca6cdf458bea30ea777218cd37db78aff2ffb9aaff2459d9c8d0f27",
+    "n10/r2/M/renderer.pt": "2d12059b79ca7e3cff7f6feb66b9ace679f6dd18eee08c514327ccf4dc357839",
+    "n10/r3/M/renderer.pt": "e5bf40cd438bdd95aa22a9e927dd91ea921c7b153edd61ec087c77c8e0ac6330"
+  },
+  "weighting": "One mask-selected contact per eligible source field. All fields and fitted repeats receive equal weight.",
+  "errors": "Both MAEs use intact renderings. The attenuated target is 0.28 times the observed same-contact gap; the observed target is the original measured gap."
+}
