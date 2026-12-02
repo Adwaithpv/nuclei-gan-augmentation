@@ -9,10 +9,11 @@ import json
 from math import isclose
 from pathlib import Path
 from statistics import fmean
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
 from .kromp_data import ARCHIVE_SHA256, load_field, read_manifest
@@ -58,6 +59,50 @@ def check_number(actual, expected, where):
                 f"Mismatch at {where}: stored {actual}, computed {expected}")
 
 
+def verify_foreground_partition(native, decoded, ident, assignments=None):
+    """Each scored nucleus must occupy pixels from exactly one release-TIFF label."""
+    require(native.shape == decoded.shape and np.array_equal(native > 0, decoded > 0),
+            f"Native annotation foreground changed at {ident}")
+    positive = native > 0
+    # Pack the two integer labels so that one unique pair describes each assignment.
+    pairs, sizes = np.unique((decoded[positive].astype(np.uint64) << 32) | native[positive].astype(np.uint64),
+                             return_counts=True)
+    decoded_count = len(np.unique(pairs >> 32))
+    require(len(pairs) == decoded_count, f"Decoded instance spans multiple release labels at {ident}")
+    if assignments is not None:
+        observed = {(int(pair) & 0xFFFFFFFF, int(pair) >> 32): int(area) for pair, area in zip(pairs, sizes)}
+        require(assignments == observed, f"Source-object assignments differ from decoded TIFF at {ident}")
+    return len(np.unique(native[positive])), decoded_count
+
+
+def verify_direct_ownership(native, decoded, layer, annotations, ident):
+    """Replay the SVG back to front, checking every directly supported instance pixel."""
+    occupied = np.zeros(native.shape, dtype=bool)
+    checked = 0
+    for element, row in reversed(list(zip(layer, annotations, strict=True))):
+        points = [tuple(round(float(value)) for value in xy.split(",")) for xy in element.get("points", "").split()]
+        if not points:
+            continue
+        canvas = Image.new("1", (native.shape[1], native.shape[0]))
+        ImageDraw.Draw(canvas).polygon(points, fill=1)
+        painted = np.asarray(canvas)
+        visible = painted & ~occupied
+        occupied |= painted
+        claims, sizes = np.unique(native[visible & (native > 0)], return_counts=True)
+        if not len(claims):
+            require(row["status"] != "matched", f"SVG object lacks positive TIFF pixels at {ident}")
+            continue
+        winner = claims[sizes.argmax()]
+        require(2 * sizes.max() > sizes.sum() and row["status"] == "matched" and int(row["native_id"]) == winner,
+                f"SVG majority assignment at {ident}/{row['source_element']}")
+        expected = int(row["decoded_id"])
+        supported = visible & (native == winner)
+        require(np.all(decoded[supported] == expected),
+                f"Directly owned pixels assigned to another object at {ident}/{row['source_element']}")
+        checked += int(supported.sum())
+    return checked
+
+
 def source_inventory(root, overlap):
     """Compare extracted files and split labels directly with the original repository ZIP."""
     archive = root / "archives" / "dataset.zip"
@@ -65,6 +110,20 @@ def source_inventory(root, overlap):
     provenance = read_json(root / "provenance.json")
     require(sha(archive) == provenance["archive_sha256"] == ARCHIVE_SHA256, "Kromp archive hash mismatch")
     require(sha(root / "manifest.csv") == provenance["manifest_sha256"], "Kromp manifest hash mismatch")
+    for name in ("manifest.csv", "provenance.json", "audit_fields.csv", "audit_objects.csv", "identity_audit.json"):
+        require(sha(root / name) == sha(overlap / name), f"Scored and published cohort differ at {name}")
+    identity = read_json(root / "identity_audit.json")
+    require(provenance["identity_audit_sha256"] == sha(root / "identity_audit.json")
+            and identity["source_archive_sha256"] == ARCHIVE_SHA256
+            and identity["manifest_sha256"] == provenance["manifest_sha256"]
+            and all(identity[name + "_sha256"] == sha(root / (name + ".csv"))
+                    for name in ("audit_fields", "audit_objects")), "Identity audit input hashes differ")
+    field_audits = {r["field_id"]: r for r in rows(root / "audit_fields.csv")}
+    object_audits = defaultdict(list)
+    for r in rows(root / "audit_objects.csv"):
+        object_audits[r["field_id"]].append(r)
+    require(set(field_audits) == set(object_audits) == {f.id for f in inventory}, "Identity audit field coverage")
+    changes = {}
     with ZipFile(archive) as z:
         info = z.read("image_description.csv").decode("utf-8-sig")
         official = {r["Image_Name"]: r for r in csv.DictReader(io.StringIO(info), delimiter=";")}
@@ -76,17 +135,40 @@ def source_inventory(root, overlap):
             tissue = row["Preparation"] == "tissue section"
             require(bool(field.group) == tissue and (not tissue or row["Diagnosis"] in field.group),
                     f"Specimen identifier unsupported for {field.id}")
-            for path, folder, expected in ((field.image, "rawimages", field.image_sha256),
-                                           (field.mask, "groundtruth", field.mask_sha256)):
-                member = f"{folder}/{field.id}.tif"
+            originals = ((field.image, field.image_sha256, f"rawimages/{field.id}.tif"),
+                         (field.source_mask, field.source_mask_sha256, f"groundtruth/{field.id}.tif"),
+                         (field.source_svg, field.source_svg_sha256, f"groundtruth_svgs/{field.id}.svg"))
+            for path, expected, member in originals:
                 require(path == root / member and hashlib.sha256(z.read(member)).hexdigest() == expected == sha(path),
-                        f"TIFF provenance at {member}")
+                        f"Original archive provenance at {member}")
+            require(sha(field.mask) == field.mask_sha256, f"Decoded TIFF provenance at {field.id}")
+            source_svg = ElementTree.parse(field.source_svg)
+            layer, = [elem for elem in source_svg.getroot() if elem.get("id", "").lower() == "single_nuclei"]
+            objects = object_audits[field.id]
+            require([(int(r["source_element"]), r["element_type"]) for r in objects] ==
+                    [(index, elem.tag.split("}")[-1]) for index, elem in enumerate(layer, 1)],
+                    f"Missing or misidentified SVG element at {field.id}")
+            assigned = [r for r in objects if r["status"] == "matched"]
+            claims = {(int(r["native_id"]), int(r["decoded_id"])): int(r["decoded_pixels"]) for r in assigned}
+            require(len(assigned) == len(claims), f"Multiple source objects assigned to one instance at {field.id}")
+            with Image.open(field.source_mask) as original, Image.open(field.mask) as scored:
+                native, decoded = np.asarray(original), np.asarray(scored)
+                native_n, decoded_n = verify_foreground_partition(native, decoded, field.id, claims)
+                r = field_audits[field.id]
+                require((native_n, decoded_n) == (int(r["native_ids"]), int(r["decoded_ids"])),
+                        f"Identity counts at {field.id}")
+                if not np.array_equal(native, decoded):
+                    changes[field.id] = {"split": field.split, "release_scalar_ids": native_n,
+                                         "scored_instances": decoded_n,
+                                         "direct_source_pixels_checked": verify_direct_ownership(
+                                             native, decoded, layer, objects, field.id)}
     require(Counter(f.split for f in inventory) == {"train": 42, "test": 37}, "Official Kromp partition")
+    require(sorted(changes) == sorted(identity["changed_fields"]), "Decoded field changes differ from identity audit")
     screen = read_json(overlap / "overlap.json")
     require(screen["compared_pairs"]["cross_dataset"] == 200 * 79 and
             screen["compared_pairs"]["kromp_cross_split"] == 42 * 37 and
             screen["flagged_pairs"] == len(rows(overlap / "flags.csv")), "Overlap screen coverage")
-    return {f.id: f for f in inventory if f.split == "test"}
+    return {f.id: f for f in inventory if f.split == "test"}, changes
 
 
 def check_training(study, schedule, bbbc, base):
@@ -136,22 +218,37 @@ def check_training(study, schedule, bbbc, base):
     return {k: v for k, v in verified.items() if k.endswith("segmenter.pt")}
 
 
-def direct_merge_counts(reference, prediction):
-    """Dilate each complete reference separately and count shared predicted IDs by pixel."""
+def direct_reference_counts(reference, prediction=None):
+    """Count objects and four-edge contacts by dilating each object's pixels."""
     frame_ids = set(np.concatenate([reference[0], reference[-1], reference[:, 0], reference[:, -1]]))
     pairs, majority = set(), {}
+    n_true = visible = isolated = 0
     for ident, box in enumerate(ndi.find_objects(reference), start=1):
-        if box is None or ident in frame_ids:
+        if box is None:
             continue
+        n_true += 1
+        if ident in frame_ids:
+            continue
+        visible += 1
         padded = tuple(slice(max(0, a.start - 1), min(b, a.stop + 1)) for a, b in zip(box, reference.shape))
         labels = reference[padded]
         obj = labels == ident
-        neighbors = set(np.unique(labels[ndi.binary_dilation(obj) & ~obj]))
+        neighbors = set(np.unique(labels[ndi.binary_dilation(obj) & ~obj])) - {0}
+        isolated += not neighbors
         pairs.update((ident, int(other)) for other in neighbors if other > ident and other not in frame_ids)
-        counts = Counter(prediction[padded][obj].tolist())
-        pixels = int(obj.sum())
-        majority[ident] = {p for p, n in counts.items() if p and 2 * n >= pixels}
-    return len(pairs), sum(bool(majority[a] & majority[b]) for a, b in pairs)
+        if prediction is not None:
+            counts = Counter(prediction[padded][obj].tolist())
+            pixels = int(obj.sum())
+            majority[ident] = {p for p, n in counts.items() if p and 2 * n >= pixels}
+    result = {"n_true": n_true, "visible": visible, "isolated": isolated, "pairs": len(pairs)}
+    if prediction is not None:
+        result["merged"] = sum(bool(majority[a] & majority[b]) for a, b in pairs)
+    return result
+
+
+def direct_merge_counts(reference, prediction):
+    counts = direct_reference_counts(reference, prediction)
+    return counts["pairs"], counts["merged"]
 
 
 def raw_panel(path, fields):
@@ -312,21 +409,48 @@ def check_coverage_and_oracle(dest, panel, fields):
             check_number(row[key], estimate, f"oracle_summary/{row['metric']}/{key}")
 
 
-def pixel_replay(study, fields, obs, device):
+def check_transitions(table, panel):
+    """Reconcile the paired transition table against both primary-arm marginals."""
+    counts = Counter()
+    flags = {"True": 1, "False": 0, "1": 1, "0": 0}
+    for row in rows(table):
+        state = tuple(flags.get(row[f"{arm}_merged"]) for arm in "CM")
+        state += tuple(int(row[f"{arm}_matches"]) for arm in "CM")
+        n = int(row["observations"])
+        require(None not in state and all(k in (0, 1, 2) for k in state[2:]) and n > 0 and state not in counts,
+                f"Invalid or duplicate transition {state}")
+        counts[state] = n
+    for i, arm in enumerate("CM"):
+        totals = Counter()
+        for (model, _, _), field in panel.items():
+            if model == arm:
+                totals.update({key: field[key] for key in ("pairs", "merged", "neither_matched", "one_matched", "separated")})
+        require(sum(counts.values()) == totals["pairs"], f"Transition pair coverage for {arm}")
+        require(sum(n for state, n in counts.items() if state[i]) == totals["merged"],
+                f"Transition merge counts for {arm}")
+        for matches, key in enumerate(("neither_matched", "one_matched", "separated")):
+            require(sum(n for state, n in counts.items() if state[i + 2] == matches) == totals[key],
+                    f"Transition reference matches for {arm}")
+    return sum(counts.values())
+
+
+def pixel_replay(study, fields, obs, device, selected=None):
     import torch
     from .training import TrainConfig, load_segmenter, predict_instances
 
     # A zero-pair field cannot check a merge decision. Order the eligible fields
     # by dimensions and filename, independently of any predicted outcomes.
-    sizes = []
-    for f in fields.values():
-        with Image.open(f.image) as im:
-            sizes.append((im.width * im.height, f.id))
-    for _, ident in sorted(sizes):
+    candidates = []
+    if selected is None:
+        for f in fields.values():
+            with Image.open(f.image) as im:
+                candidates.append((im.width * im.height, f.id))
+    else:
+        candidates.append((0, selected))
+    for _, ident in sorted(candidates):
         field = fields[ident]
         image, ref = load_field(field)
-        pairs, _ = direct_merge_counts(ref, np.zeros_like(ref))
-        if pairs:
+        if selected is not None or direct_reference_counts(ref)["pairs"]:
             break
     else:
         raise ValueError("No complete touching pair available for pixel replay")
@@ -342,13 +466,14 @@ def pixel_replay(study, fields, obs, device):
         row = obs[arm, 1, field.id]
         require((pairs, merged) == (row["pairs"], row["merged"]), f"Independent pixel counts at {field.id}, arm {arm}")
         results[arm] = {"eligible": pairs, "merged": merged}
-    return {"field_id": field.id, "repeat": 1, "device": device, "counts": results,
-            "selection": "Smallest image area with an eligible complete pair; resolve ties by field ID."}
+    rule = ("Smallest image area with an eligible complete pair; resolve ties by field ID." if selected is None
+            else "Every official test field with a decoded label raster different from the release TIFF.")
+    return {"field_id": field.id, "repeat": 1, "device": device, "counts": results, "selection": rule}
 
 
 def run(data, bbbc, base, compact, long, output):
-    fields = source_inventory(data, output / "cohort")
-    report = {"cohort_fields": 79, "test_fields": len(fields), "schedules": {}}
+    fields, changed = source_inventory(data, output / "cohort")
+    report = {"cohort_fields": 79, "test_fields": len(fields), "changed_label_fields": changed, "schedules": {}}
     previous_ref = None
     for schedule, study in (("long", long), ("compact", compact)):
         dest = output / schedule
@@ -375,6 +500,22 @@ def run(data, bbbc, base, compact, long, output):
         report["schedules"][schedule] = results
         if schedule == "long":
             report["pixel_replay"] = pixel_replay(study, fields, panel, metadata["runtime"]["device"])
+            report["changed_field_replays"] = [
+                pixel_replay(study, fields, panel, metadata["runtime"]["device"], selected=f)
+                for f in sorted(changed.keys() & fields.keys())
+            ]
+            for field in fields.values():
+                _, reference = load_field(field)
+                for key, value in direct_reference_counts(reference).items():
+                    require(panel["C", 1, field.id][key] == value,
+                            f"Independent reference geometry at {field.id}/{key}")
+            report["independent_geometry_fields"] = len(fields)
+            transitions = output / "transitions"
+            method = read_json(transitions / "method.json")
+            require(method["compared_to"] == sha(dest / "fields.csv") and
+                    method["source_freeze"] == sha(study / "frozen.json") and
+                    method["data_manifest_sha256"] == metadata["data_manifest_sha256"], "Transition provenance mismatch")
+            report["transition_pair_repeats"] = check_transitions(transitions / "transitions.csv", panel)
     report["source_sha256"] = sha(__file__)
     write_json(output / "audit.json", report)
     return report

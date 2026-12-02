@@ -3,6 +3,7 @@
 import argparse
 import csv
 from collections import defaultdict
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -105,10 +106,19 @@ def measure(bbbc, kromp, compact, longer, output):
     output.mkdir(parents=True, exist_ok=True)
     _dump(output / "training_diagnostics.csv", diagnostics)
     coverage, rows, summary = [], [], []
+    references = {}
     for cohort, fields, loader in cohorts:
         example_saved = False
+        label_hash = hashlib.sha256()
+        objects = 0
         for f in sorted(fields, key=lambda field: field.id):
             image, labels = loader(f)
+            # Hash the instance maps actually used; a raw TIFF hash alone cannot
+            # distinguish two interpretations of its stored numeric values.
+            label_hash.update(f.id.encode("utf-8") + b"\0")
+            label_hash.update(np.asarray(labels.shape, dtype="<i8").tobytes())
+            label_hash.update(np.asarray(labels, dtype="<i4").tobytes(order="C"))
+            objects += int(np.count_nonzero(np.unique(labels)))
             crop_size = min(256, *image.shape)
             contact = pick_contact(labels, f.id, crop_size=crop_size)
             record = {"cohort": cohort, "field_id": f.id, "id_a": None, "id_b": None, "row": None,
@@ -144,6 +154,8 @@ def measure(bbbc, kromp, compact, longer, output):
             if examples:
                 example_figure(output / f"{cohort.lower()}_example.png", image, contact, examples, f.id)
                 example_saved = True
+        references[cohort] = {"fields": len(fields), "instances": objects,
+                              "effective_labels_sha256": label_hash.hexdigest()}
     grouped = defaultdict(list)
     for r in rows:
         grouped[(r["cohort"], r["schedule"], r["arm"])].append(r)
@@ -157,6 +169,8 @@ def measure(bbbc, kromp, compact, longer, output):
     _dump(output / "summary.csv", summary)
     _dump(output / "paired_errors.csv", paired_gap_errors(rows))
     write_json(output / "method.json", {
+        "references": references,
+        "reference_hash": "Field ID with NUL terminator, int64-LE shape, then row-major int32-LE labels, in sorted field order.",
         "sampling": "One mask-only seeded eligible pair per field; native square crop up to 256 pixels. "
                     "Choose the first eligible field by ID for each illustration and long-schedule repeat 1.",
         "weighting": "Marginal summaries weight fields and fitted repeats equally. Exploratory paired errors "

@@ -1,9 +1,9 @@
 group,group_type,fields,fields_with_pairs,fields_with_isolated,pairs,isolated,visible,n_true
 proxy / Neuroblastoma / BM cytospin,diagnosis and preparation proxy,3,2,3,84,34,123,152
 proxy / Neuroblastoma / Tumor touch imprint,diagnosis and preparation proxy,3,3,3,10,51,70,94
-proxy / Neuroblastoma / cellline cytospin,diagnosis and preparation proxy,8,6,8,715,728,1633,1785
-proxy / normal (HaCaT) / cellline cytospin,diagnosis and preparation proxy,12,11,12,82,1102,1256,1395
+proxy / Neuroblastoma / cellline cytospin,diagnosis and preparation proxy,8,6,8,721,727,1637,1789
+proxy / normal (HaCaT) / cellline cytospin,diagnosis and preparation proxy,12,11,12,85,1099,1259,1398
 proxy / normal (HaCaT) / cellline grown,diagnosis and preparation proxy,3,2,3,18,17,45,75
 specimen / Ganglioneuroblastoma cryosection (single source patient in publication),documented single specimen,6,6,6,279,792,1246,1327
 specimen / Neuroblastoma cryosection (single source patient in publication),documented single specimen,1,1,1,96,42,169,203
-specimen / Wilms cryosection (single source patient in publication),documented single specimen,1,1,1,23,14,47,55
+specimen / Wilms cryosection (single source patient in publication),documented single specimen,1,1,1,28,46,93,102

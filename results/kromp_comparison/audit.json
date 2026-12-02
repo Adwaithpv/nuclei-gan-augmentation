@@ -1,49 +1,69 @@
 {
   "cohort_fields": 79,
   "test_fields": 37,
+  "changed_label_fields": {
+    "normal_40": {
+      "split": "test",
+      "release_scalar_ids": 71,
+      "scored_instances": 74,
+      "direct_source_pixels_checked": 287867
+    },
+    "otherspecimen_1": {
+      "split": "test",
+      "release_scalar_ids": 265,
+      "scored_instances": 269,
+      "direct_source_pixels_checked": 98463
+    },
+    "otherspecimen_3": {
+      "split": "test",
+      "release_scalar_ids": 55,
+      "scored_instances": 102,
+      "direct_source_pixels_checked": 237635
+    }
+  },
   "schedules": {
     "long": {
       "table_rows_checked": 35,
       "merge_rate": {
         "B": {
-          "group_weighted": 0.7954009540014896,
-          "pair_pooled": 0.8352461106860495,
+          "group_weighted": 0.8999213193663365,
+          "pair_pooled": 0.8508705526116578,
           "direction": null
         },
         "C": {
-          "group_weighted": 0.8001692752868115,
-          "pair_pooled": 0.8298903340984443,
+          "group_weighted": 0.9065663857014804,
+          "pair_pooled": 0.8460762048952813,
           "direction": null
         },
         "S": {
-          "group_weighted": 0.8065730127575906,
-          "pair_pooled": 0.8487630706452435,
+          "group_weighted": 0.9155393488184083,
+          "pair_pooled": 0.8650012616704518,
           "direction": null
         },
         "M": {
-          "group_weighted": 0.7772899271559259,
-          "pair_pooled": 0.7913797500637593,
+          "group_weighted": 0.8850446222935642,
+          "pair_pooled": 0.8079737572546052,
           "direction": null
         },
         "M-C": {
-          "group_weighted": -0.02287934813088552,
-          "pair_pooled": -0.03851058403468499,
+          "group_weighted": -0.021521763407916186,
+          "pair_pooled": -0.03810244764067616,
           "direction": "fewer merges for M"
         },
         "M-B": {
-          "group_weighted": -0.018111026845563635,
-          "pair_pooled": -0.04386636062229021,
+          "group_weighted": -0.014876697072772296,
+          "pair_pooled": -0.0428967953570526,
           "direction": "fewer merges for M"
         },
         "M-S": {
-          "group_weighted": -0.029283085601664677,
-          "pair_pooled": -0.05738332058148421,
+          "group_weighted": -0.030494726524844043,
+          "pair_pooled": -0.057027504415846586,
           "direction": "fewer merges for M"
         }
       },
       "fits": 12,
       "field_fit_rows": 444,
-      "fields_csv_sha256": "0d896976234e0095a0a02ceb43f7c455ce1ad025383f4877706428ee1a711db8",
+      "fields_csv_sha256": "3b36a3bd93a40af5095d2dedd9a2faf4a468848c850ce25bb34871b006cd54cb",
       "verified_segmenter_sha256": {
         "n10/r1/B/segmenter.pt": "99ac93329458026dcf45c1e8e48b010de4aaf8ef72fd6c5f9c4834a34bfbfd12",
         "n10/r1/C/segmenter.pt": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
@@ -63,44 +83,44 @@
       "table_rows_checked": 35,
       "merge_rate": {
         "B": {
-          "group_weighted": 0.8234766520322033,
-          "pair_pooled": 0.8648304004080591,
+          "group_weighted": 0.9325620190063664,
+          "pair_pooled": 0.8814029775422659,
           "direction": null
         },
         "C": {
-          "group_weighted": 0.8122268527960474,
-          "pair_pooled": 0.8737566947207345,
+          "group_weighted": 0.9164635107868859,
+          "pair_pooled": 0.8892253343426697,
           "direction": null
         },
         "S": {
-          "group_weighted": 0.8185809898188553,
-          "pair_pooled": 0.8666156592705944,
+          "group_weighted": 0.9259688555762863,
+          "pair_pooled": 0.882664647993944,
           "direction": null
         },
         "M": {
-          "group_weighted": 0.8113721061474489,
-          "pair_pooled": 0.8559041060953838,
+          "group_weighted": 0.9126593417657882,
+          "pair_pooled": 0.8710572798385062,
           "direction": null
         },
         "M-C": {
-          "group_weighted": -0.00085474664859847,
-          "pair_pooled": -0.017852588625350663,
+          "group_weighted": -0.0038041690210977586,
+          "pair_pooled": -0.018168054504163478,
           "direction": "fewer merges for M"
         },
         "M-B": {
-          "group_weighted": -0.012104545884754417,
-          "pair_pooled": -0.008926294312675331,
+          "group_weighted": -0.019902677240578134,
+          "pair_pooled": -0.010345697703759704,
           "direction": "fewer merges for M"
         },
         "M-S": {
-          "group_weighted": -0.007208883671406319,
-          "pair_pooled": -0.010711553175210553,
+          "group_weighted": -0.013309513810498011,
+          "pair_pooled": -0.011607368155437725,
           "direction": "fewer merges for M"
         }
       },
       "fits": 12,
       "field_fit_rows": 444,
-      "fields_csv_sha256": "b62c1d499609d9b7b8c730f682b1fcbc757dc76c4a962ed4cc084595ba84a3c2",
+      "fields_csv_sha256": "2658751cd967dc2deb4f084d2c22e558683ddd8a4adbb3519c966801665bf67d",
       "verified_segmenter_sha256": {
         "n10/r1/B/segmenter.pt": "fafc41f31701bc0e9cff0683a7c13956872edc093f8ecee42512384b6f9353d5",
         "n10/r1/C/segmenter.pt": "79fd0d6b469a4ba36190792a08c53562a09843cd38639a662d4be507ae75cea9",
@@ -141,5 +161,81 @@
     },
     "selection": "Smallest image area with an eligible complete pair; resolve ties by field ID."
   },
-  "source_sha256": "68e9cb7bc4dc793c6f324d56d6f0332bfa74e28cd83740108143b03cbd8b3163"
+  "changed_field_replays": [
+    {
+      "field_id": "normal_40",
+      "repeat": 1,
+      "device": "cuda",
+      "counts": {
+        "B": {
+          "eligible": 10,
+          "merged": 9
+        },
+        "C": {
+          "eligible": 10,
+          "merged": 10
+        },
+        "S": {
+          "eligible": 10,
+          "merged": 9
+        },
+        "M": {
+          "eligible": 10,
+          "merged": 8
+        }
+      },
+      "selection": "Every official test field with a decoded label raster different from the release TIFF."
+    },
+    {
+      "field_id": "otherspecimen_1",
+      "repeat": 1,
+      "device": "cuda",
+      "counts": {
+        "B": {
+          "eligible": 175,
+          "merged": 157
+        },
+        "C": {
+          "eligible": 175,
+          "merged": 128
+        },
+        "S": {
+          "eligible": 175,
+          "merged": 164
+        },
+        "M": {
+          "eligible": 175,
+          "merged": 135
+        }
+      },
+      "selection": "Every official test field with a decoded label raster different from the release TIFF."
+    },
+    {
+      "field_id": "otherspecimen_3",
+      "repeat": 1,
+      "device": "cuda",
+      "counts": {
+        "B": {
+          "eligible": 28,
+          "merged": 27
+        },
+        "C": {
+          "eligible": 28,
+          "merged": 27
+        },
+        "S": {
+          "eligible": 28,
+          "merged": 27
+        },
+        "M": {
+          "eligible": 28,
+          "merged": 27
+        }
+      },
+      "selection": "Every official test field with a decoded label raster different from the release TIFF."
+    }
+  ],
+  "independent_geometry_fields": 37,
+  "transition_pair_repeats": 3963,
+  "source_sha256": "aff236883c60047c4285e30ee022af33e1b0ace384417bbeb2b2193cff636e69"
 }

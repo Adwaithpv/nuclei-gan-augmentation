@@ -8,9 +8,9 @@ External validation of synthetic training images from a low-label fluorescence m
 
 **Design.** Four conditional generators trained on identical subsets of ten annotated U2OS fields provided half of the segmentation training crops. We compared a foreground-only GAN, a boundary-conditioned GAN, generic contour sharpening and signed contact-contrast matching. We froze three fitted repeats per arm under each of two training schedules before evaluating the official Kromp test fields. The primary outcome was the change in the fraction of touching pairs merged by the matching arm relative to the boundary GAN.
 
-**Results.** The 37 Kromp fields contained 1,307 eligible touching pairs. Under the primary training schedule, the group-weighted merge rate was 77.73% with matching and 80.02% with boundary conditioning. The difference was −2.29 percentage points (95% interval −4.69 to +0.16). Matching reduced merges relative to the binary GAN and sharpening control in the multiplicity-adjusted comparisons. Correct separation rose from 1.20% to 2.00% against the boundary GAN. Isolated-nucleus splits rose from 14.73% to 20.45%, and absolute count error rose from 54.57 to 63.40 per field.
+**Results.** The 37 Kromp fields contained 1,321 eligible touching pairs. Under the primary schedule, the group-weighted merge rate was 88.50% with matching and 90.66% with boundary conditioning. The difference was −2.15 percentage points (95% interval −4.59 to +0.37). Correct recovery of both nuclei changed from 1.32% to 2.11%. Isolated-nucleus splits changed from 12.30% to 19.20%, and mean absolute count error from 54.56 to 63.39 nuclei per field.
 
-**Interpretation.** Contact-contrast matching changed which errors the segmenter made. Evidence for fewer merges depended on the comparator and training length. The compact run gave essentially the same merge rate as the boundary GAN. Whole-field counting improved under the compact schedule and worsened on average under the primary schedule.
+**Interpretation.** The corrected primary comparison is compatible with a modest reduction or a small increase in merges versus the boundary GAN. Matching recovered both nuclei slightly more often and increased false splits among isolated nuclei. Only the contrast with contour sharpening excluded zero after adjustment for the three merge comparisons.
 
 ## Motivation
 
@@ -24,7 +24,7 @@ Sharp-GAN and Enhanced Sharp-GAN introduced contour regularization in histopatho
 
 **Development data.** BBBC039 contains 200 Hoechst-stained U2OS fields with instance annotations. Each repeat used a seeded subset of ten of the 100 published training fields. Fifty additional labelled validation fields supplied checkpoint selection. The same validation set motivated the contrast measure in earlier development work. In that audit, 48 fields had an eligible pair. Mean real flank-minus-seam intensity was 0.133 on the normalized 0–1 scale and four selected contacts had zero or negative contrast. [BBBC039 dataset](https://bbbc.broadinstitute.org/BBBC039) · [Development audit](contact_study.md)
 
-**External data.** We used all 37 official test fields from the Kromp release, which also contains 42 training fields. Label IDs came from the authors' full-field masks. We verified the archive and individual TIFF hashes, matched image and mask shapes and preserved native pixels. The archive supplies magnification and preparation metadata. Specimen identity was recoverable for eight test fields from three single-patient tissue-section categories. For the other 29 we grouped fields by diagnosis and preparation across modalities. A whole-image comparison used pixel hashes and normalized 32 × 32 thumbnails under eight rotations/reflections. No candidate exceeded the 0.98 correlation threshold or shared an exact hash across 15,800 cross-dataset and 3,081 within-Kromp comparisons. [Dataset description](https://doi.org/10.1038/s41597-020-00608-w) · [Source files](https://www.ebi.ac.uk/biostudies/studies/S-BSST265)
+**External data.** We used all 37 official Kromp test fields. The release also contains 42 training fields. We verified source checksums and matched the native image and mask dimensions. Eight test fields came from three single-patient tissue-section categories. For the other 29 we grouped fields by diagnosis and preparation across modalities. A whole-image comparison used pixel hashes and normalized 32 × 32 thumbnails under eight rotations/reflections. No candidate reached the 0.98 correlation threshold or shared an exact hash across 15,800 cross-dataset and 3,081 within-Kromp comparisons. [Dataset description](https://doi.org/10.1038/s41597-020-00608-w) · [Source files](https://www.ebi.ac.uk/biostudies/studies/S-BSST265)
 
 ### Renderer interventions
 
@@ -43,71 +43,93 @@ For M, the seam comprises pixels on either side of a shared edge, excluding oute
 
 <!-- page -->
 
+## Correction to the Kromp reference identities
+
+The first public analysis used one nucleus per positive TIFF value. The Wilms test field, `otherspecimen_3`, contains 55 such values. In 47 cases the value labels two distinct nuclei. Comparing the native TIFF foreground with the authors’ SVG outlines establishes 102 visible identities in the field, consistent with the 102 nuclei in the published dataset description. The two zooms below show one confirmed collision. [Dataset description](https://pmc.ncbi.nlm.nih.gov/articles/PMC7419523/) · [First public analysis](https://github.com/Adwaithpv/nuclei-gan-augmentation/tree/53890baa1e532de82b52efc813dda05eaa9db779/results/kromp_comparison)
+
+![Two distinct nuclei on the original Wilms fluorescence image carry the same released TIFF value. Colored boxes locate the two zooms, whose contours follow the decoded visible masks.](../results/kromp_comparison/figures/wilms_identity.png)
+
+We compared the source annotation layer and the released mask in every field. Two further test fields contain connected TIFF regions spanning more than one source object. In these fields, the TIFF and vector outlines also disagree at some pixels. We kept the TIFF foreground fixed. Within a reused value, the visible source geometry determined ownership where the two formats agreed. Remaining pixels were assigned to the nearest supported object of that value, with ties resolved by SVG order. A sensitivity analysis drops these two fields. SVG shapes with no released foreground contribute no scored nucleus.
+
+| Test field | Positive TIFF values | Decoded visible identities |
+|---|---:|---:|
+| Wilms tissue, `otherspecimen_3` | 55 | 102 |
+| HaCaT cytospin, `normal_40` | 71 | 74 |
+| Neuroblastoma cell-line cytospin, `otherspecimen_1` | 265 | 269 |
+
+In `Ganglioneuroblastoma_8`, SVG polygon 158 owns all three islands of TIFF value 88. Its 12 visible pixels count as one nucleus. Across the 79 fields, 76 retained their partitions. All 25,856,656 foreground pixels were preserved, with 443 pixels assigned by nearest source support in `normal_40` and 135 in `otherspecimen_1`. [Per-field audit](../results/kromp_comparison/cohort/audit_fields.csv) · [Object mapping](../results/kromp_comparison/cohort/audit_objects.csv)
+
+The correction matters for the merge definition. When two distant objects share a reference ID, the denominator for 50% coverage includes both objects. In Wilms, the original long-schedule merge estimate was 8.70% for both renderers. After correction it was 94.05% for the boundary GAN and 95.24% for matching. Wilms carries one eighth of the primary weight, which explains most of the increase in both overall merge estimates.
+
+<!-- page -->
+
 ## External merge rates
 
 **Endpoint.** We enumerated all distinct reference pairs sharing at least one horizontal or vertical edge, omitting any pair in which either reference nucleus touched the image border. A merge required one predicted instance to cover at least half the area of each reference nucleus. A correct separation required two globally distinct one-to-one matches at intersection-over-union (IoU) of at least 0.50. A pair could escape a merge even if neither nucleus was detected. All segmenters used identical per-field intensity normalization, foreground and boundary thresholds of 0.5, and fixed watershed postprocessing.
 
 **Estimation.** We averaged field rates within each specimen or diagnosis/preparation group, then gave eligible groups and fitted repeats equal weight. Intervals are percentiles from 10,000 paired group resamples (seed 2713), conditional on these fits. For three long-schedule merge contrasts we also report 98.33% marginal intervals, a Bonferroni familywise adjustment. Fields without eligible pairs contribute to whole-field metrics. Raw numerators, denominators, alternate weightings and per-repeat values accompany this report. [Analysis plan locked before external predictions](kromp_protocol.md)
 
-The 37 fields contained 5,086 annotated nuclei, including 4,589 clear of the image border. Thirty-two fields contributed 1,307 touching pairs across eight groups. Five fields had no eligible pair. Neuroblastoma cell-line cytospins contributed 715 pairs, over half of the pooled denominator. Equal group weighting therefore answers a different question from pooling all pairs.
+The 37 fields contained 5,140 visible reference identities, including 4,642 clear of the image border. Of the 37 fields, 32 contributed 1,321 eligible touching pairs across eight groups. Neuroblastoma cell-line cytospins contributed 721 pairs, over half of the pooled denominator. Each of the eight groups contributes equally to the primary estimate.
 
 | Primary comparison | Difference in merges (points) | 95% interval | Adjusted 98.33% interval |
 |---|---:|---:|---:|
-| Matching minus boundary | −2.29 | −4.69 to +0.16 | −5.13 to +0.66 |
-| Matching minus binary | −1.81 | −3.02 to −0.73 | −3.32 to −0.55 |
-| Matching minus sharpening | −2.93 | −4.93 to −1.41 | −5.51 to −1.19 |
+| Matching minus boundary | −2.15 | −4.59 to +0.37 | −5.10 to +0.84 |
+| Matching minus binary | −1.49 | −2.90 to −0.0005 | −3.25 to +0.37 |
+| Matching minus sharpening | −3.05 | −4.95 to −1.71 | −5.55 to −1.53 |
 
-The three primary-schedule M-minus-C repeat differences were −2.46, −4.68 and +0.28 points. Six of eight source groups favored matching, one favored the boundary GAN and one was tied. Omitting one group at a time put the mean effect between −3.14 and −1.59 points. Weighting fields equally gave −2.78 points. Pooling all eligible pairs gave −3.85 points.
+The three primary-schedule M-minus-C repeat differences were −2.53, −4.68 and +0.75 points. Six of eight groups had fewer merges with matching and two had more. Omitting one group at a time yielded mean effects ranging from −2.99 to −1.44 points. Weighting fields equally gave −2.79 points and pooling all eligible pairs gave −3.81 points.
 
 ![Figure 1. Change in the merge rate from each comparator to contrast matching, in percentage points. The long schedule is primary.](../results/kromp_comparison/figures/merge_effects.png)
 
-**Training-length sensitivity.** Compact merge rates were 81.14% (M), 81.22% (C), 82.35% (B) and 81.86% (S). The compact M-minus-C effect was −0.09 points (95% interval −1.82 to +1.58). Differences versus binary and sharpening were −1.21 (−2.77 to −0.22) and −0.72 (−1.59 to +0.08) points, respectively. Compact count MAE fell by 35.27 nuclei per field against C (−46.49 to −23.74), and instance F1 rose by 0.029 (+0.005 to +0.051). These secondary results show how strongly the choice of training length affected counts.
+**Training-length sensitivity.** Compact merge rates were 91.27% (M), 91.65% (C), 93.26% (B) and 92.60% (S). The compact M-minus-C effect was −0.38 points (95% interval −2.14 to +1.38). Differences versus binary and sharpening were −1.99 (−3.72 to −0.49) and −1.33 (−2.63 to −0.19) points. Against C, compact count MAE changed by −36.68 (−46.89 to −26.29) nuclei per field and instance F1 by +0.030 (+0.006 to +0.052).
 
 <!-- page -->
 
 ## What changed at an individual contact?
 
-Across 3,921 pair-by-fit observations (1,307 pairs × three repeats), both models merged 2,977 and both avoided a merge on 541. Matching avoided 277 merges made by the boundary GAN and introduced 126 merges on pairs the boundary GAN had left unmerged. Of the 277 avoided merges, **95 (34.3%) recovered both reference nuclei**, 129 recovered one, and 53 recovered neither. Conversely, the boundary GAN had correctly separated 33 of the 126 pairs newly merged by matching. These are counts of repeated predictions on the same images.
+Across 3,963 pair-by-fit observations (1,321 pairs × three repeats), both models merged 3,075 and both avoided a merge on 483. Matching avoided 278 merges made by the boundary GAN and introduced 127 merges on pairs the boundary GAN had left unmerged. Of the 278 avoided merges, **95 (34.2%) recovered both reference nuclei**, 130 recovered one, and 53 recovered neither. The boundary GAN had correctly separated 34 of the 127 newly merged pairs. A reference pair contributes once per fitted repeat.
 
 ![Figure 2. Real Kromp image crops with the two reference outlines in gold and teal. Pink outlines show predicted instances intersecting the pair. Each row is the first disagreement in its direction for repeat 1, in field and label order. These examples illustrate outcomes.](../results/kromp_comparison/transitions/disagreements.png)
 
 | Primary renderer | Pairs merged (%) | Both matched (%) | Isolated nuclei split (%) | Count MAE per field | Instance F1 |
 |---|---:|---:|---:|---:|---:|
-| Binary GAN | 79.54 | 0.94 | 11.08 | 56.09 | 0.394 |
-| Boundary GAN | 80.02 | 1.20 | 14.73 | 54.57 | 0.368 |
-| Contour sharpening | 80.66 | 0.88 | 12.35 | 50.29 | 0.393 |
-| Contrast matching | 77.73 | 2.00 | 20.45 | 63.40 | 0.356 |
+| Binary GAN | 89.99 | 1.39 | 9.36 | 57.12 | 0.420 |
+| Boundary GAN | 90.66 | 1.32 | 12.30 | 54.56 | 0.394 |
+| Contour sharpening | 91.55 | 0.99 | 9.75 | 50.82 | 0.418 |
+| Contrast matching | 88.50 | 2.11 | 19.20 | 63.39 | 0.379 |
 
-These are equal-group estimates. Isolated splits counted a fully visible, non-touching reference with at least two predicted pieces each at least half contained within it (2,780 eligible references). Relative to C, M increased correct pair separation by 0.79 points (nominal 95% interval +0.18 to +1.53), isolated splits by 5.73 points (−0.38 to +13.50) and count MAE by 8.83 nuclei (−6.78 to +27.64). Instance F1 changed by −0.012 (−0.046 to +0.018). With annotation-derived foreground and boundaries, the same watershed merged 0.11% of pairs and correctly separated 99.79%. This positive control shows that the reference pairs are largely recoverable from accurate maps.
+These are equal-group estimates. Among 2,808 fully visible isolated references, a split required two predicted pieces each at least half contained within the nucleus. Relative to C, M changed correct pair recovery by +0.79 (+0.18 to +1.53) points, isolated splits by +6.90 (+2.10 to +14.09) points and count MAE by +8.83 (−6.78 to +27.64) nuclei. Instance F1 changed by −0.014 (−0.047 to +0.014). With annotation-derived foreground and boundaries, the same watershed merged 0.11% of pairs and correctly separated 99.79%.
 
 <!-- page -->
 
 ## Did the renderer learn the intensity target?
 
-Each renderer received two inputs for one geometry-selected contact per eligible field. The first retained both instance IDs. In the second, the two nuclei shared one ID at exactly the same foreground pixels. We measured the absolute error of the intact rendered gap against the microscope image and the change in gap following the ID edit. We selected contacts by a seeded hash of their IDs before examining intensities. The eligible contacts have longer visible interfaces than many of the pairs in the external merge analysis.
+For one contact per eligible field, we rendered the original mask and an edit that gave both nuclei one ID while preserving the foreground. We measured the intact gap error against microscopy and the change after editing. A seeded hash selected among pairs with sufficiently long interfaces.
 
-The geometry rule admitted 48 of 50 BBBC039 validation fields and 27 of 37 Kromp test fields, with six of the eight Kromp groups represented. The mean observed gap was 0.133 in U2OS and 0.037 in Kromp. Four of 48 U2OS contacts and ten of 27 Kromp contacts had a zero or negative gap.
+The correction admitted Wilms and changed the selected pair in `normal_40` and `otherspecimen_1`. Mean real Kromp contrast rose from 0.0370 (27 fields) to 0.0417 (28 of 37 fields, seven groups). U2OS averaged 0.133 across 48 of 50 validation fields. Nine Kromp and four U2OS contacts had zero or negative contrast.
 
 | Primary renderer | U2OS rendered gap | U2OS absolute gap error | Kromp rendered gap | Kromp absolute gap error |
 |---|---:|---:|---:|---:|
-| Binary GAN | −0.002 | 0.140 | −0.001 | 0.059 |
-| Boundary GAN | 0.075 | 0.099 | 0.099 | 0.092 |
-| Contour sharpening | 0.154 | 0.086 | 0.158 | 0.139 |
-| Contrast matching | 0.161 | 0.079 | 0.127 | 0.120 |
+| Binary GAN | −0.002 | 0.140 | 0.002 | 0.060 |
+| Boundary GAN | 0.075 | 0.099 | 0.100 | 0.090 |
+| Contour sharpening | 0.154 | 0.086 | 0.158 | 0.134 |
+| Contrast matching | 0.161 | 0.079 | 0.126 | 0.113 |
 
-Entries are means over selected fields and all three fitted repeats, in normalized intensity units. Matching reduced mean absolute error against the boundary GAN on source validation by 0.0202 (nominal paired 95% interval for M minus C, −0.0378 to −0.0019). On Kromp the equal-field difference in the table was +0.0279. Giving each of the six groups equal weight yielded +0.0082 (−0.0203 to +0.0382). The binary generator returned pixel-identical images for every ID edit. Its small mean gap happened to be closer to the weak external signal on these contacts.
+Entries are means over selected fields and three fitted repeats, in normalized intensity units. Matching changed absolute gap error relative to the boundary GAN by −0.0202 (−0.0378 to −0.0019) on source validation. On Kromp the equal-field difference was +0.0233. Weighting the 7 represented groups equally gave +0.0041 (−0.0201 to +0.0309). Intervals are nominal paired 95% intervals. The binary generator returned pixel-identical images for every ID edit.
 
 ![Figure 3. In this Kromp cryosection the microscope shows gradual intensity variation across the annotated interface. Sharpening and matching draw a darker seam between flatter interiors. Gold marks the seam and teal the flanks. The example uses the first eligible field by ID, repeat 1 and a common grayscale.](../results/kromp_comparison/fidelity/kromp_example.png)
 
-The auxiliary loss altered all matching and sharpening fits. Matching incurred a positive penalty on 679–740 of 800 updates per long fit. Sharpening did so on 94–556 updates. The mean unweighted penalties were 0.0532 and 0.00060, respectively. The control therefore compares two operational objectives with the same coefficient but different strengths in practice. A narrower comparison of the information supplied by each target would also need to match their effective gradient strengths.
+Matching incurred a positive penalty on 679–740 of 800 updates per long fit. Sharpening did so on 94–556. Mean unweighted penalties were 0.0532 and 0.00060, respectively. The two penalties thus had different effective strengths despite sharing a coefficient.
 
 <!-- page -->
 
 ## Interpretation and scope
 
-Matching the signed contrast at annotated contacts improved source-domain rendering fidelity. On external images it produced fewer merges than the binary GAN and contour sharpening under the primary schedule. The boundary-GAN comparison remained compatible with a modest benefit and a small increase in merges. The binary generator had the lowest mean external contact-contrast error and still merged more pairs than matching. Across these four methods, a low scalar error on synthetic contacts was an unreliable guide to which segmenter would separate real nuclei.
+Matching improved source rendering fidelity. In the original release, the adjusted merge intervals excluded zero against binary conditioning and contour sharpening. Only the sharpening comparison retained that result. Against boundary conditioning, correct recovery rose, false splits increased, and the merge interval includes zero. The binary generator had the lowest external contrast error but merged more pairs than matching.
 
-The external gap distribution offers one explanation worth testing. Darker seams were more common in the selected U2OS contacts, and the matching renderer exaggerated their average depth on Kromp. A segmenter trained on those seams could split more structures when foreground or texture differs. The experiment measured changes after intervening on renderer training. It does not identify which image features mediated those changes.
+The original M-minus-C merge estimate was −2.29 points (−4.69 to +0.16). Excluding the two fields with inferred pixel assignments gives −1.98 (−4.33 to +0.44). Excluding Wilms as well gives −2.44 (−4.91 to +0.23). [Field-exclusion sensitivity](../results/kromp_comparison/identity_sensitivity.csv)
+
+The matching renderer exaggerated average seam depth on Kromp. Whether those darker seams led the downstream segmenter to split more isolated nuclei remains an open question.
 
 ![Figure 4. Source-group and repeat-specific effects of matching versus boundary conditioning. The group labels describe the available specimen or acquisition metadata.](../results/kromp_comparison/figures/group_effects.png)
 
@@ -119,7 +141,7 @@ The external gap distribution offers one explanation worth testing. Darker seams
 
 ## Data and reproducibility
 
-The analysis uses public, previously released microscopy images. The repository includes accessions, archive and image checksums, training selections, all 24 renderers and 24 segmenters, and the code to reconstruct every table and figure. The pre-scoring plan is preserved in commit `fa9c99a`, the supplementary diagnostic definitions in `01eaa86`, and the weights in `5ec07c0`. The external fields retained their published split and annotated identities. [Reproduction instructions](../README.md) · [Kromp / BioStudies S-BSST265](https://www.ebi.ac.uk/biostudies/studies/S-BSST265) · [BBBC039v1](https://bbbc.broadinstitute.org/BBBC039)
+The analysis uses public microscopy images. The repository includes archive and source-file checksums, training selections, 24 frozen renderers and 24 frozen segmenters. The pre-scoring plan is preserved in commit `fa9c99a`, the supplementary diagnostics in `01eaa86`, and the weights in `5ec07c0`. The correction retained the official split and links each decoded identity to its original TIFF value and source element. The 7,818 decoded identities across the archive differ from the 7,813 nuclei reported in the dataset paper. Counting equal-valued connected components also yields 7,813, but it splits an overpainted object and misses connected value collisions. The audit inventories all 7,866 SVG elements, including 42 without exportable points, four fully hidden by later outlines, and two with no overlap with TIFF foreground. [Reproduction instructions](../REPRODUCING.md) · [Identity audit](../results/kromp_comparison/cohort/identity_audit.json) · [Kromp archive](https://www.ebi.ac.uk/biostudies/studies/S-BSST265) · [BBBC039v1](https://bbbc.broadinstitute.org/BBBC039)
 
 The external results are under `results/kromp_comparison/`. Within that directory, `long/fields.csv` contains the 444 primary field-by-fit rows, and `long/paired.csv` records the corresponding effects and intervals. The compact schedule uses the same file structure. The `fidelity/` and `transitions/` directories contain the rendered contrast measurements and the joint outcomes of individual reference pairs. The independent verification report is `audit.json`.
 

@@ -1,6 +1,7 @@
 {
   "weighting": "Descriptive counts across all eligible reference pair and repeat observations. A pair contributes three times. These counts have no independent-observation interval.",
   "examples": "First discordant pair per direction in repeat 1, sorted by field and reference IDs. Gold and teal outline the two references. Pink outlines intersecting predictions.",
-  "compared_to": "0d896976234e0095a0a02ceb43f7c455ce1ad025383f4877706428ee1a711db8",
-  "source_freeze": "8b640a388413d5d895311af00e97825cea598f34f070528af0cc8d7417ac38c2"
+  "compared_to": "3b36a3bd93a40af5095d2dedd9a2faf4a468848c850ce25bb34871b006cd54cb",
+  "source_freeze": "8b640a388413d5d895311af00e97825cea598f34f070528af0cc8d7417ac38c2",
+  "data_manifest_sha256": "0834e825243cfd678bc3e89357f91ffb17455ec16f5378fb1d9009098c25c76f"
 }

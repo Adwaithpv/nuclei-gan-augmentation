@@ -72,6 +72,9 @@ def audit(data, study, scored, out, device):
     evaluation = read_json(scored / "evaluation.json")
     if evaluation["schedule"] != "long" or evaluation["source_frozen_sha256"] != digest(study / "frozen.json"):
         raise ValueError("The scored table must come from this frozen primary schedule")
+    if (evaluation["data_manifest_sha256"] != digest(data / "manifest.csv")
+            or evaluation["data_provenance_sha256"] != digest(data / "provenance.json")):
+        raise ValueError("The transition audit requires the same decoded source cohort as the primary scores")
     models, _ = _load_models(study, device)
     with (scored / "fields.csv").open(newline="", encoding="utf-8") as handle:
         expected = {(r["field_id"], int(r["repeat"]), r["arm"]): r for r in csv.DictReader(handle)}
@@ -117,6 +120,7 @@ def audit(data, study, scored, out, device):
         "examples": "First discordant pair per direction in repeat 1, sorted by field and reference IDs. "
                     "Gold and teal outline the two references. Pink outlines intersecting predictions.",
         "compared_to": digest(scored / "fields.csv"), "source_freeze": evaluation["source_frozen_sha256"],
+        "data_manifest_sha256": evaluation["data_manifest_sha256"],
     })
     print(f"Compared {sum(totals.values())} fitted pair outcomes", flush=True)
 

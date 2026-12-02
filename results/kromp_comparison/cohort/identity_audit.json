@@ -1,0 +1,41 @@
+{
+  "source_archive_sha256": "8285987ed4d57c46a46a55a33c1c085875ea41f429b59cde31d249741aa07ad1",
+  "author_exporter": "https://github.com/perlfloccri/NuclearSegmentationPipeline/blob/95de145140a8dbeab388c63eda172c18eff543ae/DataGenerator/Classes/Helper.py#L780-L810",
+  "manifest_sha256": "0834e825243cfd678bc3e89357f91ffb17455ec16f5378fb1d9009098c25c76f",
+  "audit_fields_sha256": "b00d368efc391d70598c32d0f3adc580db437cd11ef0ebb4264c7c0affc62dcf",
+  "audit_objects_sha256": "e8607d74ab9b1888bf1667e10cd923acf3388d2493ceda26b88bf77d44ff883a",
+  "fields": 79,
+  "changed_fields": [
+    "normal_40",
+    "otherspecimen_1",
+    "otherspecimen_3"
+  ],
+  "totals": {
+    "native_ids": 7764,
+    "decoded_ids": 7818,
+    "native_components_8": 7813,
+    "decoded_components_8": 7820,
+    "native_multipart_ids": 48,
+    "decoded_multipart_ids": 1,
+    "split_native_ids": 54,
+    "svg_elements": 7866,
+    "matched_elements": 7818,
+    "without_exportable_points": 42,
+    "outside_raster": 0,
+    "fully_overpainted": 4,
+    "outside_native_foreground": 2,
+    "foreground_pixels": 25856656,
+    "native_only_pixels": 578,
+    "svg_only_pixels": 1133,
+    "cross_id_pixels": 6,
+    "inferred_pixels_in_split_ids": 578,
+    "foreground_delta_pixels": 0
+  },
+  "rasterization": "One-based DOM order on the case-insensitive Single_nuclei layer, native image coordinates, nearest-even integer rounding, Pillow polygon fill; later elements overpaint earlier ones. The source exporter draws elements with points, including closed polylines; paths without points remain inventoried. Other layers are outside the nuclear instance reference.",
+  "correspondence": "Each visible source polygon that intersects TIFF foreground has a unique majority TIFF ID over its positive-pixel intersections. All native IDs must be claimed. Each distinct source element mapped to a native ID is a separate instance. SVG-only or unexported shapes contribute no new foreground or objects. A source object can retain disconnected remnants.",
+  "ownership": "Within a multiply claimed scalar ID, intersections of its own source elements with its original positive support determine pixel identity. Remaining pixels of that scalar use the closest such source seed in Euclidean pixel-center distance, ties to the earlier source element. No source-only foreground is added. Other native IDs retain every pixel.",
+  "numbering": "Unchanged and first matched source element per scalar retain their native ID. Additional source elements use consecutive IDs above the maximum native ID, in native-ID then source order.",
+  "pixel_hash": "SHA-256 of C-order little-endian int32 pixel values. File SHA-256s and original archive paths are in manifest.csv. Source and decoded support use native image dimensions.",
+  "audit_objects": "painted_pixels precedes overpainting. visible_pixels follows overpainting. native_intersections counts positive TIFF IDs on visible support. dominant_pixels is the intersection with the matched native ID. inferred_pixels counts nearest-seed ownership in split IDs. decoded_components_8 counts disconnected retained parts of one final nucleus.",
+  "limits": "Full biological object coverage, skipped path-only objects, ties in ambiguous leftover spatial ownership and possible annotation revisions cannot be adjudicated from released files alone. The corrected target is instance identity on the released TIFF foreground."
+}

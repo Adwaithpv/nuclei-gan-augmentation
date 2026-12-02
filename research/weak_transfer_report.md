@@ -24,7 +24,7 @@ Across 2,145 pair-by-fit observations (715 pairs × three repeats), W avoided 68
 
 ## Did the renderer produce weaker contacts?
 
-The previous U2OS study measured a mean real difference of 0.133 between the fluorescence inside touching nuclei and the intensity along their shared interface. On the Kromp test fields the same measurement averaged 0.037. For this adaptation, Kromp served as development data. We multiplied each signed U2OS training contact target by 0.28, the rounded ratio of those two means. Negative and near-zero training targets were retained. The fluorescent image remained the target of the image-wide reconstruction loss.
+The U2OS validation contacts had a mean flank-minus-seam intensity difference of 0.133. The original Kromp analysis estimated 0.037 across 27 fields, giving the 0.28 multiplier used to train these frozen models. After the Bilkent evaluation, a correction to Kromp instance identities changed the Kromp mean to 0.0417 across 28 fields. These are distinct from the Bilkent fields scored here. W used the historical 0.28 multiplier for every signed training target. The full fluorescence image supplied the reconstruction target. [Kromp identity correction](kromp_manuscript.md)
 
 On the 48 geometry-selected U2OS validation contacts, the mean attenuated target was 0.0372 and W produced 0.0400. C produced 0.0754 and the earlier full-strength matching renderer (M) produced 0.1609. Mean absolute error against the attenuated target was 0.0259 for W, 0.0648 for C and 0.1237 for M. Against the original microscope contrast, the corresponding errors were 0.1065, 0.0993 and 0.0791. The adaptation therefore achieved the intended change in source-image appearance.
 

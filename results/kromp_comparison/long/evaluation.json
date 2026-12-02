@@ -8,9 +8,9 @@
   "source_frozen_sha256": "8b640a388413d5d895311af00e97825cea598f34f070528af0cc8d7417ac38c2",
   "schedule": "long",
   "analysis_source_sha256": "e9389acb1d530316b099291d844e03c29d4f4a469f631e48f16c43cb360fab9d",
-  "data_loader_sha256": "db179cae95c8efe57889c8fa48d84ca41dd6825aa503668b2715b47e2844aa3c",
-  "data_manifest_sha256": "11256233accb9a5ffea54a86ee3dd29e36ecc0ecc9b9aa92bbdf2cd5d54c0c3b",
-  "data_provenance_sha256": "72b713abb4f21bb9be1c5662c90cefe70d85e962fbb7ca53b7aca1be20ac9e75",
+  "data_loader_sha256": "631f8d4277e988cf2aff7957cfe59a01b99852fa6beeddad9017ca566cbd2eea",
+  "data_manifest_sha256": "0834e825243cfd678bc3e89357f91ffb17455ec16f5378fb1d9009098c25c76f",
+  "data_provenance_sha256": "acb667a33d79372b410d170f975f201a67165bc4d58a47624571e287758bcafe",
   "segmenter_sha256": {
     "n10/r1/B/segmenter.pt": "99ac93329458026dcf45c1e8e48b010de4aaf8ef72fd6c5f9c4834a34bfbfd12",
     "n10/r1/C/segmenter.pt": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
@@ -39,7 +39,7 @@
       "tifffile": "2025.6.11"
     }
   },
-  "elapsed_seconds": 205.69797290000133,
+  "elapsed_seconds": 217.99816499999724,
   "primary": "Merged touching pairs divided by all eligible fully visible touching reference pairs per field.",
   "group_assignment": "Single-specimen provenance where available, otherwise diagnosis and preparation pooled across modalities as a conservative source proxy. Unverified biological independence.",
   "aggregation": "Equal fields within source groups, equal eligible groups, equal frozen repeats. Group bootstrap intervals conditional on these fits. Blank entries indicate undefined denominators or intervals.",

@@ -1,4 +1,17 @@
 {
+  "references": {
+    "BBBC039": {
+      "fields": 50,
+      "instances": 5896,
+      "effective_labels_sha256": "842f9870875fa36a59b6eb2e7ad04e88cad8af87e56b1bce3370be791d0ed185"
+    },
+    "Kromp": {
+      "fields": 37,
+      "instances": 5140,
+      "effective_labels_sha256": "42fd90e1a08b7433913656d51fbcbb758de25d7053f0f9f48765005b9195bbab"
+    }
+  },
+  "reference_hash": "Field ID with NUL terminator, int64-LE shape, then row-major int32-LE labels, in sorted field order.",
   "sampling": "One mask-only seeded eligible pair per field; native square crop up to 256 pixels. Choose the first eligible field by ID for each illustration and long-schedule repeat 1.",
   "weighting": "Marginal summaries weight fields and fitted repeats equally. Exploratory paired errors weight fields equally within the Kromp specimen/proxy groups and give groups equal weight. Each BBBC039 field is its own unit. Paired percentile intervals use 10000 resamples of these units, seed 2713, conditional on three fitted repeats, without multiplicity adjustment.",
   "schedule_locks": [

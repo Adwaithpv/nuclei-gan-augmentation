@@ -23,7 +23,7 @@ python -m nuclei.fresh_data --out runs/replay/bilkent/cohort
 | Directory | Prepared data |
 |---|---|
 | `data/bbbc039/` | 200 U2OS fluorescence fields and decoded instance labels. The official split contains 100 training, 50 validation and 50 test fields. |
-| `data/kromp/` | 79 full-field image/mask pairs. The external comparison uses the 37 official test fields. |
+| `data/kromp/` | 79 full-field images with their released TIFF masks and SVG annotations. The external comparison uses the source-checked identities on the 37 official test fields. |
 | `data/fresh/` | Extended Bilkent release. The external comparison uses all 36 official test fields, 11 Huh7 and 25 HepG2. |
 
 ## Replay Bilkent from the released models
@@ -44,6 +44,8 @@ Draw comparisons from `paired.csv` for equal-line estimates, `groups.csv` for li
 
 Each schedule includes the binary GAN (B), boundary GAN (C), contour-sharpening control (S) and full-strength matching renderer (M). The long schedule was primary. It used 800 renderer updates and 1,000 segmenter updates. The compact sensitivity run used 160 and 200. The evaluation uses the held-out Kromp images after checkpoint selection on BBBC039. [Long freeze manifest](results/contrast_study_long/frozen.json) · [Compact freeze manifest](results/contrast_study/frozen.json)
 
+For a checkout prepared before the identity correction, run `python -m nuclei.kromp_data --offline` against the cached archive first. Preparation preserves the original masks in `groundtruth/` and the corresponding source annotations in `groundtruth_svgs/`. The manifest points to a separate TIFF in `instances/` for each field with a changed partition. The field audit counts affected pixels, and the object audit records each SVG element’s native overlap, assigned ID and inferred area. [Audit method and checksums](results/kromp_comparison/cohort/identity_audit.json) · [Field audit](results/kromp_comparison/cohort/audit_fields.csv) · [Object mapping](results/kromp_comparison/cohort/audit_objects.csv)
+
 ```sh
 python -m nuclei.cohort_overlap --out runs/replay/kromp/cohort
 python -m nuclei.kromp_eval --study results/contrast_study_long --out runs/replay/kromp/long --device cuda
@@ -51,6 +53,8 @@ python -m nuclei.kromp_eval --study results/contrast_study --out runs/replay/kro
 python -m nuclei.contrast_fidelity --out runs/replay/kromp/fidelity
 python -m nuclei.kromp_transitions --scores runs/replay/kromp/long --out runs/replay/kromp/transitions --device cuda
 python -m nuclei.kromp_figures --root runs/replay/kromp
+python -m nuclei.kromp_identity_figure --out runs/replay/kromp/figures/wilms_identity.png
+python -m nuclei.kromp_identity_sensitivity --scores runs/replay/kromp/long --cohort runs/replay/kromp/cohort --out runs/replay/kromp/identity_sensitivity.csv
 python -m nuclei.check_kromp_results --output runs/replay/kromp
 ```
 

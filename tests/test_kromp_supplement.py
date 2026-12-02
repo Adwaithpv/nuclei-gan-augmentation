@@ -1,9 +1,21 @@
 import numpy as np
 from PIL import Image
+import pytest
 
 from nuclei.cohort_overlap import signature
 from nuclei.contrast_fidelity import paired_gap_errors
+from nuclei.kromp_identity_sensitivity import compare
 from nuclei.kromp_transitions import pair_status
+from nuclei.study import digest, write_json
+
+
+def test_identity_sensitivity_rejects_legacy_scoring_manifest(tmp_path):
+    manifest = tmp_path / "manifest.csv"
+    manifest.write_text("corrected cohort\n", encoding="utf-8")
+    write_json(tmp_path / "identity_audit.json", {"manifest_sha256": digest(manifest)})
+    write_json(tmp_path / "evaluation.json", {"schedule": "long", "data_manifest_sha256": "old release"})
+    with pytest.raises(ValueError, match="same corrected Kromp manifest"):
+        compare(tmp_path, tmp_path, tmp_path / "estimates.csv")
 
 
 def test_overlap_recognizes_rotated_affine_intensity_and_replicated_grayscale(tmp_path):

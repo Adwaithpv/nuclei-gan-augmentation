@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 
 from .data import read_manifest as bbbc_manifest
-from .kromp_data import read_fluorescence, read_manifest as kromp_manifest
+from .kromp_data import AUDIT_FILES, read_fluorescence, read_manifest as kromp_manifest
 from .study import write_json
 
 
@@ -61,7 +61,7 @@ def audit(bbbc, kromp, out):
             if same or score >= 0.98:
                 flagged.append(row)
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("manifest.csv", "provenance.json"):
+    for name in ("manifest.csv", "provenance.json", *AUDIT_FILES):
         copyfile(kromp / name, out / name)
     header = list(next(iter(nearest.values())))
     for name, values in (("flags.csv", flagged), ("nearest.csv", nearest.values())):

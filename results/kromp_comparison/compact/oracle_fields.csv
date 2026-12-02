@@ -25,11 +25,11 @@ normal_36,proxy / normal (HaCaT) / cellline cytospin,diagnosis and preparation p
 normal_37,proxy / normal (HaCaT) / cellline cytospin,diagnosis and preparation proxy,normal (HaCaT),cellline cytospin,2,0,2,0,0,56,52,0,66,66,0,66,132,132,1
 normal_38,proxy / normal (HaCaT) / cellline cytospin,diagnosis and preparation proxy,normal (HaCaT),cellline cytospin,3,0,3,0,0,57,51,0,75,76,1,75,150,151,1
 normal_39,proxy / normal (HaCaT) / cellline cytospin,diagnosis and preparation proxy,normal (HaCaT),cellline cytospin,1,0,1,0,0,55,53,0,66,66,0,66,132,132,1
-normal_40,proxy / normal (HaCaT) / cellline cytospin,diagnosis and preparation proxy,normal (HaCaT),cellline cytospin,7,0,7,0,0,64,50,0,71,71,0,71,142,142,1
+normal_40,proxy / normal (HaCaT) / cellline cytospin,diagnosis and preparation proxy,normal (HaCaT),cellline cytospin,10,0,10,0,0,67,47,0,74,74,0,74,148,148,1
 otherspecimen_0,proxy / Neuroblastoma / cellline cytospin,diagnosis and preparation proxy,Neuroblastoma,cellline cytospin,0,0,0,0,0,17,17,0,24,24,0,24,48,48,1
-otherspecimen_1,proxy / Neuroblastoma / cellline cytospin,diagnosis and preparation proxy,Neuroblastoma,cellline cytospin,169,0,169,0,0,257,65,0,265,265,0,265,530,530,1
+otherspecimen_1,proxy / Neuroblastoma / cellline cytospin,diagnosis and preparation proxy,Neuroblastoma,cellline cytospin,175,0,175,0,0,261,64,0,269,269,0,269,538,538,1
 otherspecimen_2,specimen / Neuroblastoma cryosection (single source patient in publication),documented single specimen,Neuroblastoma,tissue section,96,0,96,0,0,169,42,0,203,203,0,203,406,406,1
-otherspecimen_3,specimen / Wilms cryosection (single source patient in publication),documented single specimen,Wilms,tissue section,23,0,23,0,0,47,14,9,55,102,47,55,110,157,1
+otherspecimen_3,specimen / Wilms cryosection (single source patient in publication),documented single specimen,Wilms,tissue section,28,0,28,0,0,93,46,0,102,102,0,102,204,204,1
 otherspecimen_4,proxy / Neuroblastoma / cellline cytospin,diagnosis and preparation proxy,Neuroblastoma,cellline cytospin,10,0,10,0,0,86,66,0,100,100,0,100,200,200,1
 otherspecimen_5,proxy / Neuroblastoma / cellline cytospin,diagnosis and preparation proxy,Neuroblastoma,cellline cytospin,0,0,0,0,0,12,10,0,20,20,0,20,40,40,1
 otherspecimen_6,proxy / Neuroblastoma / cellline cytospin,diagnosis and preparation proxy,Neuroblastoma,cellline cytospin,410,0,410,0,0,921,412,0,969,969,0,969,1938,1938,1
