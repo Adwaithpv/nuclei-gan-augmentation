@@ -1,0 +1,57 @@
+{
+  "cohort": "Bilkent NucleusSegData extended",
+  "split": "official test",
+  "scale": "native pixels",
+  "group_definition": "Two cell lines from source metadata. Specimen and acquisition IDs unavailable.",
+  "group_sizes": {
+    "HepG2": 25,
+    "Huh7": 11
+  },
+  "repeats": [
+    1,
+    2,
+    3
+  ],
+  "device": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "numpy": "2.2.6",
+      "scipy": "1.18.0",
+      "scikit-image": "0.25.2",
+      "pillow": "11.3.0",
+      "matplotlib": "3.10.6",
+      "tifffile": "2025.6.11"
+    }
+  },
+  "fit_count": 6,
+  "input_manifest_sha256": "a16f2333d3758c073daf88ad619e0b4b75c4cd40a1460be7b7e5ddae7c0d7897",
+  "data_loader_sha256": "6c056cb76b5e27aa6270c796b0637b213cd3e6633027104ec42621ddcb8bb19c",
+  "cohort_sha256": "ae955f5e22023900cff3bc4a5f542688ee687c2e6b3f29430439fb427447de93",
+  "overlap_sha256": "be2a11a4b38b2322ebaf9f239723d10f46596e8a751cc2fa124443eebb84c2eb",
+  "source_sha256": "5844d5ea0ee4f2043522c8fd32790af9174387694581e85ec44d658eb6ef0f04",
+  "freeze_sha256": "4471afc198e898ea7eecb93be26beeb7d7afb037ffc38d9db95e6b3a2f9e6955",
+  "fit_sha256": {
+    "n10/r1/C/selection.json": "cd236ccf11294cc5dd9a81e26188bbcc45e6436fc05d74f65b76f8d1a9bd7b78",
+    "n10/r1/C/segmenter.pt": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
+    "n10/r1/W/selection.json": "00a63045abc6cba86280279caf5090a6ac22daecf8938bdbfc0b707003ffc154",
+    "n10/r1/W/segmenter.pt": "bbfb0568d36914321d8f26814f01ea7ac09d0ec31c89ed253efd79e8d765b666",
+    "n10/r2/C/selection.json": "7d4dec74d1d3f8ca0396426dc8c085071357dcc4239d08fdbdfe44f1b645e3e4",
+    "n10/r2/C/segmenter.pt": "546773ed397e8cda8b6ab43d6c9f4dfd687d3ccfe0f4c770f04029890164e54e",
+    "n10/r2/W/selection.json": "c694d066a0efbdf0ec5ebc5b08bb3691190e6b8a775515a0851be26e6e6a7a67",
+    "n10/r2/W/segmenter.pt": "957f235bd8affde89923262858c3b280c6a17960b80ec52bf3e38472ff6b9838",
+    "n10/r3/C/selection.json": "9154335e4aa1842e28947d85a33b4ffd4dcaf3863a273e288361be3b4d460109",
+    "n10/r3/C/segmenter.pt": "86736c103b5f022abc941f2d4ac7fbd8e8f313bb940cde63fd5d09a9c7e7cd54",
+    "n10/r3/W/selection.json": "316a8245bd76dcb2c000c648ce57081929e9eba2afb37f3426f7660605a1e14b",
+    "n10/r3/W/segmenter.pt": "5938d51db47d0454886336741dd14f78a7453bef66a462639649c352cc9a3b35"
+  },
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 2713,
+  "elapsed_seconds": 46.2426523000031,
+  "endpoints": "All fully visible original-ID pairs sharing a horizontal or vertical pixel edge. Joint coverage at half of each reference area defines a merge. Recovery requires two globally distinct IoU>=0.5 matches. Count MAE and F1 use full-field annotations.",
+  "estimand": "Within-field fractions, equal eligible fields per line, equal eligible lines and fixed repeats. A line without eligible fields is omitted for that endpoint. Report its missing denominator.",
+  "units": "Rate columns are proportions; columns ending in _pp are percentage-point differences. Count MAE is measured in nuclei per field. F1 is unitless.",
+  "discordances": "Transition counts are descriptive field-pair and fit observations. Each reference pair is scored once per repeat. C-only counts describe W matches; W-only counts describe C matches."
+}

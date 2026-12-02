@@ -1,0 +1,145 @@
+{
+  "archive_sha256": "31c382666dd8b6d4f5989c468998e932bb38bd5288d8ae37317baa94fbdff111",
+  "manifest_sha256": "a16f2333d3758c073daf88ad619e0b4b75c4cd40a1460be7b7e5ddae7c0d7897",
+  "score_sha256": {
+    "fields.csv": "38ea6dedda07f2c4bc25eb2e0ed00ab469b692ca4092f8f9d33f9ae6727fd4bb",
+    "pairs.csv": "ca6fa087d0a170c4c3141957ee711f392e51efc25900e677046bc92361d53aff",
+    "summary.csv": "30524e242e7b07ff08de2a1b0df70290abacae3cb9a919b6fb4e1e5e6cac09a8",
+    "paired.csv": "ec9ff05c7d7d4a8169e6740ed763976de33ba737416bc67fb9e007633d29bc71",
+    "decision.json": "91733f2017a0a33a82ec4b7cffb78134ba7814ae679c417a54a27a916b8ad12e"
+  },
+  "source_sha256": "42d4aa6afdd4752ea5ba2e3b9d7b08287dd654d02e386477f2e8f60b611cf5d7",
+  "frozen_sha256": "4471afc198e898ea7eecb93be26beeb7d7afb037ffc38d9db95e6b3a2f9e6955",
+  "fields": 36,
+  "fields_by_cell_line": {
+    "HepG2": 25,
+    "Huh7": 11
+  },
+  "reference": {
+    "n_true": 2203,
+    "pairs": 715,
+    "visible": 2079,
+    "isolated": 1010
+  },
+  "field_fit_rows": 216,
+  "pair_fit_rows": 2145,
+  "W_minus_C": {
+    "merge_rate": {
+      "estimate": 0.02160572327690008,
+      "equal_field": 0.018449727436693708,
+      "pooled": 0.004662004662004726,
+      "lo95": 0.013490305402083957,
+      "hi95": 0.0297211411517162,
+      "loo_min": 0.013490305402083957,
+      "loo_max": 0.0297211411517162,
+      "fixed_line_lo95": 0.003372625443706738,
+      "fixed_line_hi95": 0.04279162789693306,
+      "lines": {
+        "HepG2": 0.013490305402083957,
+        "Huh7": 0.0297211411517162
+      }
+    },
+    "separation_rate": {
+      "estimate": -0.02147968869217116,
+      "equal_field": -0.015225241855092251,
+      "pooled": -0.007925407925407925,
+      "lo95": -0.03756255198751693,
+      "hi95": -0.0053968253968253955,
+      "loo_min": -0.03756255198751693,
+      "loo_max": -0.0053968253968253955,
+      "fixed_line_lo95": -0.04075469026065099,
+      "fixed_line_hi95": -0.005580835655695413,
+      "lines": {
+        "HepG2": -0.0053968253968253955,
+        "Huh7": -0.03756255198751693
+      }
+    },
+    "isolated_split_rate": {
+      "estimate": -0.04768437521849564,
+      "equal_field": -0.047782748949198234,
+      "pooled": -0.023102310231023097,
+      "lo95": -0.047937336240302296,
+      "hi95": -0.047431414196688976,
+      "loo_min": -0.047937336240302296,
+      "loo_max": -0.047431414196688976,
+      "fixed_line_lo95": -0.07007261843233069,
+      "fixed_line_hi95": -0.027228574297217065,
+      "lines": {
+        "HepG2": -0.047937336240302296,
+        "Huh7": -0.047431414196688976
+      }
+    },
+    "count_mae": {
+      "estimate": -12.169090909090908,
+      "equal_field": -15.287037037037038,
+      "pooled": -15.287037037037045,
+      "lo95": -20.186666666666667,
+      "hi95": -4.151515151515149,
+      "loo_min": -20.186666666666667,
+      "loo_max": -4.151515151515149,
+      "fixed_line_lo95": -15.310924242424244,
+      "fixed_line_hi95": -8.888333333333337,
+      "lines": {
+        "HepG2": -20.186666666666667,
+        "Huh7": -4.151515151515149
+      }
+    },
+    "instance_f1": {
+      "estimate": 0.0967011940507905,
+      "equal_field": 0.10955918975618206,
+      "pooled": 0.06884500993169562,
+      "lo95": 0.06363777652264074,
+      "hi95": 0.12976461157894026,
+      "loo_min": 0.06363777652264074,
+      "loo_max": 0.12976461157894026,
+      "fixed_line_lo95": 0.06663744806570593,
+      "fixed_line_hi95": 0.13132814892506556,
+      "lines": {
+        "HepG2": 0.12976461157894026,
+        "Huh7": 0.06363777652264074
+      }
+    }
+  },
+  "direct_pixel_replays": [
+    {
+      "field_id": "hepg2_ts1",
+      "group": "HepG2",
+      "arm": "C",
+      "repeat": 1,
+      "pairs": 4,
+      "merged": 4,
+      "isolated": 1,
+      "isolated_split": 0
+    },
+    {
+      "field_id": "hepg2_ts1",
+      "group": "HepG2",
+      "arm": "W",
+      "repeat": 1,
+      "pairs": 4,
+      "merged": 4,
+      "isolated": 1,
+      "isolated_split": 0
+    },
+    {
+      "field_id": "huh7_ts1",
+      "group": "Huh7",
+      "arm": "C",
+      "repeat": 1,
+      "pairs": 25,
+      "merged": 24,
+      "isolated": 12,
+      "isolated_split": 0
+    },
+    {
+      "field_id": "huh7_ts1",
+      "group": "Huh7",
+      "arm": "W",
+      "repeat": 1,
+      "pairs": 25,
+      "merged": 23,
+      "isolated": 12,
+      "isolated_split": 0
+    }
+  ]
+}

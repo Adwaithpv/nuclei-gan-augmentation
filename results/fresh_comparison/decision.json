@@ -1,0 +1,55 @@
+{
+  "strict_intersection": {
+    "status": "not_demonstrated",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": 0.02972114115171635,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 2
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": -0.03756255198751692,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 2
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": -0.04743141419668897,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      }
+    }
+  },
+  "exploratory_plus_one_percentage_point": {
+    "status": "not_demonstrated",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": 0.02972114115171635,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 2
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": -0.03756255198751692,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 2
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": -0.04743141419668897,
+        "threshold": 0.01,
+        "met": true,
+        "eligible_groups": 2
+      }
+    }
+  },
+  "scope": "Two cell-line strata supply at most two group effects. Primary intervals have discrete support and describe these lines and fixed training fits. Fewer than two eligible lines leaves a primary interval undefined. The sensitivity analysis fixes the observed lines and resamples whole fields within each line, assuming the fields are independent within line."
+}

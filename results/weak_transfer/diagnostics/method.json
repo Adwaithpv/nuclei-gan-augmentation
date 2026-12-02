@@ -1,0 +1,8 @@
+{
+  "freeze": "4471afc198e898ea7eecb93be26beeb7d7afb037ffc38d9db95e6b3a2f9e6955",
+  "pairs": "ca6fa087d0a170c4c3141957ee711f392e51efc25900e677046bc92361d53aff",
+  "gap_cutoff": 0.05,
+  "range_unit": "normalized intensity",
+  "test_fields": 36,
+  "source_sha256": "0c86be3b9450119fbb3a9446e903e2d8ae3c72987a4fb3b06dd4792abf2de4a1"
+}

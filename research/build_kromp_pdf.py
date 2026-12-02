@@ -35,7 +35,8 @@ def inline(value):
     return value
 
 
-def build(source, out):
+def build(source, out, title="Matching fluorescence contrast at touching nuclei",
+          footer="BBBC039 training  /  Kromp fluorescence microscopy"):
     styles = {
         "title": ParagraphStyle("title", fontName="Times-Bold", fontSize=25, leading=27,
                                 textColor=INK, spaceAfter=9),
@@ -54,7 +55,7 @@ def build(source, out):
     left = 20 * mm
     width = page_w - 2 * left
     out.parent.mkdir(parents=True, exist_ok=True)
-    doc = BaseDocTemplate(str(out), pagesize=A4, title="Matching fluorescence contrast at touching nuclei",
+    doc = BaseDocTemplate(str(out), pagesize=A4, title=title,
                           author=" ", leftMargin=left, rightMargin=left)
 
     def frame_page(canvas, document):
@@ -64,7 +65,7 @@ def build(source, out):
         canvas.setFont("Helvetica", 8)
         canvas.setFillColor(MUTED)
         canvas.drawString(left, page_h - 12 * mm, "IMAGE ANALYSIS  /  EXTERNAL VALIDATION")
-        canvas.drawString(left, 10 * mm, "BBBC039 training  /  Kromp fluorescence microscopy")
+        canvas.drawString(left, 10 * mm, footer)
         canvas.drawRightString(page_w - left, 10 * mm, f"{document.page}")
 
     doc.addPageTemplates(PageTemplate(id="article", onPage=frame_page,
@@ -128,5 +129,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("research/kromp_manuscript.md"))
     parser.add_argument("--out", type=Path, default=Path("research/kromp_manuscript.pdf"))
+    parser.add_argument("--title", default="Matching fluorescence contrast at touching nuclei")
+    parser.add_argument("--footer", default="BBBC039 training  /  Kromp fluorescence microscopy")
     args = parser.parse_args()
-    build(args.source, args.out)
+    build(args.source, args.out, args.title, args.footer)

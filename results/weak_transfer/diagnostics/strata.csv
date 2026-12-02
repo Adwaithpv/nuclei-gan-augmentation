@@ -1,0 +1,9 @@
+stratum,arm,metric,groups,fields,unique_pairs,rate
+weak,C,merge,2,34,263,0.9950757575757576
+weak,C,recovery,2,34,263,0.0
+weak,W,merge,2,34,263,0.9895202020202021
+weak,W,recovery,2,34,263,0.0013888888888888887
+stronger,C,merge,2,31,194,0.9513542670779513
+stronger,C,recovery,2,31,194,0.013758140008140008
+stronger,W,merge,2,31,194,0.9659391266628108
+stronger,W,recovery,2,31,194,0.004252645502645503

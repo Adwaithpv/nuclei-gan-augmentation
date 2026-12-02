@@ -1,0 +1,6 @@
+metric,eligible_groups,eligible_fields,estimate,equal_field,pooled
+merge_rate,2,36,0.0,0.0,0.0
+separation_rate,2,36,1.0,1.0,1.0
+isolated_split_rate,2,36,0.0,0.0,0.0
+count_mae,2,36,0.02,0.027777777777777776,0.027777777777777776
+instance_f1,2,36,0.9998561151079137,0.9998001598721022,0.9997730882686635

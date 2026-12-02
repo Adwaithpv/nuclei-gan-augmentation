@@ -6,6 +6,27 @@ This repository tests whether rendering extra fluorescence images from known nuc
 
 The [contact experiment](research/contact_study.md) tests what the renderers learned about two touching nuclei. It measures how removing one labelled interface changes fluorescence while keeping the foreground and all other instance identities fixed. The report includes paired results, comparisons with real fluorescence, and a proposed independent confirmation study.
 
+## Weaker contact contrast on a fresh Bilkent test set
+
+The [Bilkent report](research/weak_transfer_report.pdf) tests whether reducing the synthetic contact-contrast target to 28% of its U2OS value improves segmentation against the frozen boundary GAN. The [prospective protocol](research/weak_transfer_protocol.md) requires simultaneous improvements in merge rate and two-nucleus recovery, with a zero-point margin for extra isolated-nucleus splits. Kromp informed the target. Both methods were frozen before evaluation on the 36 Bilkent test fields.
+
+The adapted renderer improved mean absolute contact-intensity error from 0.0983 to 0.0573 on fresh images. Its segmenter reduced isolated splits from 6.48% to 1.72%, increased merges from 93.26% to 95.42%, and reduced correct recovery of both nuclei from 3.19% to 1.04%. The three-part criterion failed.
+
+The [field and fit table](results/fresh_comparison/fields.csv) and [paired effects](results/fresh_comparison/paired.csv) reproduce the estimates. [Pairs](results/fresh_comparison/pairs.csv) records the fate of each touching pair under both models. The repository includes the [frozen adapted models](results/weak_study/frozen.json) and the [independent check](results/weak_transfer/audit.json). To reproduce from these weights, use the environment documented below, run the commands from the repository root and keep the downloaded Bilkent images under `data/fresh`. The original archive is available from the authors for research purposes. [Bilkent dataset](https://www.cs.bilkent.edu.tr/~gunduz/downloads/NucleusSegData/)
+
+```powershell
+python -m nuclei prepare
+python -m nuclei.kromp_data
+python -m nuclei.fresh_data
+python -m nuclei.fresh_eval --device cuda
+python -m nuclei.weak_source_fidelity
+python -m nuclei.weak_diagnostics
+python -m nuclei.fresh_figure
+python -m nuclei.check_weak_results
+```
+
+To refit the three adapted renderers and downstream segmenters from scratch, use `python -m nuclei.weak_training --out runs/weak_reproduction` on CUDA. Pass that path with `--study` when evaluating the new fits. To typeset the report, install the optional report dependencies and run `python research/build_kromp_pdf.py --source research/weak_transfer_report.md --out research/weak_transfer_report.pdf --title "Weaker nuclear contact contrast on Bilkent" --footer "BBBC039 training / Bilkent external validation"`.
+
 ## External test of contrast matching on Kromp
 
 The [external-validation manuscript](research/kromp_manuscript.pdf) tests whether matching the observed signed fluorescence contrast at a touching pair reduces merges on independent images. Four matched synthetic-augmentation arms were trained entirely on BBBC039. Each schedule has three ten-field repeats per arm. The primary schedule uses 800 generator updates and 1,000 segmenter updates. The compact sensitivity run uses 160 and 200 updates. The [versioned analysis plan](research/kromp_protocol.md) defines the endpoints, weighting and comparisons. The [primary paired results](results/kromp_comparison/long/paired.csv) and [field-level counts](results/kromp_comparison/long/fields.csv) expose the denominators and uncertainty.

@@ -1,0 +1,4 @@
+group,fields,fields_without_pairs,fields_without_isolated,pairs,isolated,visible,n_true
+HepG2,25,0,0,462,556,1227,1312
+Huh7,11,0,0,253,454,852,891
+ALL,36,0,0,715,1010,2079,2203
