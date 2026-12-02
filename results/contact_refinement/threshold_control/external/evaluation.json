@@ -1,0 +1,66 @@
+{
+  "cohort": "external",
+  "paired_unit": "plate",
+  "strict_intersection": {
+    "H-C": {
+      "status": "not_demonstrated",
+      "criteria": {
+        "merge_rate": {
+          "bound": "hi95",
+          "value": 0.0,
+          "threshold": 0,
+          "met": false,
+          "eligible_groups": 4
+        },
+        "separation_rate": {
+          "bound": "lo95",
+          "value": 0.0,
+          "threshold": 0,
+          "met": false,
+          "eligible_groups": 4
+        },
+        "isolated_split_rate": {
+          "bound": "hi95",
+          "value": 0.0,
+          "threshold": 0,
+          "met": true,
+          "eligible_groups": 5
+        }
+      }
+    },
+    "R-H": {
+      "status": "not_demonstrated",
+      "criteria": {
+        "merge_rate": {
+          "bound": "hi95",
+          "value": 0.0,
+          "threshold": 0,
+          "met": false,
+          "eligible_groups": 4
+        },
+        "separation_rate": {
+          "bound": "lo95",
+          "value": 0.0,
+          "threshold": 0,
+          "met": false,
+          "eligible_groups": 4
+        },
+        "isolated_split_rate": {
+          "bound": "hi95",
+          "value": 0.0,
+          "threshold": 0,
+          "met": true,
+          "eligible_groups": 5
+        }
+      }
+    }
+  },
+  "fields": 10,
+  "repeats": 3,
+  "evaluation_lock_sha256": "3adfd92cc2593e94712e6cd413271f5ce030b3d19ac2cb8f7a3741e7ba01812e",
+  "tables_sha256": {
+    "fields.csv": "d17c6ca1669ce33a3539ab56b82506b3696bda0cd0f533bb3bf454a1df84217f",
+    "summary.csv": "a00568d62681f938fb0e0b0db615190d373326a5e225a6a9eb6e86a4fc77e85d",
+    "paired.csv": "d7db1dfb6317a3d6bc935b5146dca6ae04b3e1ed7c734c4186a8ba868ac39e60"
+  }
+}

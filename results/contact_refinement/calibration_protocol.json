@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "dataset": "Bilkent NucleusSegData Extended",
+  "partition": "TrainingSet only",
+  "development_fields": {
+    "tr1": {
+      "image": "19d5d2f47f73bf90612dac3c291b973c1b4f36cda50870ab0df107cbbf4e4c07",
+      "mask": "ad20925861ee29faa79e6ac463d3ba3af1256c96cede14e5d51a897201da1be6"
+    },
+    "tr10": {
+      "image": "d3d2adaf95a33ba823dffd4ce071ba3a171fde7b19c183b88babbb526314c42f",
+      "mask": "6edb489f74c8bdf437d56a5edc1055ca19d1c49bc7cc01d934c996f60e2a14f3"
+    },
+    "tr11": {
+      "image": "e3e8ef00189c3bed22046a037b22a1f5ab7fc576ad5669267294078d307d66de",
+      "mask": "684521f1c118e3fd8bb6127edb69b1e326d4ea7e596a6243b3b413f939da7791"
+    },
+    "tr12": {
+      "image": "66399c8d4367acbc8a228c5cb670023e3353f2b37e9413935db8529a383d7d9f",
+      "mask": "f18427a7cb22942b19604523adc29fbb4201494fb5bfb183d01e2fecb37ab5ec"
+    },
+    "tr13": {
+      "image": "64d2cb7bbef38c9201b3276a679f589cf7a6a5d259d2a05375c9d352806a7e1c",
+      "mask": "dc4039d90cdecff6d7d528b4818664d6922a627c0b6f820024d4f58107ad25a7"
+    },
+    "tr14": {
+      "image": "7a36858b0a84e625602365baac3e2bd600e5c4c13ee0e05b404fa682c3fc731c",
+      "mask": "83ed74e59f311a399815913342d3be346159884c4362420515a7cda72c016262"
+    },
+    "tr15": {
+      "image": "0ba05677b149e800e3e387681575ad7ba42c87289f05437af063e4b12224b092",
+      "mask": "8ffd2602f633bebf8805b09e944772cba27c14ada1f7fe1687a20469c462eb55"
+    },
+    "tr16": {
+      "image": "3d201a910777f38fa08e975ae42f0cf4751f6ba1c966f7bc14e7b03f1ccfd783",
+      "mask": "bf9ea561c36717c0739c09e01898eb155ab6831ac33e4405fe899c27ce9c8c95"
+    },
+    "tr17": {
+      "image": "df40a14541008c0e7211b5348d11187af59377b6814b4220fd592bc567ec877c",
+      "mask": "9e556c615f1f9dfb83f274e1ad66c4a94a0ce9e28adb21001117a02bbe655675"
+    },
+    "tr18": {
+      "image": "c1ab8d6252295fe0e4c10bfb993576546ab2f247646e12e4d1c02184025c504d",
+      "mask": "546aa2977bad1dbdaa3fb4282a3c45394faba3e3bae0cc0e8a9e026ed258d24f"
+    },
+    "tr19": {
+      "image": "2c2258fe035780b5c517af872f71062b2500742f42f6afa964500766d9c67963",
+      "mask": "1b07d5d739a20a1197358b4ba78d91eea90309b5adcb06153599fdc5f52be290"
+    },
+    "tr2": {
+      "image": "abf45997405d0eec1b7b53c9ff8363deb26a590a44a6bfea74d6b44db27931ac",
+      "mask": "e7366d2500db24b20c9815625af69da71b8bf88548cc745df18c8f00d991e310"
+    },
+    "tr20": {
+      "image": "315edf617e75cc9d473c4d24ea748f520f55dd2843b9b1d4041dbe7f8b359dc5",
+      "mask": "7ab69b52626b0c8f9212fdd1f26a3abf0ca55d7a2c57d00927ff3c0dd30c8565"
+    },
+    "tr21": {
+      "image": "2b4ffbb8820106f05634143bd0582d101ed8e8a9b7c4ba5b4893f1436faef0f2",
+      "mask": "61ab820bcc529ce5b8ae2900900d4f15a66abe55fa4e587a0e16a80acc9076fa"
+    },
+    "tr22": {
+      "image": "4a2a1c93adc0c6fe2089ac85d716a3676e5057e9b8f37075bb15e3d6df530e78",
+      "mask": "1e5c45898950035c11a1c0e4fa8bbee7d8b96760d23d282fa4b224010e2649ae"
+    },
+    "tr23": {
+      "image": "7de599fb51791bdbad422cf9b1cc949e7f1b565ba5e4a4a64ee2f9ddaf243a51",
+      "mask": "4ddbd8ddd0e9e6646114e15865b2a8deb9e5ff1f2923bc4eb19d8780e06eedbc"
+    },
+    "tr24": {
+      "image": "82952487cea2496d1d1bfd54050c34d55534d11d266100c2dd05703b81668d79",
+      "mask": "6556bd7ffd2abe692280303cb6d09ba86bfc0a5068d6c0e8ccb099b36c849850"
+    },
+    "tr25": {
+      "image": "7e4b629c29114117f966cc2d811236b1e0b77cd7e1beed5c550e1de25ad0cda4",
+      "mask": "0455e77a792b26f144369b9cd9eb0778553a95060d560666df44193a9e63701d"
+    },
+    "tr3": {
+      "image": "b591b12f0df68318dcda07d0b0fe37d28806a1995855ec4786a08fd08107fc68",
+      "mask": "c8cbabc82c2f374b0960d07b6ccc6a1a9c3d43c330c6780cbbf5015a101f1f46"
+    },
+    "tr4": {
+      "image": "d71166569fe348fb355fafb4a0541f58cca77faff7ad7c4f8adac992ca624e34",
+      "mask": "9b610cbfb512f5aee1b07be118143d417027d7bd0ae50c51ea01f202da225d71"
+    },
+    "tr5": {
+      "image": "f57814f3b448dc06d4842ade7426bd96ebf7b8aeab387a1785e69950d3037d72",
+      "mask": "0011e73fd06f28aa22f85e4c2b0adefe7e40127a5f75ad86290de5966c006434"
+    },
+    "tr6": {
+      "image": "6dafc92deb7d7e95cc0d101b4bd29ae74a8d9456b5f21832b16b93120adc47e3",
+      "mask": "f540d7a28067ef63d91f062955bc3d84bdc9be6ef43a9ae772e90739feab1a0d"
+    },
+    "tr7": {
+      "image": "0bda67574816ad59a78d0dedf6a8b213b7f0ce610c658f321c64336fdd075241",
+      "mask": "d728d24f5c3484df5bb658db2775ebdcaa6e6c494c773e70d7d12e543919a300"
+    },
+    "tr8": {
+      "image": "b41beb768e2cb409701e421ead220df6594c2b48a53aebe54eee5171f5880877",
+      "mask": "ce10afcf8c0c703a86d1faf2a6ab47fb8fe781e80e3a4edd35e8cc49b8865188"
+    },
+    "tr9": {
+      "image": "543472549eb854108ff50f848a4d215983b8ba8b723cee7f90e395f04910c737",
+      "mask": "dde370a698460803d642c9568490253c33c91582bb458864b64fb5b31708e08d"
+    }
+  },
+  "original_frozen_sha256": "8b640a388413d5d895311af00e97825cea598f34f070528af0cc8d7417ac38c2",
+  "checkpoint_sha256": {
+    "n10/r1/C/segmenter.pt": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
+    "n10/r2/C/segmenter.pt": "546773ed397e8cda8b6ab43d6c9f4dfd687d3ccfe0f4c770f04029890164e54e",
+    "n10/r3/C/segmenter.pt": "86736c103b5f022abc941f2d4ac7fbd8e8f313bb940cde63fd5d09a9c7e7cd54"
+  },
+  "candidates": [
+    {
+      "support": "network",
+      "image_weight": 0.0,
+      "prominence": 0.08,
+      "spacing": 0.8
+    },
+    {
+      "support": "network",
+      "image_weight": 0.0,
+      "prominence": 0.08,
+      "spacing": 1.2
+    },
+    {
+      "support": "network",
+      "image_weight": 0.0,
+      "prominence": 0.16,
+      "spacing": 0.8
+    },
+    {
+      "support": "network",
+      "image_weight": 0.0,
+      "prominence": 0.16,
+      "spacing": 1.2
+    },
+    {
+      "support": "network",
+      "image_weight": 0.0,
+      "prominence": 0.26,
+      "spacing": 0.8
+    },
+    {
+      "support": "network",
+      "image_weight": 0.0,
+      "prominence": 0.26,
+      "spacing": 1.2
+    },
+    {
+      "support": "network",
+      "image_weight": 0.55,
+      "prominence": 0.08,
+      "spacing": 0.8
+    },
+    {
+      "support": "network",
+      "image_weight": 0.55,
+      "prominence": 0.08,
+      "spacing": 1.2
+    },
+    {
+      "support": "network",
+      "image_weight": 0.55,
+      "prominence": 0.16,
+      "spacing": 0.8
+    },
+    {
+      "support": "network",
+      "image_weight": 0.55,
+      "prominence": 0.16,
+      "spacing": 1.2
+    },
+    {
+      "support": "network",
+      "image_weight": 0.55,
+      "prominence": 0.26,
+      "spacing": 0.8
+    },
+    {
+      "support": "network",
+      "image_weight": 0.55,
+      "prominence": 0.26,
+      "spacing": 1.2
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.0,
+      "prominence": 0.08,
+      "spacing": 0.8
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.0,
+      "prominence": 0.08,
+      "spacing": 1.2
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.0,
+      "prominence": 0.16,
+      "spacing": 0.8
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.0,
+      "prominence": 0.16,
+      "spacing": 1.2
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.0,
+      "prominence": 0.26,
+      "spacing": 0.8
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.0,
+      "prominence": 0.26,
+      "spacing": 1.2
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.55,
+      "prominence": 0.08,
+      "spacing": 0.8
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.55,
+      "prominence": 0.08,
+      "spacing": 1.2
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.55,
+      "prominence": 0.16,
+      "spacing": 0.8
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.55,
+      "prominence": 0.16,
+      "spacing": 1.2
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.55,
+      "prominence": 0.26,
+      "spacing": 0.8
+    },
+    {
+      "support": "fluorescence_gated",
+      "image_weight": 0.55,
+      "prominence": 0.26,
+      "spacing": 1.2
+    }
+  ],
+  "selection": "First favor strict reduction in merges, strict increase in separation, and nonincreasing isolated splits versus original C. Then maximize the lesser of merge reduction and separation increase, then split reduction, field-mean instance F1 and earliest grid index.",
+  "weighting": "Each eligible training field and each fixed source fit has equal weight. Leave-one-field-out calibration repeats the identical parameter selection using the remaining 24 fields.",
+  "implementation_sha256": {
+    "contact_refinement.py": "c90fc482ee899f8511059fc44e19f5282b667ce96259747e49db3fe34fead87e",
+    "calibrate_refinement.py": "230a229df17f00cea1fe851754785d1e4d36ddd40a970a783673a9afe1a4daaf",
+    "fresh_data.py": "6c056cb76b5e27aa6270c796b0637b213cd3e6633027104ec42621ddcb8bb19c",
+    "kromp_eval.py": "e9389acb1d530316b099291d844e03c29d4f4a469f631e48f16c43cb360fab9d",
+    "metrics.py": "983129fc5c0f6efd165f97ef6414396622fbf9be1c675501588bcd6c3d99203f",
+    "training.py": "90f32ed74c15d8418c9d044b04b3c8d20ee6ab0a3d786ef4871416334e828a36"
+  }
+}

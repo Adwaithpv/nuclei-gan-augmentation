@@ -1,0 +1,14 @@
+{
+  "protocol_sha256": "53e30fa7c6074ca0180ac0aaab9caa143d5cc8cc6e76a910bf34b50388e714fe",
+  "sha256": {
+    "r1/segmenter.pt": "1b6915e3d9b4d0fa4bd2ff40d5b48fc3f9b2c445629868ca059f228154f92bd9",
+    "r1/training.json": "05a71cae41c6631e5ba14744e9f682c64d7a5d0144afbd3452d6baa5a01633aa",
+    "r1/selection.json": "3442a0c677a331771f179cae5242e37c644624ad516042b7d1875d0b3c87bb39",
+    "r2/segmenter.pt": "0c3d360fbe4d361e69aa6355b291960ce5b0dfc0fb308f1f9314ac7266cba2c9",
+    "r2/training.json": "fb24bfe9d9ddb0d781cea2afd72ef83058c1329f33dde3248445ee13acad3be6",
+    "r2/selection.json": "47a371bd732e35ff96676db7b215567f9e3f39d1afe739c9d3b1cef31d7fb84f",
+    "r3/segmenter.pt": "1eea3ce032aff8aea5450c454f3f36bf5bbe11232ec339b66dfe1a28997fa738",
+    "r3/training.json": "4d7f4ec7817d097a404aa24a3e0f6e8c84388d7bf761ab16e4fe67d0868eeb07",
+    "r3/selection.json": "f61046030d47b8201b22e38bc336eafbc2ffad7240e7247d941615e328d65681"
+  }
+}

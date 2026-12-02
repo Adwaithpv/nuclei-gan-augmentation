@@ -1,0 +1,17 @@
+{
+  "validation_history": [
+    {
+      "step": 500,
+      "instance_f1": 0.7957680914092256,
+      "count_mae": 32.18
+    },
+    {
+      "step": 1000,
+      "instance_f1": 0.7806229535723281,
+      "count_mae": 37.74
+    }
+  ],
+  "synthetic_presentations": 1000,
+  "real_presentations": 1000,
+  "checkpoint_sha256": "1b6915e3d9b4d0fa4bd2ff40d5b48fc3f9b2c445629868ca059f228154f92bd9"
+}

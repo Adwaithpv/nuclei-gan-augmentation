@@ -1,0 +1,270 @@
+{
+  "selection": "Separately in each cohort, select a pair-repeat for which C merged the references and R did not merge them and matched both. Sort qualifying rows by field ID, then numeric repeat, then numeric reference IDs a and b, and take the first. This outcome-selected illustration shows two successes. Cohort estimates use all eligible pairs.",
+  "whole_field_verification": "All merge intersections and object areas were counted before cropping. Matched prediction IDs use maximum-cardinality, one-to-one full-field IoU >= 0.50 matching.",
+  "freeze_sha256": "fbf65d881a46bc4d95691013d6a75148df730b6e8a04b09e0558f9e4c6423871",
+  "device": "cuda",
+  "script_sha256": "582056d7fb04629e066b391ccac00e66358c64f89085ffbd8f7db594724c8930",
+  "figure_sha256": "301eebdaf060736224939b412b58d353c02c21afc1ac1cf1ef1ede919468dc27",
+  "sources": {
+    "external": {
+      "dataset": "Aitslab_bioimaging1",
+      "release": "https://doi.org/10.5281/zenodo.6657260",
+      "creators": [
+        "Malou Arvidsson",
+        "Salma Kazemi Rashed",
+        "Sonja Aits"
+      ],
+      "terms": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9727632/",
+      "changes": "Grayscale image cropped and percentile-normalized, with reference or model outlines overlaid."
+    },
+    "bilkent": {
+      "dataset": "NucleusSegData extended edition, Bilkent University",
+      "release": "https://www.cs.bilkent.edu.tr/~gunduz/downloads/NucleusSegData/",
+      "terms": "Research purposes only. The dataset authors request citation of their studies.",
+      "citations": [
+        "C.F. Koyuncu, R. Cetin-Atalay, C. Gunduz-Demir (2018). Object oriented segmentation of cell nuclei in fluorescence microscopy images. https://doi.org/10.1002/cyto.a.23594",
+        "S. Arslan, T. Ersahin, R. Cetin-Atalay, C. Gunduz-Demir (2013). Attributed relational graphs for cell nucleus segmentation in fluorescence microscopy images. https://pubmed.ncbi.nlm.nih.gov/23549886/",
+        "G.N. Gunesli, C. Sokmensuer, C. Gunduz-Demir (2020). AttentionBoost: Learning what to attend for gland segmentation in histopathological images by boosting fully convolutional networks. https://doi.org/10.1109/TMI.2020.3015198"
+      ],
+      "changes": "Blue nuclear channel cropped and percentile-normalized, with reference or model outlines overlaid."
+    }
+  },
+  "examples": [
+    {
+      "cohort": "external",
+      "dataset": "Aitslab_bioimaging1",
+      "field_id": "MFGTMPcx7_170702090001_B22f15d0",
+      "group": "170702090001",
+      "repeat": 3,
+      "seed": 3973,
+      "a": 25,
+      "b": 54,
+      "qualifying_pair_repeats": 1,
+      "all_eligible_pair_repeats": 27,
+      "crop_yx_half_open": [
+        [
+          374,
+          487
+        ],
+        [
+          447,
+          560
+        ]
+      ],
+      "pairs_sha256": "66ac9ae0cf289aed5ca2e48ff6ee005620292130f6805ec689f85d35897cfe48",
+      "image_sha256": "ab0add3fd894c87742e8883a82129ce1bb0c566bfc88c71c1de6d0c42c437400",
+      "reference_sha256": "fdbea82b3f7dfbfe8e44acb5182a1b071bf180a52d338b6f3c63841e951f0f54",
+      "checkpoint_sha256": "86736c103b5f022abc941f2d4ac7fbd8e8f313bb940cde63fd5d09a9c7e7cd54",
+      "pair_row": {
+        "field_id": "MFGTMPcx7_170702090001_B22f15d0",
+        "group": "170702090001",
+        "repeat": "3",
+        "a": "25",
+        "b": "54",
+        "C_merged": "1",
+        "R_merged": "0",
+        "C_matches": "0",
+        "R_matches": "2"
+      },
+      "C": {
+        "merged": true,
+        "merged_by": [
+          74
+        ],
+        "matches": 0,
+        "references": [
+          {
+            "reference_id": 25,
+            "reference_pixels": 1724,
+            "overlaps": [
+              {
+                "prediction_id": 74,
+                "prediction_pixels": 3484,
+                "intersection_pixels": 1574,
+                "iou": 0.43313153549807376
+              }
+            ],
+            "global_matched_prediction_id": null
+          },
+          {
+            "reference_id": 54,
+            "reference_pixels": 1887,
+            "overlaps": [
+              {
+                "prediction_id": 74,
+                "prediction_pixels": 3484,
+                "intersection_pixels": 1771,
+                "iou": 0.49194444444444446
+              }
+            ],
+            "global_matched_prediction_id": null
+          }
+        ]
+      },
+      "R": {
+        "merged": false,
+        "merged_by": [],
+        "matches": 2,
+        "references": [
+          {
+            "reference_id": 25,
+            "reference_pixels": 1724,
+            "overlaps": [
+              {
+                "prediction_id": 43,
+                "prediction_pixels": 1734,
+                "intersection_pixels": 1649,
+                "iou": 0.9115533443891652
+              }
+            ],
+            "global_matched_prediction_id": 43
+          },
+          {
+            "reference_id": 54,
+            "reference_pixels": 1887,
+            "overlaps": [
+              {
+                "prediction_id": 42,
+                "prediction_pixels": 1939,
+                "intersection_pixels": 1807,
+                "iou": 0.8949975235264983
+              },
+              {
+                "prediction_id": 43,
+                "prediction_pixels": 1734,
+                "intersection_pixels": 33,
+                "iou": 0.00919732441471572
+              }
+            ],
+            "global_matched_prediction_id": 42
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "bilkent",
+      "dataset": "NucleusSegData extended edition, Bilkent University",
+      "field_id": "hepg2_ts1",
+      "group": "HepG2",
+      "repeat": 1,
+      "seed": 3971,
+      "a": 2,
+      "b": 6,
+      "qualifying_pair_repeats": 685,
+      "all_eligible_pair_repeats": 2145,
+      "crop_yx_half_open": [
+        [
+          295,
+          402
+        ],
+        [
+          378,
+          485
+        ]
+      ],
+      "pairs_sha256": "991408e05b68254e76add3e263df4aad64d01b0477c06a9e81dcb5a73f0ba6a7",
+      "image_sha256": "06c234d2c5a924779794e08aab28ff5f5a087ff87da52fbf70054604d0693e23",
+      "reference_sha256": "2e6d37ef1aade1978bcd5fb23c672a098e60284e3a68f945def58dffde3c3981",
+      "checkpoint_sha256": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
+      "pair_row": {
+        "field_id": "hepg2_ts1",
+        "group": "HepG2",
+        "repeat": "1",
+        "a": "2",
+        "b": "6",
+        "C_merged": "1",
+        "R_merged": "0",
+        "C_matches": "0",
+        "R_matches": "2"
+      },
+      "C": {
+        "merged": true,
+        "merged_by": [
+          43
+        ],
+        "matches": 0,
+        "references": [
+          {
+            "reference_id": 2,
+            "reference_pixels": 1333,
+            "overlaps": [
+              {
+                "prediction_id": 43,
+                "prediction_pixels": 21924,
+                "intersection_pixels": 1262,
+                "iou": 0.05737667651739031
+              },
+              {
+                "prediction_id": 71,
+                "prediction_pixels": 16,
+                "intersection_pixels": 10,
+                "iou": 0.0074682598954443615
+              },
+              {
+                "prediction_id": 78,
+                "prediction_pixels": 86,
+                "intersection_pixels": 21,
+                "iou": 0.015021459227467811
+              }
+            ],
+            "global_matched_prediction_id": null
+          },
+          {
+            "reference_id": 6,
+            "reference_pixels": 1432,
+            "overlaps": [
+              {
+                "prediction_id": 43,
+                "prediction_pixels": 21924,
+                "intersection_pixels": 1423,
+                "iou": 0.06487940546208909
+              }
+            ],
+            "global_matched_prediction_id": null
+          }
+        ]
+      },
+      "R": {
+        "merged": false,
+        "merged_by": [],
+        "matches": 2,
+        "references": [
+          {
+            "reference_id": 2,
+            "reference_pixels": 1333,
+            "overlaps": [
+              {
+                "prediction_id": 2,
+                "prediction_pixels": 1820,
+                "intersection_pixels": 1333,
+                "iou": 0.7324175824175824
+              }
+            ],
+            "global_matched_prediction_id": 2
+          },
+          {
+            "reference_id": 6,
+            "reference_pixels": 1432,
+            "overlaps": [
+              {
+                "prediction_id": 1,
+                "prediction_pixels": 2534,
+                "intersection_pixels": 1420,
+                "iou": 0.5577376276512176
+              },
+              {
+                "prediction_id": 2,
+                "prediction_pixels": 1820,
+                "intersection_pixels": 12,
+                "iou": 0.003703703703703704
+              }
+            ],
+            "global_matched_prediction_id": 1
+          }
+        ]
+      }
+    }
+  ]
+}

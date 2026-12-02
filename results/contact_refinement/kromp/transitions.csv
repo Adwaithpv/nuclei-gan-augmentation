@@ -1,0 +1,112 @@
+field_id,group,repeat,seed,pairs,c_only_merges,r_only_merges,c_only_both_r,c_only_one_r,c_only_neither_r,r_only_both_c,r_only_one_c,r_only_neither_c,both_merge,neither_merge
+Ganglioneuroblastoma_10,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),1,3971,5,0,0,0,0,0,0,0,0,5,0
+Ganglioneuroblastoma_10,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),2,3972,5,0,0,0,0,0,0,0,0,5,0
+Ganglioneuroblastoma_10,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),3,3973,5,0,0,0,0,0,0,0,0,5,0
+Ganglioneuroblastoma_4,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),1,3971,50,6,0,3,2,1,0,0,0,43,1
+Ganglioneuroblastoma_4,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),2,3972,50,11,0,7,2,2,0,0,0,39,0
+Ganglioneuroblastoma_4,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),3,3973,50,15,0,10,3,2,0,0,0,34,1
+Ganglioneuroblastoma_6,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),1,3971,3,0,0,0,0,0,0,0,0,3,0
+Ganglioneuroblastoma_6,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),2,3972,3,0,0,0,0,0,0,0,0,3,0
+Ganglioneuroblastoma_6,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),3,3973,3,0,0,0,0,0,0,0,0,3,0
+Ganglioneuroblastoma_7,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),1,3971,164,37,1,16,19,2,0,1,0,126,0
+Ganglioneuroblastoma_7,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),2,3972,164,34,0,15,17,2,0,0,0,130,0
+Ganglioneuroblastoma_7,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),3,3973,164,38,3,18,17,3,1,2,0,102,21
+Ganglioneuroblastoma_8,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),1,3971,39,6,0,4,2,0,0,0,0,33,0
+Ganglioneuroblastoma_8,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),2,3972,39,8,0,6,2,0,0,0,0,31,0
+Ganglioneuroblastoma_8,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),3,3973,39,8,0,6,2,0,0,0,0,31,0
+Ganglioneuroblastoma_9,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),1,3971,18,0,0,0,0,0,0,0,0,18,0
+Ganglioneuroblastoma_9,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),2,3972,18,0,0,0,0,0,0,0,0,18,0
+Ganglioneuroblastoma_9,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),3,3973,18,2,0,1,1,0,0,0,0,16,0
+Neuroblastoma_12,proxy / Neuroblastoma / Tumor touch imprint,1,3971,1,1,0,0,1,0,0,0,0,0,0
+Neuroblastoma_12,proxy / Neuroblastoma / Tumor touch imprint,2,3972,1,1,0,0,1,0,0,0,0,0,0
+Neuroblastoma_12,proxy / Neuroblastoma / Tumor touch imprint,3,3973,1,0,0,0,0,0,0,0,0,1,0
+Neuroblastoma_13,proxy / Neuroblastoma / Tumor touch imprint,1,3971,2,1,0,0,1,0,0,0,0,1,0
+Neuroblastoma_13,proxy / Neuroblastoma / Tumor touch imprint,2,3972,2,1,0,0,1,0,0,0,0,1,0
+Neuroblastoma_13,proxy / Neuroblastoma / Tumor touch imprint,3,3973,2,1,0,0,1,0,0,0,0,1,0
+Neuroblastoma_14,proxy / Neuroblastoma / Tumor touch imprint,1,3971,7,3,0,3,0,0,0,0,0,4,0
+Neuroblastoma_14,proxy / Neuroblastoma / Tumor touch imprint,2,3972,7,3,0,2,1,0,0,0,0,2,2
+Neuroblastoma_14,proxy / Neuroblastoma / Tumor touch imprint,3,3973,7,3,0,3,0,0,0,0,0,4,0
+Neuroblastoma_15,proxy / Neuroblastoma / BM cytospin,1,3971,81,26,3,13,11,2,0,0,3,21,31
+Neuroblastoma_15,proxy / Neuroblastoma / BM cytospin,2,3972,81,31,0,16,13,2,0,0,0,23,27
+Neuroblastoma_15,proxy / Neuroblastoma / BM cytospin,3,3973,81,32,2,13,15,4,0,0,2,26,21
+Neuroblastoma_16,proxy / Neuroblastoma / BM cytospin,1,3971,3,0,0,0,0,0,0,0,0,3,0
+Neuroblastoma_16,proxy / Neuroblastoma / BM cytospin,2,3972,3,0,0,0,0,0,0,0,0,3,0
+Neuroblastoma_16,proxy / Neuroblastoma / BM cytospin,3,3973,3,0,0,0,0,0,0,0,0,3,0
+Neuroblastoma_17,proxy / Neuroblastoma / BM cytospin,1,3971,0,0,0,0,0,0,0,0,0,0,0
+Neuroblastoma_17,proxy / Neuroblastoma / BM cytospin,2,3972,0,0,0,0,0,0,0,0,0,0,0
+Neuroblastoma_17,proxy / Neuroblastoma / BM cytospin,3,3973,0,0,0,0,0,0,0,0,0,0,0
+normal_26,proxy / normal (HaCaT) / cellline cytospin,1,3971,3,1,0,1,0,0,0,0,0,2,0
+normal_26,proxy / normal (HaCaT) / cellline cytospin,2,3972,3,1,0,1,0,0,0,0,0,2,0
+normal_26,proxy / normal (HaCaT) / cellline cytospin,3,3973,3,1,0,1,0,0,0,0,0,2,0
+normal_27,proxy / normal (HaCaT) / cellline cytospin,1,3971,1,0,0,0,0,0,0,0,0,1,0
+normal_27,proxy / normal (HaCaT) / cellline cytospin,2,3972,1,0,0,0,0,0,0,0,0,1,0
+normal_27,proxy / normal (HaCaT) / cellline cytospin,3,3973,1,0,0,0,0,0,0,0,0,1,0
+normal_28,proxy / normal (HaCaT) / cellline grown,1,3971,0,0,0,0,0,0,0,0,0,0,0
+normal_28,proxy / normal (HaCaT) / cellline grown,2,3972,0,0,0,0,0,0,0,0,0,0,0
+normal_28,proxy / normal (HaCaT) / cellline grown,3,3973,0,0,0,0,0,0,0,0,0,0,0
+normal_29,proxy / normal (HaCaT) / cellline cytospin,1,3971,2,0,0,0,0,0,0,0,0,2,0
+normal_29,proxy / normal (HaCaT) / cellline cytospin,2,3972,2,1,0,1,0,0,0,0,0,1,0
+normal_29,proxy / normal (HaCaT) / cellline cytospin,3,3973,2,0,0,0,0,0,0,0,0,2,0
+normal_30,proxy / normal (HaCaT) / cellline cytospin,1,3971,9,3,1,1,2,0,0,0,1,1,4
+normal_30,proxy / normal (HaCaT) / cellline cytospin,2,3972,9,4,1,1,3,0,0,0,1,1,3
+normal_30,proxy / normal (HaCaT) / cellline cytospin,3,3973,9,4,1,1,3,0,0,0,1,1,3
+normal_31,proxy / normal (HaCaT) / cellline cytospin,1,3971,0,0,0,0,0,0,0,0,0,0,0
+normal_31,proxy / normal (HaCaT) / cellline cytospin,2,3972,0,0,0,0,0,0,0,0,0,0,0
+normal_31,proxy / normal (HaCaT) / cellline cytospin,3,3973,0,0,0,0,0,0,0,0,0,0,0
+normal_32,proxy / normal (HaCaT) / cellline grown,1,3971,9,9,0,9,0,0,0,0,0,0,0
+normal_32,proxy / normal (HaCaT) / cellline grown,2,3972,9,9,0,9,0,0,0,0,0,0,0
+normal_32,proxy / normal (HaCaT) / cellline grown,3,3973,9,8,0,8,0,0,0,0,0,0,1
+normal_33,proxy / normal (HaCaT) / cellline grown,1,3971,9,7,0,6,1,0,0,0,0,1,1
+normal_33,proxy / normal (HaCaT) / cellline grown,2,3972,9,7,0,6,1,0,0,0,0,1,1
+normal_33,proxy / normal (HaCaT) / cellline grown,3,3973,9,4,0,3,1,0,0,0,0,3,2
+normal_34,proxy / normal (HaCaT) / cellline cytospin,1,3971,46,5,0,4,1,0,0,0,0,40,1
+normal_34,proxy / normal (HaCaT) / cellline cytospin,2,3972,46,6,0,6,0,0,0,0,0,38,2
+normal_34,proxy / normal (HaCaT) / cellline cytospin,3,3973,46,6,0,6,0,0,0,0,0,37,3
+normal_35,proxy / normal (HaCaT) / cellline cytospin,1,3971,3,0,0,0,0,0,0,0,0,3,0
+normal_35,proxy / normal (HaCaT) / cellline cytospin,2,3972,3,0,0,0,0,0,0,0,0,3,0
+normal_35,proxy / normal (HaCaT) / cellline cytospin,3,3973,3,0,0,0,0,0,0,0,0,3,0
+normal_36,proxy / normal (HaCaT) / cellline cytospin,1,3971,5,0,0,0,0,0,0,0,0,5,0
+normal_36,proxy / normal (HaCaT) / cellline cytospin,2,3972,5,0,0,0,0,0,0,0,0,5,0
+normal_36,proxy / normal (HaCaT) / cellline cytospin,3,3973,5,0,0,0,0,0,0,0,0,5,0
+normal_37,proxy / normal (HaCaT) / cellline cytospin,1,3971,2,0,0,0,0,0,0,0,0,2,0
+normal_37,proxy / normal (HaCaT) / cellline cytospin,2,3972,2,0,0,0,0,0,0,0,0,2,0
+normal_37,proxy / normal (HaCaT) / cellline cytospin,3,3973,2,0,0,0,0,0,0,0,0,2,0
+normal_38,proxy / normal (HaCaT) / cellline cytospin,1,3971,3,0,0,0,0,0,0,0,0,3,0
+normal_38,proxy / normal (HaCaT) / cellline cytospin,2,3972,3,0,0,0,0,0,0,0,0,3,0
+normal_38,proxy / normal (HaCaT) / cellline cytospin,3,3973,3,0,0,0,0,0,0,0,0,3,0
+normal_39,proxy / normal (HaCaT) / cellline cytospin,1,3971,1,0,0,0,0,0,0,0,0,1,0
+normal_39,proxy / normal (HaCaT) / cellline cytospin,2,3972,1,0,0,0,0,0,0,0,0,1,0
+normal_39,proxy / normal (HaCaT) / cellline cytospin,3,3973,1,0,0,0,0,0,0,0,0,1,0
+normal_40,proxy / normal (HaCaT) / cellline cytospin,1,3971,10,2,0,2,0,0,0,0,0,8,0
+normal_40,proxy / normal (HaCaT) / cellline cytospin,2,3972,10,2,0,2,0,0,0,0,0,7,1
+normal_40,proxy / normal (HaCaT) / cellline cytospin,3,3973,10,2,0,2,0,0,0,0,0,8,0
+otherspecimen_0,proxy / Neuroblastoma / cellline cytospin,1,3971,0,0,0,0,0,0,0,0,0,0,0
+otherspecimen_0,proxy / Neuroblastoma / cellline cytospin,2,3972,0,0,0,0,0,0,0,0,0,0,0
+otherspecimen_0,proxy / Neuroblastoma / cellline cytospin,3,3973,0,0,0,0,0,0,0,0,0,0,0
+otherspecimen_1,proxy / Neuroblastoma / cellline cytospin,1,3971,175,55,9,20,22,13,0,5,4,73,38
+otherspecimen_1,proxy / Neuroblastoma / cellline cytospin,2,3972,175,80,1,32,30,18,0,1,0,89,5
+otherspecimen_1,proxy / Neuroblastoma / cellline cytospin,3,3973,175,87,0,34,37,16,0,0,0,80,8
+otherspecimen_2,specimen / Neuroblastoma cryosection (single source patient in publication),1,3971,96,31,6,12,16,3,0,2,4,42,17
+otherspecimen_2,specimen / Neuroblastoma cryosection (single source patient in publication),2,3972,96,34,6,12,16,6,0,3,3,49,7
+otherspecimen_2,specimen / Neuroblastoma cryosection (single source patient in publication),3,3973,96,29,7,9,13,7,2,3,2,51,9
+otherspecimen_3,specimen / Wilms cryosection (single source patient in publication),1,3971,28,4,0,0,2,2,0,0,0,23,1
+otherspecimen_3,specimen / Wilms cryosection (single source patient in publication),2,3972,28,7,0,0,3,4,0,0,0,19,2
+otherspecimen_3,specimen / Wilms cryosection (single source patient in publication),3,3973,28,4,0,1,2,1,0,0,0,22,2
+otherspecimen_4,proxy / Neuroblastoma / cellline cytospin,1,3971,10,4,1,4,0,0,0,1,0,5,0
+otherspecimen_4,proxy / Neuroblastoma / cellline cytospin,2,3972,10,2,0,2,0,0,0,0,0,8,0
+otherspecimen_4,proxy / Neuroblastoma / cellline cytospin,3,3973,10,4,0,3,1,0,0,0,0,6,0
+otherspecimen_5,proxy / Neuroblastoma / cellline cytospin,1,3971,0,0,0,0,0,0,0,0,0,0,0
+otherspecimen_5,proxy / Neuroblastoma / cellline cytospin,2,3972,0,0,0,0,0,0,0,0,0,0,0
+otherspecimen_5,proxy / Neuroblastoma / cellline cytospin,3,3973,0,0,0,0,0,0,0,0,0,0,0
+otherspecimen_6,proxy / Neuroblastoma / cellline cytospin,1,3971,410,147,5,77,55,15,0,3,2,124,134
+otherspecimen_6,proxy / Neuroblastoma / cellline cytospin,2,3972,410,198,0,118,66,14,0,0,0,128,84
+otherspecimen_6,proxy / Neuroblastoma / cellline cytospin,3,3973,410,210,2,126,72,12,0,0,2,130,68
+otherspecimen_7,proxy / Neuroblastoma / cellline cytospin,1,3971,49,31,0,28,3,0,0,0,0,10,8
+otherspecimen_7,proxy / Neuroblastoma / cellline cytospin,2,3972,49,34,0,27,7,0,0,0,0,9,6
+otherspecimen_7,proxy / Neuroblastoma / cellline cytospin,3,3973,49,32,0,28,4,0,0,0,0,9,8
+otherspecimen_8,proxy / Neuroblastoma / cellline cytospin,1,3971,51,32,0,24,7,1,0,0,0,13,6
+otherspecimen_8,proxy / Neuroblastoma / cellline cytospin,2,3972,51,29,0,21,7,1,0,0,0,13,9
+otherspecimen_8,proxy / Neuroblastoma / cellline cytospin,3,3973,51,33,0,25,7,1,0,0,0,12,6
+otherspecimen_9,proxy / Neuroblastoma / cellline cytospin,1,3971,26,14,0,11,3,0,0,0,0,6,6
+otherspecimen_9,proxy / Neuroblastoma / cellline cytospin,2,3972,26,13,0,10,3,0,0,0,0,6,7
+otherspecimen_9,proxy / Neuroblastoma / cellline cytospin,3,3973,26,16,0,11,5,0,0,0,0,6,4

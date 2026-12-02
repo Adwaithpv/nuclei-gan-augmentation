@@ -1,0 +1,21 @@
+{
+  "dataset": "Aitslab_bioimaging1",
+  "authors": [
+    "Malou Arvidsson",
+    "Salma Kazemi Rashed",
+    "Sonja Aits"
+  ],
+  "record": "https://doi.org/10.5281/zenodo.6657260",
+  "source_paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9727632/",
+  "archive_url": "https://zenodo.org/api/records/6657260/files/test_nuclei.zip/content",
+  "archive_md5": "a12fccb5b461151e49d074a2c4138a05",
+  "archive_sha256": "377dc719c4eaf9bfa30273f7e3a4042d98dbbfc4a1c4af2a467879237bff592f",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "manifest_sha256": "e0c472efefcde95fd43893473860dcdd5bf9f4cbde6fa9b819c168d08cab20da",
+  "object_map_sha256": "4055bb96f46f05dbf86fda400887c18f624c0dfda5403319bd79db9fc51775e2",
+  "inclusion_sha256": "949850cf5694578256dae27b180b2b8808fa9cf6c9f9db4ddab6928df99dbc3c",
+  "acquisition": "RNAi screening of modified U2OS in 384-well plates in Melbourne. Hoechst 33342, blue fluorescence channel, 20x Thermo Fisher CellInsight CX7. Plate, well and image position from publisher filenames. Aitslab and BBBC039 share U2OS cell lineage; the acquisition and labeling projects are independent.",
+  "annotation": "Full-field CVAT polygons drawn by one trained annotator and checked by a biomedical expert. The publisher's 24-bit RGB exports give each visible object a different color, including micronuclei and nuclear fragments. Decode nonblack colors in ascending packed RGB order, preserving support. The source grayscale PNGs are the normalized images annotated by the authors. Project percentile normalization is applied to those images when loaded. The .C01 microscope files are retained.",
+  "groups": "Plate IDs are identifiable acquisition clusters. Distinct plates share the screen, cell line, system, and annotation workflow. They are not independent laboratories or biological donors."
+}

@@ -58,6 +58,37 @@ python -m nuclei.kromp_identity_sensitivity --scores runs/replay/kromp/long --co
 python -m nuclei.check_kromp_results --output runs/replay/kromp
 ```
 
+## Use and replay the scale-aware decoder
+
+To segment a new grayscale image on CPU, use the selected calibration with a matching C checkpoint. The resulting TIFF contains one ID per predicted nucleus. [Outcome report](research/contact_refinement_report.md)
+
+```sh
+python -m nuclei predict results/contrast_study_long/n10/r1/C/segmenter.pt path/to/field.tif --refinement results/contact_refinement/calibration.json --out runs/refined --device cpu
+```
+
+Prepare the three earlier datasets first. The following commands prepare the official Aitslab test split, repeat development on the Bilkent training partition, freeze the inputs, and score both the new acquisition and the previously evaluated Bilkent split. The audits independently reconstruct the paired estimates. The example-figure script reads the reproduced freeze, calibration and pair tables in the same output directory.
+
+```sh
+python -m nuclei.refinement_data --out runs/refinement/cohort
+python -m nuclei.calibrate_refinement --out runs/refinement --device cuda
+python -m nuclei.refinement_eval freeze --out runs/refinement --calibration runs/refinement/calibration.json --external-cohort runs/refinement/cohort
+python -m nuclei.refinement_eval evaluate --out runs/refinement --calibration runs/refinement/calibration.json --external-cohort runs/refinement/cohort
+python -m nuclei.check_refinement_eval --scores runs/refinement/external --freeze runs/refinement/freeze.json
+python -m nuclei.check_refinement_eval --scores runs/refinement/bilkent --freeze runs/refinement/freeze.json
+python -m nuclei.refinement_figure --root runs/refinement
+```
+
+The matched threshold control tunes the existing decoder on the same development fields. The Kromp stress test uses the frozen new decoder and the corrected Kromp reference. A separate experiment refits the segmenters with texture and scale variation in the generated images and evaluates them using the original decoder.
+
+```sh
+python -m nuclei.threshold_control calibrate --refinement runs/refinement --out runs/refinement/threshold_control
+python -m nuclei.threshold_control evaluate --refinement runs/refinement --out runs/refinement/threshold_control
+python -m nuclei.refinement_kromp freeze --primary runs/refinement --out runs/refinement/kromp
+python -m nuclei.refinement_kromp evaluate --primary runs/refinement --out runs/refinement/kromp
+python -m nuclei.texture_scale --out runs/texture_scale
+python -m nuclei.texture_scale_eval --study runs/texture_scale --out runs/texture_scale/scores --external-cohort runs/refinement/cohort
+```
+
 ## Refit the models
 
 The BBBC039 experiment compares conventional augmentation, binary and boundary-conditioned GANs, and a reconstruction-only control. The pilot uses 5, 10, 25 and 50 labelled training fields. The main comparisons use 10 and 25 training fields across three repeats. A shared set of 50 additional validation fields selects checkpoints. [Configuration](configs/study.json) · [BBBC039 report](results/bbbc039/report/report.md) · [Synthetic-image review](results/bbbc039/generation_review.md)

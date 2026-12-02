@@ -43,3 +43,23 @@ def test_render_keeps_label_ids_and_fixed_intensity_scale(tmp_path, monkeypatch)
     rendered = tifffile.imread(output)
     assert rendered.dtype == np.uint16
     np.testing.assert_array_equal(rendered, np.where(mask > 0, 32768, 16384))
+
+
+def test_predict_with_calibrated_decoder(tmp_path):
+    from nuclei.contact_refinement import candidates
+    from nuclei.study import digest, write_json
+
+    source = tmp_path / "field.tif"
+    tifffile.imwrite(source, np.arange(256, dtype=np.uint16).reshape(16, 16))
+    checkpoint = tmp_path / "model.pt"
+    torch.save({"config": {"width": 2}, "weights": Segmenter(2).state_dict()}, checkpoint)
+    calibration = tmp_path / "calibration.json"
+    write_json(calibration, {"parameters": candidates()[0], "checkpoint_sha256": {"r1": digest(checkpoint)}})
+    out = tmp_path / "results"
+    cli.main(["predict", str(checkpoint), str(source), "--out", str(out), "--device", "cpu",
+              "--refinement", str(calibration)])
+    labels = tifffile.imread(out / "instances.tif")
+    assert labels.shape == (16, 16) and labels.dtype == np.uint32
+    with (out / "measurements.csv").open(newline="") as stream:
+        measured = {int(r["instance_id"]) for r in csv.DictReader(stream)}
+    assert measured == set(np.unique(labels[labels != 0]))

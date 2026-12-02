@@ -1,0 +1,81 @@
+{
+  "calibration_sha256": "1c3e9db847917b3ec7ac17d211b6a0925d8f0cfb52dd0614bf65fde0871597cc",
+  "cohorts": {
+    "external": {
+      "manifest_sha256": "e0c472efefcde95fd43893473860dcdd5bf9f4cbde6fa9b819c168d08cab20da",
+      "provenance_sha256": "ff00669228feca56f7c1730285c1912a97aa15163172705a3ca3c83dec62f190",
+      "fields_csv_sha256": "268666f5dfa22534d8464e5760d1aa355a695a9e26a092d2f573b48285e72e42",
+      "cohort_sha256": "19a96358145410bc6c9ef3a4d012ecb7475e5327b16b7ced98ae63dbd4bf9517",
+      "overlap_sha256": "808654227c20668739e766f88f60864aa46de8d5888ecaa107429cf63b22abc3",
+      "field_groups": {
+        "MFGTMPcx7_170702000001_G14f03d0": "170702000001",
+        "MFGTMPcx7_170702090001_B22f15d0": "170702090001",
+        "MFGTMPcx7_170702090001_C08f14d0": "170702090001",
+        "MFGTMPcx7_170702090001_H04f01d0": "170702090001",
+        "MFGTMPcx7_170702090001_P07f14d0": "170702090001",
+        "MFGTMPcx7_170731090001_B14f09d0": "170731090001",
+        "MFGTMPcx7_170731090001_D11f13d0": "170731090001",
+        "MFGTMPcx7_170731090001_I12f05d0": "170731090001",
+        "MFGTMPcx7_170801050001_G02f01d0": "170801050001",
+        "MFGTMPcx7_170803210001_J12f29d0": "170803210001"
+      }
+    },
+    "bilkent": {
+      "manifest_sha256": "a16f2333d3758c073daf88ad619e0b4b75c4cd40a1460be7b7e5ddae7c0d7897",
+      "provenance_sha256": "a0dbffa5a1f9b35be7bbd37e5ee7e8d1b4cff825765caaee243837d632095a63",
+      "fields_csv_sha256": "b6616907855a6e84741c270af446c3d6008959ef0a559e5dbc0b795e37e3df9a",
+      "cohort_sha256": "ae955f5e22023900cff3bc4a5f542688ee687c2e6b3f29430439fb427447de93",
+      "overlap_sha256": "be2a11a4b38b2322ebaf9f239723d10f46596e8a751cc2fa124443eebb84c2eb",
+      "field_groups": {
+        "hepg2_ts1": "HepG2",
+        "hepg2_ts10": "HepG2",
+        "hepg2_ts11": "HepG2",
+        "hepg2_ts12": "HepG2",
+        "hepg2_ts13": "HepG2",
+        "hepg2_ts14": "HepG2",
+        "hepg2_ts15": "HepG2",
+        "hepg2_ts16": "HepG2",
+        "hepg2_ts17": "HepG2",
+        "hepg2_ts18": "HepG2",
+        "hepg2_ts19": "HepG2",
+        "hepg2_ts2": "HepG2",
+        "hepg2_ts20": "HepG2",
+        "hepg2_ts21": "HepG2",
+        "hepg2_ts22": "HepG2",
+        "hepg2_ts23": "HepG2",
+        "hepg2_ts24": "HepG2",
+        "hepg2_ts25": "HepG2",
+        "hepg2_ts3": "HepG2",
+        "hepg2_ts4": "HepG2",
+        "hepg2_ts5": "HepG2",
+        "hepg2_ts6": "HepG2",
+        "hepg2_ts7": "HepG2",
+        "hepg2_ts8": "HepG2",
+        "hepg2_ts9": "HepG2",
+        "huh7_ts1": "Huh7",
+        "huh7_ts10": "Huh7",
+        "huh7_ts11": "Huh7",
+        "huh7_ts2": "Huh7",
+        "huh7_ts3": "Huh7",
+        "huh7_ts4": "Huh7",
+        "huh7_ts5": "Huh7",
+        "huh7_ts6": "Huh7",
+        "huh7_ts7": "Huh7",
+        "huh7_ts8": "Huh7",
+        "huh7_ts9": "Huh7"
+      }
+    }
+  },
+  "device": "cuda",
+  "parameters": {
+    "foreground_threshold": 0.65,
+    "boundary_threshold": 0.25,
+    "min_area": 12
+  },
+  "refinement_parameters": {
+    "support": "fluorescence_gated",
+    "image_weight": 0.55,
+    "prominence": 0.08,
+    "spacing": 0.8
+  }
+}

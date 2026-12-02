@@ -13,8 +13,10 @@ dist/
 !results/contrast_study/n10/*/*/*.pt
 !results/contrast_study_long/n10/*/*/*.pt
 !results/weak_study/n10/*/W/*.pt
+!results/texture_scale/r*/segmenter.pt
 *.npz
 !results/bbbc039/main/n10/r1/C/examples/*/*.npz
 .study.lock
 .training.lock
+.run.lock
 *.tmp

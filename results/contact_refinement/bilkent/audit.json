@@ -1,0 +1,16 @@
+{
+  "fields": 36,
+  "groups": 2,
+  "fit_rows": 216,
+  "pair_repeats": 2145,
+  "strict_decision": "met",
+  "freeze_sha256": "fbf65d881a46bc4d95691013d6a75148df730b6e8a04b09e0558f9e4c6423871",
+  "verifier_sha256": "0552ff9c47bee22a67ca6709a891769a4222e97399cb262db52ad90e0ded5736",
+  "output_sha256": {
+    "fields.csv": "703d7b1edd9c70ef2ff08022ca6acd8d3270f87cc324c78470a4a10ec5dce00b",
+    "pairs.csv": "991408e05b68254e76add3e263df4aad64d01b0477c06a9e81dcb5a73f0ba6a7",
+    "paired.csv": "591ae94ca0165e6f9c51a718fdd491937ac4fe5906484d920e2960a6f7849300",
+    "transitions.csv": "65fc7cd1294706a9af53617d4811982118d6e76d6a9bcd5498bcd9de068c0fe1",
+    "decision.json": "78db99acb2ba1491c31c177d4eab6a4bff528fa5f593111c62dbd2a33c4ab472"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "strict_intersection": {
+    "status": "not_demonstrated",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": 0.0,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 4
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.0,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 4
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": 0.005820459496930086,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 5
+      }
+    }
+  },
+  "exploratory_plus_one_percentage_point": {
+    "status": "not_demonstrated",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": 0.0,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 4
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.0,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 4
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": 0.005820459496930086,
+        "threshold": 0.01,
+        "met": true,
+        "eligible_groups": 5
+      }
+    }
+  },
+  "scope": "Conditional on the three fits; the paired group resampling units are Aitslab plates."
+}

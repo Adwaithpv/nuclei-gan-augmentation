@@ -1,0 +1,23 @@
+{
+  "fields": {
+    "Aitslab": 10,
+    "BBBC039": 200,
+    "Kromp": 79,
+    "Bilkent": 61
+  },
+  "compared_pairs": {
+    "Aitslab": 45,
+    "BBBC039": 2000,
+    "Kromp": 790,
+    "Bilkent": 610
+  },
+  "flagged_pairs": 0,
+  "threshold": 0.98,
+  "max_thumbnail_correlations": {
+    "Aitslab": 0.3149000946931004,
+    "BBBC039": 0.29332495781013107,
+    "Kromp": 0.2799595725435533,
+    "Bilkent": 0.23974145791366194
+  },
+  "method": "Hash native grayscale dimensions and float32 pixel values. Compute maximum normalized 32-by-32 thumbnail correlation across 8 rotations/reflections. Whole-field screening can miss cropped images."
+}

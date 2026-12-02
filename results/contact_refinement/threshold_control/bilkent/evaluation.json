@@ -1,0 +1,66 @@
+{
+  "cohort": "bilkent",
+  "paired_unit": "cell line",
+  "strict_intersection": {
+    "H-C": {
+      "status": "met",
+      "criteria": {
+        "merge_rate": {
+          "bound": "hi95",
+          "value": -0.0096597532948736,
+          "threshold": 0,
+          "met": true,
+          "eligible_groups": 2
+        },
+        "separation_rate": {
+          "bound": "lo95",
+          "value": 0.004536475174340706,
+          "threshold": 0,
+          "met": true,
+          "eligible_groups": 2
+        },
+        "isolated_split_rate": {
+          "bound": "hi95",
+          "value": -0.029081317855760052,
+          "threshold": 0,
+          "met": true,
+          "eligible_groups": 2
+        }
+      }
+    },
+    "R-H": {
+      "status": "met",
+      "criteria": {
+        "merge_rate": {
+          "bound": "hi95",
+          "value": -0.36312847567936274,
+          "threshold": 0,
+          "met": true,
+          "eligible_groups": 2
+        },
+        "separation_rate": {
+          "bound": "lo95",
+          "value": 0.26512452698754646,
+          "threshold": 0,
+          "met": true,
+          "eligible_groups": 2
+        },
+        "isolated_split_rate": {
+          "bound": "hi95",
+          "value": -0.0163196264004092,
+          "threshold": 0,
+          "met": true,
+          "eligible_groups": 2
+        }
+      }
+    }
+  },
+  "fields": 36,
+  "repeats": 3,
+  "evaluation_lock_sha256": "3adfd92cc2593e94712e6cd413271f5ce030b3d19ac2cb8f7a3741e7ba01812e",
+  "tables_sha256": {
+    "fields.csv": "8a0aa41f16785a2c15c5f1c52642ee4b946b717051dcc19c0eecf87115ddfb0b",
+    "summary.csv": "609e55547098eded2a249d1d7a97d5aea87f34d781ce1c3b81afbf638aadc3e0",
+    "paired.csv": "3380b047ece8f0d9b1a10d9c4d4b8478b6d0b840c33c0dbd4d33bf9153bbab8c"
+  }
+}

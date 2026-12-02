@@ -13,7 +13,7 @@ import torch
 from skimage.measure import regionprops
 
 from .data import normalize_image, prepare
-from .study import Study, run_matrix
+from .study import Study, digest, read_json, run_matrix
 from .training import TrainConfig, load_renderer, load_segmenter, predict_instances, render
 
 
@@ -45,7 +45,7 @@ def render_mask(checkpoint, source, output, device):
     print(f"Wrote normalized synthetic fluorescence to {output}")
 
 
-def predict(checkpoint, source, output, device):
+def predict(checkpoint, source, output, device, refinement=None):
     if source.resolve() == (output / "instances.tif").resolve():
         raise ValueError("Choose an output directory that keeps the source image separate from instances.tif")
     model = load_segmenter(checkpoint, device)
@@ -53,7 +53,16 @@ def predict(checkpoint, source, output, device):
     raw = read_plane(source)
     if raw.ndim != 2 or any(side < 8 for side in raw.shape) or not np.isfinite(raw).all():
         raise ValueError("Inference requires one finite grayscale field with both dimensions at least eight")
-    labels = predict_instances(model, normalize_image(raw), config, device)
+    image = normalize_image(raw)
+    if refinement is None:
+        labels = predict_instances(model, image, config, device)
+    else:
+        from .contact_refinement import probability_maps, refine_instances
+        calibration = read_json(refinement)
+        if digest(checkpoint) not in calibration["checkpoint_sha256"].values():
+            raise ValueError("This checkpoint was not used to calibrate the selected decoder.")
+        foreground, boundary = probability_maps(model, image, device)
+        labels = refine_instances(image, foreground, boundary, config, calibration["parameters"])
     output.mkdir(parents=True, exist_ok=True)
     tifffile.imwrite(output / "instances.tif", labels.astype(np.uint32), photometric="minisblack")
     with (output / "measurements.csv").open("w", newline="", encoding="utf-8") as stream:
@@ -99,6 +108,7 @@ def parser():
     inference.add_argument("image", type=Path)
     inference.add_argument("--out", type=Path, required=True)
     inference.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    inference.add_argument("--refinement", type=Path, help="Apply a calibrated contact decoder from its calibration JSON")
     synthesis = actions.add_parser("render", help="Generate fluorescence for a decoded instance mask")
     synthesis.add_argument("checkpoint", type=Path)
     synthesis.add_argument("mask", type=Path)
@@ -116,7 +126,7 @@ def main(argv=None):
             return
         torch.set_num_threads(min(4, torch.get_num_threads()))
         if args.command == "predict":
-            predict(args.checkpoint, args.image, args.out, resolve_device(args.device))
+            predict(args.checkpoint, args.image, args.out, resolve_device(args.device), args.refinement)
             return
         if args.command == "render":
             render_mask(args.checkpoint, args.mask, args.out, resolve_device(args.device))

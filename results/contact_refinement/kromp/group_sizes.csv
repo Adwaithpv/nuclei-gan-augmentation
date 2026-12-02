@@ -1,0 +1,10 @@
+group,fields,fields_without_pairs,fields_without_isolated,pairs,isolated,visible,n_true
+proxy / Neuroblastoma / BM cytospin,3,1,0,84,34,123,152
+proxy / Neuroblastoma / Tumor touch imprint,3,0,0,10,51,70,94
+proxy / Neuroblastoma / cellline cytospin,8,2,0,721,727,1637,1789
+proxy / normal (HaCaT) / cellline cytospin,12,1,0,85,1099,1259,1398
+proxy / normal (HaCaT) / cellline grown,3,1,0,18,17,45,75
+specimen / Ganglioneuroblastoma cryosection (single source patient in publication),6,0,0,279,792,1246,1327
+specimen / Neuroblastoma cryosection (single source patient in publication),1,0,0,96,42,169,203
+specimen / Wilms cryosection (single source patient in publication),1,0,0,28,46,93,102
+ALL,37,5,0,1321,2808,4642,5140

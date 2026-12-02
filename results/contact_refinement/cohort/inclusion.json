@@ -1,0 +1,13 @@
+{
+  "dataset": "Aitslab_bioimaging1",
+  "record": "https://doi.org/10.5281/zenodo.6657260",
+  "source_paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9727632/",
+  "archive": "test_nuclei.zip",
+  "publisher_md5": "a12fccb5b461151e49d074a2c4138a05",
+  "population": "All 10 fields in the publisher's test archive. Keep every field independent of reference contact density or model output. No sampling of the training or development archives.",
+  "instance_unit": "One RGB color per labelled nuclear object on black background. The annotation class includes nuclei, micronuclei and nuclear fragments. Retain multipart support and all native pixels.",
+  "image": "Use the released grayscale PNG on which the CVAT polygons were drawn, at native dimensions.",
+  "group": "Acquisition plate ID from the filename, with well and within-well position recorded as metadata. These are plate clusters from a single modified U2OS RNAi screen.",
+  "contacts": "Distinct horizontal or vertical contact between native positive instance IDs. Exclude pairs containing a border-touching object. Document zero denominators without replacing fields or joining gaps.",
+  "overlap": "Screen all 10 test images against one another and all previously used BBBC039, Kromp and Bilkent fields. Flag equal full-field pixel hashes or maximum 32-by-32 thumbnail correlation at or above 0.98 under all eight rotations/reflections."
+}

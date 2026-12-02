@@ -1,0 +1,18 @@
+{
+  "dataset": "Fluo-N2DL-HeLa",
+  "archive_url": "https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DL-HeLa.zip",
+  "archive_sha256": "35dd99d58e071aba0b03880128d920bd1c063783cc280f9531fbdc5be614c82e",
+  "source": "https://celltrackingchallenge.net/2d-datasets/",
+  "reference_description": "https://celltrackingchallenge.net/annotations/",
+  "annotation_procedure": "https://public.celltrackingchallenge.net/documents/Annotation%20procedure.pdf",
+  "criterion": "Use only publisher-marked, fully annotated gold segmentation frames from both training sequences. Require verifiable complete reference identities over the native field for contacts, counts and isolated-object errors.",
+  "gold_seg_frames": {
+    "01": 28,
+    "02": 8
+  },
+  "one_to_one_seg_tracking_frames": 0,
+  "frames_sha256": "465ae0989d66791ea0ccfaf9870c5b51b7a1934732a015f4c33a910338174091",
+  "analysis": "reference-only; no model predictions",
+  "eligibility": "No native full-field cohort verified. Omit supplementary scoring.",
+  "basis": "The challenge protocol uses a 25-pixel lateral inset for this dataset. Even in the initial dense annotation phase, annotators omit objects lying entirely outside the field of interest. Later gold masks intentionally sample difficult phenotypes. The released ZIP distinguishes annotated time points but supplies no per-frame flag establishing complete native-field object coverage. For additional evidence, frames.csv enumerates SEG/TRA counts and all positive-pixel overlap relations. A mismatch can reflect different manual identity judgments; even a bijection could not establish completeness beyond the shared field of interest. The computational silver masks and error-segmentation tracks do not satisfy the manual gold requirement."
+}

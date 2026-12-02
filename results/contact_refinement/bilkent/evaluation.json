@@ -1,0 +1,27 @@
+{
+  "cohort": "bilkent",
+  "role": "retrospective secondary",
+  "freeze_sha256": "fbf65d881a46bc4d95691013d6a75148df730b6e8a04b09e0558f9e4c6423871",
+  "run_seconds": 52.21438560000388,
+  "runtime": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "numpy": "2.2.6",
+      "scipy": "1.18.0",
+      "scikit-image": "0.25.2",
+      "pillow": "11.3.0",
+      "matplotlib": "3.10.6",
+      "tifffile": "2025.6.11"
+    }
+  },
+  "fields": 36,
+  "fits": 3,
+  "paired_field_fits": 108,
+  "pair_repeats": 2145,
+  "released_C_rows_reproduced": 108,
+  "endpoints": "All nonborder positive-ID pairs sharing a 4-connected edge. One prediction covering at least half of each reference defines a merge. Recovery requires distinct global IoU >= 0.50 matches. Isolated splits use all fully visible, noncontacting references.",
+  "estimand": "Equal fields within each eligible group, equal groups and three paired frozen repeats. Pooled-count and equal-field estimates and fixed-group field bootstrap are sensitivities."
+}

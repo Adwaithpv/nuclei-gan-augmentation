@@ -1,0 +1,41 @@
+metric,group,contrast,fields,eligible_fields,estimate,field_bootstrap_lo95,field_bootstrap_hi95
+merge_rate,proxy / Neuroblastoma / BM cytospin,R-C,3,2,-0.17283950617283952,-0.34567901234567905,0.0
+merge_rate,proxy / Neuroblastoma / Tumor touch imprint,R-C,3,3,-0.5317460317460317,-0.6666666666666666,-0.4285714285714286
+merge_rate,proxy / Neuroblastoma / cellline cytospin,R-C,8,6,-0.4958105101536132,-0.591510416132265,-0.3942768560415619
+merge_rate,proxy / normal (HaCaT) / cellline cytospin,R-C,12,11,-0.10177133655394525,-0.17777777777777778,-0.03333333333333333
+merge_rate,proxy / normal (HaCaT) / cellline grown,R-C,3,2,-0.8148148148148148,-0.9629629629629629,-0.6666666666666666
+merge_rate,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),R-C,6,6,-0.10863653209181663,-0.1797611933384291,-0.0355691056910569
+merge_rate,specimen / Neuroblastoma cryosection (single source patient in publication),R-C,1,1,-0.2604166666666667,,
+merge_rate,specimen / Wilms cryosection (single source patient in publication),R-C,1,1,-0.1785714285714286,,
+separation_rate,proxy / Neuroblastoma / BM cytospin,R-C,3,2,0.13786008230452673,0.0,0.27572016460905346
+separation_rate,proxy / Neuroblastoma / Tumor touch imprint,R-C,3,3,0.12698412698412698,0.0,0.38095238095238093
+separation_rate,proxy / Neuroblastoma / cellline cytospin,R-C,8,6,0.3995351619905832,0.2881440781440781,0.518655610357547
+separation_rate,proxy / normal (HaCaT) / cellline cytospin,R-C,12,11,0.10579710144927536,0.03333333333333333,0.18484848484848485
+separation_rate,proxy / normal (HaCaT) / cellline grown,R-C,3,2,0.7962962962962963,0.5925925925925926,1.0
+separation_rate,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),R-C,6,6,0.06537708753155907,0.020362842517314062,0.11225071225071225
+separation_rate,specimen / Neuroblastoma cryosection (single source patient in publication),R-C,1,1,0.11805555555555557,,
+separation_rate,specimen / Wilms cryosection (single source patient in publication),R-C,1,1,0.03571428571428571,,
+isolated_split_rate,proxy / Neuroblastoma / BM cytospin,R-C,3,3,-0.17901234567901234,-0.3,-0.08888888888888886
+isolated_split_rate,proxy / Neuroblastoma / Tumor touch imprint,R-C,3,3,-0.07035212552453932,-0.14285714285714285,-0.022222222222222227
+isolated_split_rate,proxy / Neuroblastoma / cellline cytospin,R-C,8,8,-0.06729378176647467,-0.16669497581052584,-0.008045990648279138
+isolated_split_rate,proxy / normal (HaCaT) / cellline cytospin,R-C,12,12,-0.03490359881160882,-0.06632824968048684,-0.010788916965387557
+isolated_split_rate,proxy / normal (HaCaT) / cellline grown,R-C,3,3,-0.22045855379188714,-0.3333333333333333,-0.14285714285714285
+isolated_split_rate,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),R-C,6,6,-0.00018642803877703205,-0.0005592841163310962,0.0
+isolated_split_rate,specimen / Neuroblastoma cryosection (single source patient in publication),R-C,1,1,-0.05555555555555555,,
+isolated_split_rate,specimen / Wilms cryosection (single source patient in publication),R-C,1,1,-0.036231884057971016,,
+count_mae,proxy / Neuroblastoma / BM cytospin,R-C,3,3,-47.0,-58.333333333333336,-35.333333333333336
+count_mae,proxy / Neuroblastoma / Tumor touch imprint,R-C,3,3,-37.88888888888889,-69.33333333333333,-21.666666666666668
+count_mae,proxy / Neuroblastoma / cellline cytospin,R-C,8,8,-68.75,-124.20833333333334,-24.291666666666668
+count_mae,proxy / normal (HaCaT) / cellline cytospin,R-C,12,12,-14.916666666666666,-19.805555555555554,-10.444444444444445
+count_mae,proxy / normal (HaCaT) / cellline grown,R-C,3,3,-14.666666666666666,-22.333333333333332,-8.0
+count_mae,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),R-C,6,6,-30.777777777777782,-74.05555555555556,-1.9444444444444444
+count_mae,specimen / Neuroblastoma cryosection (single source patient in publication),R-C,1,1,-30.666666666666668,,
+count_mae,specimen / Wilms cryosection (single source patient in publication),R-C,1,1,-2.3333333333333335,,
+instance_f1,proxy / Neuroblastoma / BM cytospin,R-C,3,3,0.45759257628729993,0.35606004982667594,0.5630112145982694
+instance_f1,proxy / Neuroblastoma / Tumor touch imprint,R-C,3,3,0.32083051523927114,0.293823458376312,0.3449033946123459
+instance_f1,proxy / Neuroblastoma / cellline cytospin,R-C,8,8,0.2873668665851261,0.23354945774927136,0.35647427547027616
+instance_f1,proxy / normal (HaCaT) / cellline cytospin,R-C,12,12,0.18050813101540034,0.12873952780974401,0.23465835301678756
+instance_f1,proxy / normal (HaCaT) / cellline grown,R-C,3,3,0.5756403908462496,0.36324953286498185,0.7022820035149452
+instance_f1,specimen / Ganglioneuroblastoma cryosection (single source patient in publication),R-C,6,6,0.1379312758830372,0.10587373709694688,0.17735453473068785
+instance_f1,specimen / Neuroblastoma cryosection (single source patient in publication),R-C,1,1,0.3149811242167342,,
+instance_f1,specimen / Wilms cryosection (single source patient in publication),R-C,1,1,0.10696994314406603,,

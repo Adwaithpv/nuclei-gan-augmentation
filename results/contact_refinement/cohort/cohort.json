@@ -1,0 +1,74 @@
+{
+  "dataset": "Aitslab_bioimaging1",
+  "source": "https://doi.org/10.5281/zenodo.6657260",
+  "archive_sha256": "377dc719c4eaf9bfa30273f7e3a4042d98dbbfc4a1c4af2a467879237bff592f",
+  "manifest_sha256": "e0c472efefcde95fd43893473860dcdd5bf9f4cbde6fa9b819c168d08cab20da",
+  "provenance_sha256": "ff00669228feca56f7c1730285c1912a97aa15163172705a3ca3c83dec62f190",
+  "inclusion_sha256": "949850cf5694578256dae27b180b2b8808fa9cf6c9f9db4ddab6928df99dbc3c",
+  "fields_csv_sha256": "268666f5dfa22534d8464e5760d1aa355a695a9e26a092d2f573b48285e72e42",
+  "object_map_sha256": "4055bb96f46f05dbf86fda400887c18f624c0dfda5403319bd79db9fc51775e2",
+  "overlap_sha256": "808654227c20668739e766f88f60864aa46de8d5888ecaa107429cf63b22abc3",
+  "strata": {
+    "170702000001": {
+      "fields": 1,
+      "fields_with_pairs": 1,
+      "nuclei": 21,
+      "visible": 18,
+      "pairs_all": 1,
+      "pairs": 1,
+      "isolated": 16
+    },
+    "170702090001": {
+      "fields": 4,
+      "fields_with_pairs": 2,
+      "nuclei": 180,
+      "visible": 163,
+      "pairs_all": 5,
+      "pairs": 4,
+      "isolated": 154
+    },
+    "170731090001": {
+      "fields": 3,
+      "fields_with_pairs": 1,
+      "nuclei": 121,
+      "visible": 109,
+      "pairs_all": 1,
+      "pairs": 1,
+      "isolated": 107
+    },
+    "170801050001": {
+      "fields": 1,
+      "fields_with_pairs": 1,
+      "nuclei": 63,
+      "visible": 60,
+      "pairs_all": 3,
+      "pairs": 3,
+      "isolated": 54
+    },
+    "170803210001": {
+      "fields": 1,
+      "fields_with_pairs": 0,
+      "nuclei": 53,
+      "visible": 51,
+      "pairs_all": 0,
+      "pairs": 0,
+      "isolated": 51
+    }
+  },
+  "fields": 10,
+  "groups": 5,
+  "fields_with_pairs": 5,
+  "totals": {
+    "nuclei": 438,
+    "visible": 401,
+    "pairs_all": 10,
+    "pairs": 9,
+    "isolated": 382
+  },
+  "eligibility": "Distinct horizontal or vertical contact between native positive instance IDs. Exclude pairs containing a border-touching object. Document zero denominators without replacing fields or joining gaps.",
+  "prior_manifest_sha256": {
+    "BBBC039": "75ee916e67bdbb74c2da3878397e37237166ed80a98ee06d1b8c9bde2094f8fd",
+    "Kromp": "0834e825243cfd678bc3e89357f91ffb17455ec16f5378fb1d9009098c25c76f",
+    "Bilkent": "a16f2333d3758c073daf88ad619e0b4b75c4cd40a1460be7b7e5ddae7c0d7897"
+  }
+}

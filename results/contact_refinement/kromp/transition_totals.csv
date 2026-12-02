@@ -1,0 +1,37 @@
+group,repeat,field_fits,pairs,c_only_merges,r_only_merges,c_only_both_r,c_only_one_r,c_only_neither_r,r_only_both_c,r_only_one_c,r_only_neither_c,both_merge,neither_merge
+proxy / Neuroblastoma / BM cytospin,1,3,84,26,3,13,11,2,0,0,3,24,31
+proxy / Neuroblastoma / BM cytospin,2,3,84,31,0,16,13,2,0,0,0,26,27
+proxy / Neuroblastoma / BM cytospin,3,3,84,32,2,13,15,4,0,0,2,29,21
+proxy / Neuroblastoma / BM cytospin,all,9,252,89,5,42,39,8,0,0,5,79,79
+proxy / Neuroblastoma / Tumor touch imprint,1,3,10,5,0,3,2,0,0,0,0,5,0
+proxy / Neuroblastoma / Tumor touch imprint,2,3,10,5,0,2,3,0,0,0,0,3,2
+proxy / Neuroblastoma / Tumor touch imprint,3,3,10,4,0,3,1,0,0,0,0,6,0
+proxy / Neuroblastoma / Tumor touch imprint,all,9,30,14,0,8,6,0,0,0,0,14,2
+proxy / Neuroblastoma / cellline cytospin,1,8,721,283,15,164,90,29,0,9,6,231,192
+proxy / Neuroblastoma / cellline cytospin,2,8,721,356,1,210,113,33,0,1,0,253,111
+proxy / Neuroblastoma / cellline cytospin,3,8,721,382,2,227,126,29,0,0,2,243,94
+proxy / Neuroblastoma / cellline cytospin,all,24,2163,1021,18,601,329,91,0,10,8,727,397
+proxy / normal (HaCaT) / cellline cytospin,1,12,85,11,1,8,3,0,0,0,1,68,5
+proxy / normal (HaCaT) / cellline cytospin,2,12,85,14,1,11,3,0,0,0,1,64,6
+proxy / normal (HaCaT) / cellline cytospin,3,12,85,13,1,10,3,0,0,0,1,65,6
+proxy / normal (HaCaT) / cellline cytospin,all,36,255,38,3,29,9,0,0,0,3,197,17
+proxy / normal (HaCaT) / cellline grown,1,3,18,16,0,15,1,0,0,0,0,1,1
+proxy / normal (HaCaT) / cellline grown,2,3,18,16,0,15,1,0,0,0,0,1,1
+proxy / normal (HaCaT) / cellline grown,3,3,18,12,0,11,1,0,0,0,0,3,3
+proxy / normal (HaCaT) / cellline grown,all,9,54,44,0,41,3,0,0,0,0,5,5
+specimen / Ganglioneuroblastoma cryosection (single source patient in publication),1,6,279,49,1,23,23,3,0,1,0,228,1
+specimen / Ganglioneuroblastoma cryosection (single source patient in publication),2,6,279,53,0,28,21,4,0,0,0,226,0
+specimen / Ganglioneuroblastoma cryosection (single source patient in publication),3,6,279,63,3,35,23,5,1,2,0,191,22
+specimen / Ganglioneuroblastoma cryosection (single source patient in publication),all,18,837,165,4,86,67,12,1,3,0,645,23
+specimen / Neuroblastoma cryosection (single source patient in publication),1,1,96,31,6,12,16,3,0,2,4,42,17
+specimen / Neuroblastoma cryosection (single source patient in publication),2,1,96,34,6,12,16,6,0,3,3,49,7
+specimen / Neuroblastoma cryosection (single source patient in publication),3,1,96,29,7,9,13,7,2,3,2,51,9
+specimen / Neuroblastoma cryosection (single source patient in publication),all,3,288,94,19,33,45,16,2,8,9,142,33
+specimen / Wilms cryosection (single source patient in publication),1,1,28,4,0,0,2,2,0,0,0,23,1
+specimen / Wilms cryosection (single source patient in publication),2,1,28,7,0,0,3,4,0,0,0,19,2
+specimen / Wilms cryosection (single source patient in publication),3,1,28,4,0,1,2,1,0,0,0,22,2
+specimen / Wilms cryosection (single source patient in publication),all,3,84,15,0,1,7,7,0,0,0,64,5
+ALL,1,37,1321,425,26,238,148,39,0,12,14,622,248
+ALL,2,37,1321,516,8,294,173,49,0,4,4,641,156
+ALL,3,37,1321,539,15,309,184,46,3,5,7,610,157
+ALL,all,111,3963,1480,49,841,505,134,3,21,25,1873,561

@@ -1,0 +1,27 @@
+{
+  "cohort": "kromp",
+  "role": "post-hoc retrospective",
+  "freeze_sha256": "bf9e49772f52e9bd5f90014af51f62eac85fde9605928b6c636dc944d098ece5",
+  "run_seconds": 105.10233769999468,
+  "runtime": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "numpy": "2.2.6",
+      "scipy": "1.18.0",
+      "scikit-image": "0.25.2",
+      "pillow": "11.3.0",
+      "matplotlib": "3.10.6",
+      "tifffile": "2025.6.11"
+    }
+  },
+  "fields": 37,
+  "fits": 3,
+  "paired_field_fits": 111,
+  "pair_repeats": 3963,
+  "released_C_rows_reproduced": 111,
+  "endpoints": "All nonborder positive-ID pairs sharing a 4-connected edge. One prediction covering at least half of each reference defines a merge. Recovery requires distinct global IoU >= 0.50 matches. Isolated splits use all fully visible, noncontacting references.",
+  "estimand": "Equal fields within each eligible group, equal groups and three paired frozen repeats. Pooled-count and equal-field estimates and fixed-group field bootstrap are sensitivities."
+}

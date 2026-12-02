@@ -1,0 +1,55 @@
+{
+  "strict_intersection": {
+    "status": "not_demonstrated",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": -0.1047188811915319,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.026975440851003063,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": 0.0320200724168423,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 2
+      }
+    }
+  },
+  "exploratory_plus_one_percentage_point": {
+    "status": "not_demonstrated",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": -0.1047188811915319,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.026975440851003063,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": 0.0320200724168423,
+        "threshold": 0.01,
+        "met": false,
+        "eligible_groups": 2
+      }
+    }
+  },
+  "scope": "Retrospective transfer to two previously evaluated Bilkent lines."
+}

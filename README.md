@@ -2,6 +2,10 @@
 
 Can synthetic fluorescence images help a segmenter count two touching nuclei separately? This project trains conditional GANs on annotated U2OS nucleus layouts, uses their images to augment a separate U-Net, and evaluates the resulting segmenters on real microscopy fields. The repository includes trained PyTorch models, prespecified experiments, field- and pair-level results, and independent checks of the external evaluations.
 
+**A new decoder improved all three touching-nucleus outcomes on Bilkent and in a post-hoc Kromp test.** It estimates nucleus size from each image and uses intensity and shape to place watershed markers. On Bilkent, with the same frozen boundary-GAN-trained segmenters, merges fell from 93.26% to 44.42%, correct recovery rose from 3.19% to 44.12%, and isolated splits fell from 6.48% to 0.24%. The decoder was calibrated on Bilkent training labels. On corrected Kromp data it reduced merges by 33.31 percentage points. On the prospectively selected Aitslab cohort only nine touching pairs were eligible, and the joint improvement remained unconfirmed. [New method, controls and test results](research/contact_refinement_report.md)
+
+### Earlier renderer-only result
+
 **On the fresh Bilkent test set, weakening the rendered boundary made its intensity more realistic and reduced false splits. It also increased merges and made correct recovery of touching pairs less frequent.** Whole-field instance F1 improved from 0.397 to 0.494, masking the drop in performance on touching nuclei.
 
 | Bilkent outcome | Boundary GAN | Weaker-contrast renderer |
@@ -55,6 +59,12 @@ Replace `path/to/field.tif` with a 2D grayscale microscopy image. This command r
 
 ```sh
 python -m nuclei predict results/bbbc039/main/n25/r1/B/segmenter.pt path/to/field.tif --out runs/prediction --device cpu
+```
+
+To use the scale-aware decoder, pair the calibration with one of the three long-schedule C segmenters. It accepts a new grayscale field without annotations.
+
+```sh
+python -m nuclei predict results/contrast_study_long/n10/r1/C/segmenter.pt path/to/field.tif --refinement results/contact_refinement/calibration.json --out runs/refined --device cpu
 ```
 
 To generate synthetic fluorescence, supply a 2D integer mask with background zero and a distinct positive ID for each nucleus.

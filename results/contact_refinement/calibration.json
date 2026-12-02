@@ -1,0 +1,71 @@
+{
+  "parameters": {
+    "support": "fluorescence_gated",
+    "image_weight": 0.55,
+    "prominence": 0.08,
+    "spacing": 0.8
+  },
+  "chosen": {
+    "candidate": 18,
+    "support": "fluorescence_gated",
+    "image_weight": 0.55,
+    "prominence": 0.08,
+    "spacing": 0.8,
+    "merge_rate": 0.5251665513817126,
+    "separation_rate": 0.37690771071460183,
+    "isolated_split_rate": 0.0013685878391760747,
+    "count_mae": 5.6,
+    "instance_f1": 0.7756965806032391,
+    "merge_reduction": 0.3939410918894848,
+    "recovery_gain": 0.31958879802911005,
+    "split_reduction": 0.0732415016072305,
+    "meets_joint_rule": true
+  },
+  "baseline": {
+    "merge_rate": 0.9191076432711974,
+    "separation_rate": 0.05731891268549177,
+    "isolated_split_rate": 0.07461008944640658,
+    "count_mae": 38.32,
+    "instance_f1": 0.32900596427821105
+  },
+  "crossfit": {
+    "merge_rate": 0.5251665513817126,
+    "separation_rate": 0.37690771071460183,
+    "isolated_split_rate": 0.0013685878391760747,
+    "count_mae": 5.6,
+    "instance_f1": 0.7756965806032391
+  },
+  "checkpoint_sha256": {
+    "n10/r1/C/segmenter.pt": "480307d4b5c84f0552b586a6506ffea7fb3ee44d9919dae6e0e36bbdc2924bad",
+    "n10/r2/C/segmenter.pt": "546773ed397e8cda8b6ab43d6c9f4dfd687d3ccfe0f4c770f04029890164e54e",
+    "n10/r3/C/segmenter.pt": "86736c103b5f022abc941f2d4ac7fbd8e8f313bb940cde63fd5d09a9c7e7cd54"
+  },
+  "segmentation_config": {
+    "crop_size": 256,
+    "batch_size": 2,
+    "width": 8,
+    "renderer_steps": 800,
+    "segmenter_steps": 1000,
+    "validate_every": 500,
+    "learning_rate": 0.001,
+    "renderer_learning_rate": 0.0006,
+    "reconstruction_weight": 100.0,
+    "synthetic_fraction": 0.5,
+    "foreground_threshold": 0.5,
+    "boundary_threshold": 0.5,
+    "min_area": 12
+  },
+  "protocol_sha256": "2cf78e1086c7342317953286fb2f85949577f1628c6c3e0ba0a1d2ffbec55aa3",
+  "records_sha256": {
+    "calibration_fields.csv": "98506c1b5afa6e1619878553616c289c369bba726f5377ac8e43d7fa009ea3ff",
+    "calibration_candidates.csv": "7ae1de48a54f9d715ecdce490144393e8eb27d63296937d5761a86f412485499",
+    "calibration_crossfit.csv": "b7204a633aa7da0e65efeccfe9eb254894ccd2c67e45436f51c21feb1d1a2eb8"
+  },
+  "torch": "2.8.0+cu126",
+  "map_device": "cuda",
+  "fields": 25,
+  "repeats": 3,
+  "candidate_count": 24,
+  "split": "training",
+  "heldout_fields_scored": 0
+}

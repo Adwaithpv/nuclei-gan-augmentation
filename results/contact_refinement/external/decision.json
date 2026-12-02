@@ -1,0 +1,55 @@
+{
+  "strict_intersection": {
+    "status": "not_demonstrated",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": 0.0,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 4
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.0,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 4
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": 0.0,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 5
+      }
+    }
+  },
+  "exploratory_plus_one_percentage_point": {
+    "status": "not_demonstrated",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": 0.0,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 4
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.0,
+        "threshold": 0,
+        "met": false,
+        "eligible_groups": 4
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": 0.0,
+        "threshold": 0.01,
+        "met": true,
+        "eligible_groups": 5
+      }
+    }
+  },
+  "scope": "Primary external screen. Acquisition plates are the resampling units. The fields sample a single screen, and the fits are fixed. An endpoint with fewer than two eligible groups has no primary interval. The sensitivity interval keeps observed groups fixed and resamples fields within each group, conditional on field independence within that group."
+}

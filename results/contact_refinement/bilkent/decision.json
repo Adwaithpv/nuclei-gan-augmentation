@@ -1,0 +1,55 @@
+{
+  "strict_intersection": {
+    "status": "met",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": -0.37278822897423636,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.26966100216188715,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": -0.0586641816150944,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      }
+    }
+  },
+  "exploratory_plus_one_percentage_point": {
+    "status": "met",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": -0.37278822897423636,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.26966100216188715,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 2
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": -0.0586641816150944,
+        "threshold": 0.01,
+        "met": true,
+        "eligible_groups": 2
+      }
+    }
+  },
+  "scope": "Retrospective Bilkent evaluation. The two observed cell lines give discrete conditional intervals. An endpoint with fewer than two eligible groups has no primary interval. The sensitivity interval keeps observed groups fixed and resamples fields within each group, conditional on field independence within that group."
+}

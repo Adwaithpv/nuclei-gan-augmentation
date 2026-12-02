@@ -1,0 +1,55 @@
+{
+  "strict_intersection": {
+    "status": "met",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": -0.1799679269028703,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 8
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.08989461840450852,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 8
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": -0.03783396804542212,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 8
+      }
+    }
+  },
+  "exploratory_plus_one_percentage_point": {
+    "status": "met",
+    "criteria": {
+      "merge_rate": {
+        "bound": "hi95",
+        "value": -0.1799679269028703,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 8
+      },
+      "separation_rate": {
+        "bound": "lo95",
+        "value": 0.08989461840450852,
+        "threshold": 0,
+        "met": true,
+        "eligible_groups": 8
+      },
+      "isolated_split_rate": {
+        "bound": "hi95",
+        "value": -0.03783396804542212,
+        "threshold": 0.01,
+        "met": true,
+        "eligible_groups": 8
+      }
+    }
+  },
+  "scope": "Post-hoc Kromp stress test. Groups follow the previously published single-specimen labels and diagnosis/preparation proxies. Neither biological independence nor source representativeness is established. All intervals condition on the three frozen fits. An endpoint with fewer than two eligible groups has no primary interval. The sensitivity interval keeps observed groups fixed and resamples fields within each group, conditional on field independence within that group."
+}
