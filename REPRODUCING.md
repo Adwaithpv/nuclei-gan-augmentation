@@ -89,6 +89,28 @@ python -m nuclei.texture_scale --out runs/texture_scale
 python -m nuclei.texture_scale_eval --study runs/texture_scale --out runs/texture_scale/scores --external-cohort runs/refinement/cohort
 ```
 
+## Replay the two BBBC038 test stages
+
+Start with the four prior datasets prepared as above, including Aitslab. Use the published calibration and the CUDA environment used for the original frozen comparison. From the repository root, the following commands rebuild the paper's source-project assignments from Broad's files, check for repeated images and crops, lock both analysis rosters, and score the two official test stages. The OpenCV dependency is used for the crop audit. The commands use the BBBC038 reference output paths so fresh checkouts can also verify the existing locks.
+
+```sh
+python -m pip install opencv-python-headless==4.11.0.86
+python -m research.bbbc038_provenance
+python -m research.bbbc038_crop_audit
+python -m research.evaluate_bbbc038 freeze --stage stage1
+python -m research.evaluate_bbbc038 freeze --stage stage2
+python -m research.analyze_bbbc038 freeze --stage stage1
+python -m research.analyze_bbbc038 freeze --stage stage2
+python -m research.evaluate_bbbc038 evaluate --stage stage1
+python -m research.evaluate_bbbc038 evaluate --stage stage2
+python -m research.analyze_bbbc038 analyze --stage stage1
+python -m research.analyze_bbbc038 analyze --stage stage2
+python -m research.bbbc038_source_sensitivity
+python -m research.bbbc038_figure
+```
+
+The original archives and the original instance annotations remain in `data/external/bbbc038/archives/`. Extracted images and decoded label masks are stored separately. Per-stage analysis tables preserve the adjudicated cohort, individual project estimates, decisions, and the outcomes of originally merged pairs. [Protocol](research/bbbc038_protocol.md) · [Source audit](results/bbbc038_provenance/) · [Paired comparisons](results/contact_refinement/bbbc038/analysis/)
+
 ## Refit the models
 
 The BBBC039 experiment compares conventional augmentation, binary and boundary-conditioned GANs, and a reconstruction-only control. The pilot uses 5, 10, 25 and 50 labelled training fields. The main comparisons use 10 and 25 training fields across three repeats. A shared set of 50 additional validation fields selects checkpoints. [Configuration](configs/study.json) · [BBBC039 report](results/bbbc039/report/report.md) · [Synthetic-image review](results/bbbc039/generation_review.md)

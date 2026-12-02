@@ -1,0 +1,6 @@
+stage,source_evidence,fields,source_projects,isolated_fit_observations,new_splits,avoided_splits,split_by_both,split_by_neither
+stage1,verified_fluorescence,49,9,2745,13,19,17,2696
+stage1,explicit_stain,16,2,861,2,4,0,855
+stage1,matched_original_crop,12,1,405,0,3,0,402
+stage2,verified_fluorescence,68,12,2049,18,55,50,1926
+stage2,explicit_stain,33,5,393,4,19,46,324

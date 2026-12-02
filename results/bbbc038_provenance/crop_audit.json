@@ -1,0 +1,110 @@
+{
+  "method": "SIFT with global approximate retrieval, top 12 candidates per orientation, similarity RANSAC with at least eight inliers and aligned-pixel correlation >=0.90. Detects many crops, rotations, reflections and isotropic rescales; strongly altered or small/feature-poor crops, disjoint fields from the same experiment, and donor reuse can escape.",
+  "opencv": "4.11.0",
+  "field_counts": {
+    "BBBC039": 200,
+    "Bilkent": 61,
+    "Kromp": 79,
+    "Aitslab": 10,
+    "stage1": 65,
+    "stage2": 106
+  },
+  "indexable_fields": 521,
+  "queried_fields": 171,
+  "flags": [
+    {
+      "query_group": "stage2",
+      "query_id": "34f3e3e201d11218d43cfaba4cfdefe37fb8e42bcc0c40aa3775e5ee257ec9e2",
+      "found_group": "stage2",
+      "found_id": "9ae3108f955de7535e70b6394bdef7fea58bab3d1a81307b86ef3909de9f7985",
+      "inliers": 63,
+      "pixel_correlation": 0.9990812998368226,
+      "aligned_pixels": 49434
+    },
+    {
+      "query_group": "stage2",
+      "query_id": "513b16d3e6f2c41f420349074f17fd096c0c05e63068fa5ca6459fa9ab9a91f0",
+      "found_group": "stage2",
+      "found_id": "c617511d068e31a336acb5834423c349aecc967adf7fea04d2485aed5ea61398",
+      "inliers": 64,
+      "pixel_correlation": 0.9994351954595769,
+      "aligned_pixels": 49434
+    },
+    {
+      "query_group": "stage2",
+      "query_id": "9ae3108f955de7535e70b6394bdef7fea58bab3d1a81307b86ef3909de9f7985",
+      "found_group": "stage2",
+      "found_id": "34f3e3e201d11218d43cfaba4cfdefe37fb8e42bcc0c40aa3775e5ee257ec9e2",
+      "inliers": 60,
+      "pixel_correlation": 0.9991229530151524,
+      "aligned_pixels": 49434
+    },
+    {
+      "query_group": "stage2",
+      "query_id": "c617511d068e31a336acb5834423c349aecc967adf7fea04d2485aed5ea61398",
+      "found_group": "stage2",
+      "found_id": "513b16d3e6f2c41f420349074f17fd096c0c05e63068fa5ca6459fa9ab9a91f0",
+      "inliers": 61,
+      "pixel_correlation": 0.9993430999802808,
+      "aligned_pixels": 49434
+    }
+  ],
+  "controls_planned": 6,
+  "control_matches": [
+    {
+      "query_group": "BBBC039",
+      "query_id": "IXMtest_A02_s1_w1051DAA7C-7042-435F-99F0-1E847D9B42CB",
+      "found_group": "BBBC039",
+      "found_id": "IXMtest_A02_s1_w1051DAA7C-7042-435F-99F0-1E847D9B42CB",
+      "inliers": 81,
+      "pixel_correlation": 0.9970335456277272,
+      "aligned_pixels": 88298
+    },
+    {
+      "query_group": "Bilkent",
+      "query_id": "hepg2_ts1",
+      "found_group": "Bilkent",
+      "found_id": "hepg2_ts1",
+      "inliers": 58,
+      "pixel_correlation": 0.9994979875931599,
+      "aligned_pixels": 191646
+    },
+    {
+      "query_group": "Kromp",
+      "query_id": "Ganglioneuroblastoma_0",
+      "found_group": "Kromp",
+      "found_id": "Ganglioneuroblastoma_0",
+      "inliers": 77,
+      "pixel_correlation": 0.9972416190880374,
+      "aligned_pixels": 272954
+    },
+    {
+      "query_group": "Aitslab",
+      "query_id": "MFGTMPcx7_170702000001_G14f03d0",
+      "found_group": "Aitslab",
+      "found_id": "MFGTMPcx7_170702000001_G14f03d0",
+      "inliers": 30,
+      "pixel_correlation": 0.9952750231331111,
+      "aligned_pixels": 297445
+    },
+    {
+      "query_group": "stage1",
+      "query_id": "0114f484a16c152baa2d82fdd43740880a762c93f436c8988ac461c5c9dbe7d5",
+      "found_group": "stage1",
+      "found_id": "0114f484a16c152baa2d82fdd43740880a762c93f436c8988ac461c5c9dbe7d5",
+      "inliers": 26,
+      "pixel_correlation": 0.9893406527880323,
+      "aligned_pixels": 16029
+    },
+    {
+      "query_group": "stage2",
+      "query_id": "024975b4dc2a415288664ea7fdf5d9582f8d19d0f8b4953d87444dfabfc11e19",
+      "found_group": "stage2",
+      "found_id": "024975b4dc2a415288664ea7fdf5d9582f8d19d0f8b4953d87444dfabfc11e19",
+      "inliers": 17,
+      "pixel_correlation": 0.9978477897150939,
+      "aligned_pixels": 88060
+    }
+  ],
+  "controls_at_threshold": 6
+}

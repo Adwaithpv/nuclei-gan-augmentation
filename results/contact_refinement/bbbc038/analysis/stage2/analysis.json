@@ -1,0 +1,92 @@
+{
+  "stage": "stage2",
+  "decisions": [
+    {
+      "cohort": "verified_independent_fluorescence",
+      "fields": 68,
+      "between_source_projects": "met",
+      "conditional_on_independent_fields": "met",
+      "eligible_contact_fields": 34,
+      "unique_contact_pairs": 319,
+      "unique_isolated_nuclei": 683
+    },
+    {
+      "cohort": "named_source_families",
+      "fields": 68,
+      "between_source_projects": "met",
+      "conditional_on_independent_fields": "met",
+      "eligible_contact_fields": 34,
+      "unique_contact_pairs": 319,
+      "unique_isolated_nuclei": 683
+    },
+    {
+      "cohort": "verified_projects_absent_from_stage1_test",
+      "fields": 62,
+      "between_source_projects": "not_demonstrated",
+      "conditional_on_independent_fields": "met",
+      "eligible_contact_fields": 28,
+      "unique_contact_pairs": 111,
+      "unique_isolated_nuclei": 520
+    },
+    {
+      "cohort": "verified_one_field_per_overlap",
+      "fields": 66,
+      "between_source_projects": "met",
+      "conditional_on_independent_fields": "met",
+      "eligible_contact_fields": 34,
+      "unique_contact_pairs": 319,
+      "unique_isolated_nuclei": 670
+    },
+    {
+      "cohort": "verified_plus_source_supported_moscow",
+      "fields": 84,
+      "between_source_projects": "met",
+      "conditional_on_independent_fields": "met",
+      "eligible_contact_fields": 50,
+      "unique_contact_pairs": 363,
+      "unique_isolated_nuclei": 833
+    },
+    {
+      "cohort": "descriptive_count_discrepant_fluorescence",
+      "fields": 16,
+      "between_source_projects": "unresolved_missing_interval",
+      "conditional_on_independent_fields": "not_demonstrated",
+      "eligible_contact_fields": 16,
+      "unique_contact_pairs": 44,
+      "unique_isolated_nuclei": 150
+    }
+  ],
+  "reconciled": {
+    "fields": 106,
+    "observations": 636,
+    "pair_repeats": 2406,
+    "isolated_repeats": 4941,
+    "independent_pixel_outcome_audit": {
+      "fields": [
+        "024975b4dc2a415288664ea7fdf5d9582f8d19d0f8b4953d87444dfabfc11e19",
+        "042ef58ce8420704ac352c7cf0f9d3fbc7d58899ce29879ffb46a21f9b321f5f",
+        "0682759f81d3e26c9cebc9973f297025bbdb07b419edf748d98bab84594bc2f1",
+        "106423fb28a54151657c5f6f355c86c8f205bad6f5ff8a93a0c790bc1e711c2e",
+        "11b491bff441ad94b2df76cb030acf4aa0c4a6fcb6432d9612cd6f49fc041252",
+        "24928d37f8e4704fed57eb9521248f6e6680f581d487f8aae44491d8ac52d01f",
+        "2ed84f63ef4cda2912991335444836beae6c438c98b52eacf0f7a72bc1d51836",
+        "44b6c8ff43590dff75661bbb8a6f053faccb9268b31b52025d441f5092ce3964",
+        "44dfb5d39157bef09971788299c077ffe9d66c4b920e08b2ce91a6898fd4e04c",
+        "5dbc9f00a649245e749f1ce4aa4664e7e1f9d7d242931ece4ac98f7efb7ca5a4",
+        "b45aa69520b8bba2bb3e07666625b293a3d17133a75c00c5102ca0b06d3c290e",
+        "ecdf5817604c6d3a61807c6b637087b4c43091422d093f77179bc3cebc0dff3d"
+      ],
+      "repeat": 1,
+      "verified_rasters": 24
+    }
+  },
+  "analysis_freeze_sha256": "79d95b590c6374829166f037c02c5aaef240aeb393e5ce5913a190239d9e1533",
+  "scoring_record_sha256": "a6f63efe40a11c3c3700242bded695e4243ddb20af46fc67e931fcb976c9733a",
+  "output_sha256": {
+    "effects.csv": "51bb28f222d03433a8aa03c123bfa314488359cb040525757099861acd4bab93",
+    "source_projects.csv": "ff91e9fbe7a50edf9ce507e778445d9669a20f26e0521da5feda4d858cc95d0d",
+    "fixed_fits.csv": "9144cf0fe026ecc7f54babb4d1a2c76492922d51416b5ed42f966ce9a9f9cca0",
+    "pooled_counts.csv": "002db0d53245a732c032a322701fdf79a086d62eb3b177141d38bba16958826c",
+    "transitions.csv": "276dee282b90d34c5171a8ed333c28f319edd0d947f4f1b5cb4c5ace4b938cdd"
+  }
+}

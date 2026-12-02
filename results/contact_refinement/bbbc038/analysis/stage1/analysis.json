@@ -1,0 +1,53 @@
+{
+  "stage": "stage1",
+  "decisions": [
+    {
+      "cohort": "verified_independent_fluorescence",
+      "fields": 49,
+      "between_source_projects": "met",
+      "conditional_on_independent_fields": "not_demonstrated",
+      "eligible_contact_fields": 34,
+      "unique_contact_pairs": 1050,
+      "unique_isolated_nuclei": 915
+    },
+    {
+      "cohort": "named_source_families",
+      "fields": 49,
+      "between_source_projects": "met",
+      "conditional_on_independent_fields": "not_demonstrated",
+      "eligible_contact_fields": 34,
+      "unique_contact_pairs": 1050,
+      "unique_isolated_nuclei": 915
+    }
+  ],
+  "reconciled": {
+    "fields": 65,
+    "observations": 390,
+    "pair_repeats": 4341,
+    "isolated_repeats": 4059,
+    "independent_pixel_outcome_audit": {
+      "fields": [
+        "0114f484a16c152baa2d82fdd43740880a762c93f436c8988ac461c5c9dbe7d5",
+        "0999dab07b11bc85fb8464fc36c947fbd8b5d6ec49817361cb780659ca805eac",
+        "0e132f71c8b4875c3c2dd7a22997468a3e842b46aa9bd47cf7b0e8b7d63f0925",
+        "1747f62148a919c8feb6d607faeebdf504b5e2ad42b6b1710b1189c37ebcdb2c",
+        "1962d0c5faf3e85cda80e0578e0cb7aca50826d781620e5c1c4cc586bc69f81a",
+        "43a71aeb641faa18742cb826772a8566c6c947d7050f9ab15459de6cc2b3b6af",
+        "4f949bd8d914bbfa06f40d6a0e2b5b75c38bf53dbcbafc48c97f105bee4f8fac",
+        "a4816cc1fb76cb3c5e481186833fc0ae9cf426a1406a2607e974e65e9cddba4f",
+        "eea70a7948d25a9a791dbcb39228af4ea4049fe5ebdee9c04884be8cca3da835"
+      ],
+      "repeat": 1,
+      "verified_rasters": 18
+    }
+  },
+  "analysis_freeze_sha256": "11aea4e50fe9adfa20446b42d1fe73b2b427c68c2ffd893b730ee11dbee7917e",
+  "scoring_record_sha256": "5a6f7eaeee2214e7e0e1e8e37004ecb41e98cb1120380d2253bfbf08463e4b2d",
+  "output_sha256": {
+    "effects.csv": "7ebb75e453cc0dc65447f4681114e44e9065cbedbf19a75a7f4fc68c0e82ffd3",
+    "source_projects.csv": "287d7a76f9495741eb304f2f2086f318616512a6ab3cdba48f059217c95a9c80",
+    "fixed_fits.csv": "e0271096a02c45344ebcc36cff1466da923b973b81bcd11b746f29b1a710c035",
+    "pooled_counts.csv": "e5da7dd72a40bbdc6f54e4504f2e2826c34410f25966fd667fe4030fbc8756ef",
+    "transitions.csv": "6cba6790c4cac3ae2665083fcf86ee7e244d8fb53ae5cc1fdb6786c8096cf850"
+  }
+}

@@ -1,0 +1,9 @@
+cohort,repeat,pair_repeats,both_merged,neither_merged,avoided,avoided_0_matches,avoided_1_matches,avoided_2_matches,new,new_previously_0_matches,new_previously_1_matches,new_previously_2_matches,recovered_fraction_of_avoided
+verified_independent_fluorescence,1,1050,419,355,253,18,101,134,23,14,9,0,0.5296442687747036
+verified_independent_fluorescence,2,1050,409,336,290,18,113,159,15,6,8,1,0.5482758620689655
+verified_independent_fluorescence,3,1050,402,357,272,18,104,150,19,10,8,1,0.5514705882352942
+verified_independent_fluorescence,pooled_three_fixed_fits,3150,1230,1048,815,54,318,443,57,30,25,2,0.5435582822085889
+named_source_families,1,1050,419,355,253,18,101,134,23,14,9,0,0.5296442687747036
+named_source_families,2,1050,409,336,290,18,113,159,15,6,8,1,0.5482758620689655
+named_source_families,3,1050,402,357,272,18,104,150,19,10,8,1,0.5514705882352942
+named_source_families,pooled_three_fixed_fits,3150,1230,1048,815,54,318,443,57,30,25,2,0.5435582822085889

@@ -1,0 +1,30 @@
+{
+  "dataset": "BBBC038v1",
+  "stage": "stage1",
+  "source": "https://bbbc.broadinstitute.org/BBBC038",
+  "manifest_sha256": "bee40b1487c565d72823211f332e467f90d953893cc94e87db2fc33daf9df3ae",
+  "fields_csv_sha256": "dc9529c848ec46ce787f8bd0ee449f1e03feaedf9231d0ca0b87e0790757ab9f",
+  "provenance_sha256": "a4056f863529745377a463e0d20a84230ae273069abefe96958f0886af87833d",
+  "projects_sha256": "6e7c3e89c17a8f68aa890d3d8355f618bdb4f83bed705506a215c0a5a9fac373",
+  "overlap_sha256": "c201fdb13297cc9fd20e4fa0a2873e8c4be481f2b106c331d6d167da13823a62",
+  "fields": 65,
+  "strict_fields": 49,
+  "strict_source_projects": 9,
+  "strict_contact_eligible_fields": 34,
+  "strict_contact_eligible_projects": 8,
+  "reference_totals": {
+    "nuclei": 4152,
+    "visible": 3369,
+    "pairs": 1447,
+    "isolated": 1353
+  },
+  "strict_reference_totals": {
+    "nuclei": 2894,
+    "visible": 2361,
+    "pairs": 1050,
+    "isolated": 915
+  },
+  "stage2_partial_crop_sensitivity_omit": [],
+  "group": "Published source experiment. Independence between experimental projects is an inferential assumption.",
+  "inclusion": "Strict primary includes recovered author-class fluorescence projects whose released reference object counts and area/intensity fingerprints match. Later field per registered within-stage crop pair is omitted only in the separate sensitivity. Preserve all source field rows."
+}

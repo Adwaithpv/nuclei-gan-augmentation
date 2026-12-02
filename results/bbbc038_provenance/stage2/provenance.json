@@ -1,0 +1,40 @@
+{
+  "source": "https://bbbc.broadinstitute.org/BBBC038",
+  "paper": "https://doi.org/10.1038/s41592-019-0612-7",
+  "reference_code": "https://github.com/carpenterlab/2019_caicedo_dsb/blob/7ce8dd12be9d5ca3fe719a3a2e62bba42b63e3bb/11-dataset-metadata.ipynb",
+  "author_classes": "https://github.com/carpenterlab/2019_caicedo_dsb/blob/7ce8dd12be9d5ca3fe719a3a2e62bba42b63e3bb/12-image-groups.ipynb",
+  "source_table": "https://data.broadinstitute.org/bbbc/BBBC038/metadata.xlsx",
+  "direct_source": "https://bbbc.broadinstitute.org/BBBC018",
+  "stage": "stage2",
+  "archive_sha256": {
+    "stage2_test_final.zip": "db2a2d1d7ae98a650a500b2e2c74355813ea887b4c90d5a75052f0deeffc9c6c",
+    "stage2_solution_final.csv": "5e2181c10c4567c059f5b02ebe9def3c977ce13a8969762449739b7884c87b42",
+    "metadata.xlsx": "3ebf48d0b562a8044854d64b3675cf35d49b6e9e84f34346184236130ac40be9",
+    "BBBC018_v1_images.zip": "e2996b78e16de2eff74db649c1fe5335edfd82ded061e7e6afeadf27caa09df1"
+  },
+  "license": "BBBC038v1 is released under CC0. Original BBBC018 reference files used only for provenance remain under their source terms.",
+  "population": "All scored Public stage-1 or Private stage-2 fields in the original solution, as applicable. Ignored stage-2 entries have dummy RLEs and are excluded. Input PNGs are byte-exact. Decode one-based column-major RLEs in original per-image CSV row order and reject overlapping support.",
+  "source_identity": "The original paper links to its source-matching notebooks. The per-ID CSVs they read are not distributed there. Reconstruct published project assignments using count, mean nucleus area per image, SNR and contrast ratio computed from the original image and the released label. Search subsets matching project sums, verify all independent mean fingerprints to published precision, and report dimension and other discrepancies explicitly in projects.csv. Recorded scopes bound each subset search. These recover the paper's experiment aggregate rather than named original files, except where matched to raw BBBC018 fluorescence crops. For each such crop, all 65,536 source pixels agree exactly after a monotone gray-level conversion. Across the other projects, the published matching process and any unrecorded resizing can introduce uncertainty about physical origins. For example, in stage 1 the p_16ure_pig and p_17_forum_nelson_diff singleton groups have 519\u00d7253 released fields and 512\u00d7512 published original dimensions. Plate, donor, institution and parent-field identities are generally unavailable.",
+  "fluorescence": "Default and Superbig are the original study's small- and large-fluorescent image classes. These assignments describe microscopy modality. When a dye is absent in the source table it remains unspecified. TissueBW, PinkAndPurple and Purple are excluded. Achromaticity alone is not a modality label.",
+  "provenance_exceptions": "Four stage-1 histology fields have a published crop width of 384 versus measured 348, with the remaining identity fingerprints agreeing. Six stage-2 histology fields have discrepant intensity means. Sixteen stage-2 Moscow fields match image size, SNR and CR but have one fewer object than the source table. Count-discrepant fluorescence is reported separately from the primary cohort.",
+  "overlap": "The original BBBC039 collection is sampled from BBBC022. No identified stage-1 or stage-2 test project in the released table is BBBC022. A negative image registration cannot establish biological independence. All source projects represented in both held-out rosters are explicitly flagged.",
+  "shared_test_projects": [
+    "p_16ure_pig",
+    "p_17Moscow",
+    "p_17_forum_nelson_diff"
+  ],
+  "all_stage1_test_projects": [
+    "CC0_public_domain",
+    "Wikimedia_CCAttribution-ShareAlike3.0Unported",
+    "bbbc018",
+    "p_06Eggert",
+    "p_07mito",
+    "p_14ISBI",
+    "p_15Stachler_bw",
+    "p_15jager",
+    "p_16ure_human",
+    "p_16ure_pig",
+    "p_17Moscow",
+    "p_17_forum_nelson_diff"
+  ]
+}

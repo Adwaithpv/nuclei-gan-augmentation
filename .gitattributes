@@ -6,3 +6,5 @@
 *.pdf binary
 *.pt binary
 *.npz binary
+research/bbbc038_protocol.md text eol=lf
+results/contact_refinement/bbbc038/analysis/plan.md text eol=lf

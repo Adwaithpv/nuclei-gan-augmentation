@@ -1,0 +1,16 @@
+stage,source_evidence,fields,source_projects,metric,projects_with_denominator,eligible_fields,refined_minus_baseline_pp
+stage1,verified_fluorescence,49,9,merge_rate,8,34,-29.635492694760156
+stage1,verified_fluorescence,49,9,separation_rate,8,34,17.803661180502196
+stage1,verified_fluorescence,49,9,isolated_split_rate,9,49,-0.4297425703371122
+stage1,explicit_stain,16,2,merge_rate,2,12,-28.890614159299098
+stage1,explicit_stain,16,2,separation_rate,2,12,26.36438509080018
+stage1,explicit_stain,16,2,isolated_split_rate,2,16,-0.42661630929174793
+stage1,matched_original_crop,12,1,merge_rate,1,8,-28.806367243867243
+stage1,matched_original_crop,12,1,separation_rate,1,8,27.967171717171713
+stage1,matched_original_crop,12,1,isolated_split_rate,1,12,-1.0725308641975309
+stage2,verified_fluorescence,68,12,merge_rate,12,34,-24.430849500293945
+stage2,verified_fluorescence,68,12,separation_rate,12,34,24.346095434058395
+stage2,verified_fluorescence,68,12,isolated_split_rate,12,65,-3.5083541073124405
+stage2,explicit_stain,33,5,merge_rate,5,10,-23.002645502645503
+stage2,explicit_stain,33,5,separation_rate,5,10,27.857142857142854
+stage2,explicit_stain,33,5,isolated_split_rate,5,31,-5.699735449735449

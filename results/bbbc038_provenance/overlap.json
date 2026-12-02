@@ -1,0 +1,24 @@
+{
+  "stage": "stage1",
+  "compared_pairs": {
+    "stage1": 2080,
+    "stage2": 6890,
+    "BBBC039": 13000,
+    "Kromp": 5135,
+    "Bilkent": 3965,
+    "Aitslab": 650
+  },
+  "max_thumbnail_correlations": {
+    "stage1": 0.62560649902501,
+    "stage2": 0.5253971624029654,
+    "BBBC039": 0.6433482195853399,
+    "Kromp": 0.4661734693505067,
+    "Bilkent": 0.48148898154748143,
+    "Aitslab": 0.26245472237845024
+  },
+  "flagged_pairs": 0,
+  "flags": [],
+  "threshold": 0.98,
+  "method": "Native grayscale float32 pixels and dimensions hashed exactly, plus maximum normalized 32\u00d732 box-filtered thumbnail correlation under eight rotations/reflections. Color fields use fixed Pillow luminance, as in inference. This whole-field screen can miss partial crops. The project's separate geometric registration screen compares against the same cohorts and supplies positive controls.",
+  "crop_screen": "results/bbbc038_provenance/crop_audit.json"
+}

@@ -1,0 +1,32 @@
+{
+  "stage": "stage1",
+  "scope": "Complete labeled roster. Eligibility and statistical units are reviewed separately.",
+  "freeze_sha256": "96b3670a844eed0421d3cd0601819663cebe276111bac0710f5f9dbf46fffed3",
+  "output_sha256": {
+    "fields.csv": "adfa8c9250f8b5a36ed6806418d4872bfbc62f6f9d822689362e27e0008e5d83",
+    "census.csv": "10831bf51db8fbf0bc3094f72022ac393b65a530ef3068dce877191cfd071d0a",
+    "transitions.csv": "423159d345852596b98283dbfc9d677ab36629b6ed09ed2922db222663d4ed9f",
+    "pairs.csv": "194bdd91a850aebe6c7cac73ee502151b6926ed361aeba8371990032dc172414",
+    "isolated.csv": "e20fb997491da2781285fa4ffcc26b16f28b986ff310efadf5c76695d6540b85"
+  },
+  "fields": 65,
+  "paired_fits": 195,
+  "pair_repeats": 4341,
+  "isolated_repeats": 4059,
+  "runtime": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "numpy": "2.2.6",
+      "scipy": "1.18.0",
+      "scikit-image": "0.25.2",
+      "pillow": "11.3.0",
+      "matplotlib": "3.10.6",
+      "tifffile": "2025.6.11"
+    }
+  },
+  "elapsed_seconds": 35.52255709999008,
+  "pixel_hash": "SHA-256 of row-major native field pixels, little-endian float32 for image; int32 for labels."
+}
